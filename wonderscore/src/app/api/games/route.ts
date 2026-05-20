@@ -24,14 +24,36 @@ export async function GET(req: NextRequest) {
       where: { userId },
       orderBy: { playedAt: "desc" },
       take: 50,
-      include: {
+      select: {
+        id: true,
+        gameType: true,
+        playedAt: true,
         players: {
           orderBy: { totalScore: "desc" },
+          select: {
+            id: true,
+            playerName: true,
+            wonderBoard: true,
+            wonderSide: true,
+            isWinner: true,
+            totalScore: true,
+            scoreWealth: true,
+            scoreMilitary: true,
+            scoreCulture: true,
+            scoreScience: true,
+          },
         },
       },
     });
 
-    return NextResponse.json({ games });
+    return NextResponse.json(
+      { games },
+      {
+        headers: {
+          "Cache-Control": "private, max-age=30, stale-while-revalidate=60",
+        },
+      }
+    );
   } catch (error) {
     console.error("GET games error:", error);
     return NextResponse.json({ error: "Failed to fetch games" }, { status: 500 });

@@ -40,6 +40,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const [state, setState] = useState<DayNightState>({ ...createDN(), playerName: defaultPlayerName });
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [savedGameId, setSavedGameId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -77,34 +78,45 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
     try {
       const boardValue = state.board === "unassigned" ? "alexandria" : state.board;
       const name = state.playerName || BOARD_LABELS[state.board] || "Player";
-      const res = await fetch("/api/games", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          gameType: "day-night",
-          players: [
-            {
-              playerName: name,
-              wonderBoard: boardValue,
-              wonderSide: "day",
-              isWinner: state.day.isWinner,
-              totalScore: dayTotal,
-              scores: state.day.scores,
-            },
-            {
-              playerName: name,
-              wonderBoard: boardValue,
-              wonderSide: "night",
-              isWinner: state.night.isWinner,
-              totalScore: nightTotal,
-              scores: state.night.scores,
-            },
-          ],
-        }),
-      });
+      const payload = {
+        gameType: "day-night",
+        players: [
+          {
+            playerName: name,
+            wonderBoard: boardValue,
+            wonderSide: "day",
+            isWinner: state.day.isWinner,
+            totalScore: dayTotal,
+            scores: state.day.scores,
+          },
+          {
+            playerName: name,
+            wonderBoard: boardValue,
+            wonderSide: "night",
+            isWinner: state.night.isWinner,
+            totalScore: nightTotal,
+            scores: state.night.scores,
+          },
+        ],
+      };
+
+      const isUpdate = savedGameId !== null;
+      const res = await fetch(
+        isUpdate ? `/api/games/${savedGameId}` : "/api/games",
+        {
+          method: isUpdate ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
       if (res.ok) {
+        const data = await res.json();
+        if (!isUpdate) setSavedGameId(data.game.id);
         setSaved(true);
-        toast({ title: "Game saved! ✅", description: "Your Day & Night game has been recorded." });
+        toast({
+          title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
+          description: "Your Day & Night game has been recorded.",
+        });
       } else {
         throw new Error();
       }
@@ -118,6 +130,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const resetGame = () => {
     setState({ ...createDN(), playerName: defaultPlayerName });
     setSaved(false);
+    setSavedGameId(null);
   };
 
   const resetScores = () => {
@@ -127,6 +140,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
       night: { ...prev.night, scores: createDefaultScores(), isWinner: false },
     }));
     setSaved(false);
+    setSavedGameId(null);
   };
 
   const shareSummary = async () => {

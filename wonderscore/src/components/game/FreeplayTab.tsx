@@ -38,6 +38,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   const [boards, setBoards] = useState<BoardState[]>([{ ...createBoard("main"), playerName: defaultPlayerName }]);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [savedGameId, setSavedGameId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -77,24 +78,35 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   const saveGame = async () => {
     setSaving(true);
     try {
-      const res = await fetch("/api/games", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          gameType: "freeplay",
-          players: boards.filter(b => b.id === "main").map((b) => ({
-            playerName: b.playerName || "Player",
-            wonderBoard: b.board === "unassigned" ? "alexandria" : b.board,
-            wonderSide: b.side,
-            isWinner: b.isWinner,
-            totalScore: calculateTotalScore(b.scores),
-            scores: b.scores,
-          })),
-        }),
-      });
+      const payload = {
+        gameType: "freeplay",
+        players: boards.filter(b => b.id === "main").map((b) => ({
+          playerName: b.playerName || "Player",
+          wonderBoard: b.board === "unassigned" ? "alexandria" : b.board,
+          wonderSide: b.side,
+          isWinner: b.isWinner,
+          totalScore: calculateTotalScore(b.scores),
+          scores: b.scores,
+        })),
+      };
+
+      const isUpdate = savedGameId !== null;
+      const res = await fetch(
+        isUpdate ? `/api/games/${savedGameId}` : "/api/games",
+        {
+          method: isUpdate ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
       if (res.ok) {
+        const data = await res.json();
+        if (!isUpdate) setSavedGameId(data.game.id);
         setSaved(true);
-        toast({ title: "Game saved! ✅", description: "Your game has been recorded." });
+        toast({
+          title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
+          description: "Your game has been recorded.",
+        });
       } else {
         throw new Error("Save failed");
       }
@@ -108,11 +120,13 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   const resetGame = () => {
     setBoards([{ ...createBoard("main"), playerName: defaultPlayerName }]);
     setSaved(false);
+    setSavedGameId(null);
   };
 
   const resetScores = () => {
     setBoards((prev) => prev.map((b) => ({ ...b, scores: createDefaultScores(), isWinner: false })));
     setSaved(false);
+    setSavedGameId(null);
   };
 
   return (

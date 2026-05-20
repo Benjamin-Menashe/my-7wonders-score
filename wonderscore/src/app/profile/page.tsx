@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { BarChart2, ArrowLeft, Star, Edit2, Check, X, Sun, MoonStar, Trophy, Crown, Brain, ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
+import { BarChart2, ArrowLeft, Star, Edit2, Check, X, Sun, MoonStar, Trophy, Crown, Brain, ChevronDown, ChevronUp, HelpCircle, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { BOARD_LABELS } from "@/data/boards";
 
@@ -41,6 +41,8 @@ export default function ProfilePage() {
   const [newName, setNewName] = useState("");
   const [isHistoryExpanded, setIsHistoryExpanded] = useState(false);
   const [showAIAnalysis, setShowAIAnalysis] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const { toast } = useToast();
 
   const isGuest = status === "unauthenticated";
@@ -56,6 +58,24 @@ export default function ProfilePage() {
       setLoading(false);
     }
   }, [status]);
+
+  const deleteGame = async (id: string) => {
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/games/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setGames((prev) => prev.filter((g) => g.id !== id));
+        toast({ title: "Game deleted" });
+      } else {
+        throw new Error();
+      }
+    } catch {
+      toast({ title: "Delete failed", description: "Could not delete the game.", variant: "destructive" });
+    } finally {
+      setDeleting(false);
+      setConfirmDeleteId(null);
+    }
+  };
 
   const saveDisplayName = async () => {
     if (!newName.trim()) return;
@@ -272,9 +292,43 @@ export default function ProfilePage() {
                           <div className="text-xs text-slate-400">{date}</div>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className="text-lg font-black text-slate-800">{mainPlayer.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
-                        {isVictory && <div className="text-[10px] font-bold text-yellow-600 uppercase tracking-tighter">Victory</div>}
+                      <div className="flex items-center gap-3">
+                        <div className="text-right">
+                          <div className="text-lg font-black text-slate-800">{mainPlayer.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
+                          {isVictory && <div className="text-[10px] font-bold text-yellow-600 uppercase tracking-tighter">Victory</div>}
+                        </div>
+                        {confirmDeleteId === game.id ? (
+                          <div className="flex items-center gap-1">
+                            <span className="text-[10px] text-red-500 font-bold">Sure?</span>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              disabled={deleting}
+                              onClick={() => deleteGame(game.id)}
+                              className="h-7 px-2 text-red-600 hover:bg-red-50 hover:text-red-700 text-xs font-bold"
+                            >
+                              Yes
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="h-7 px-2 text-slate-400 hover:bg-slate-100 text-xs"
+                            >
+                              No
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setConfirmDeleteId(game.id)}
+                            className="h-7 w-7 p-0 text-slate-300 hover:text-red-500 hover:bg-red-50"
+                            title="Delete game"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </Button>
+                        )}
                       </div>
                     </div>
                   );
