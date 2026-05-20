@@ -205,7 +205,6 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
         onRemove={() => {}}
         onToggleWinner={toggleNightWinner}
         isWinner={state.night.isWinner}
-        isEmpty={false}
         hideSideToggle
         hideRemoveButton
         readonlyName
