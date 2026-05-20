@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { HelpCircle, BarChart2, LogOut, ArrowLeft } from "lucide-react";
+import { HelpCircle, BarChart2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
@@ -58,12 +58,12 @@ export default function Header() {
           ) : (
             <Button 
               variant="ghost" 
-              size="icon" 
+              size="sm" 
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="text-white hover:bg-red-500/20 hover:text-red-400 h-8 w-8 sm:h-9 sm:w-9 ml-0.5 sm:ml-1"
+              className="border border-red-500/50 text-red-400 hover:bg-red-500/20 hover:text-red-300 h-7 sm:h-8 text-[10px] sm:text-sm px-2 sm:px-3 ml-0.5 sm:ml-1"
               title="Sign Out"
             >
-              <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
+              Sign Out
             </Button>
           )}
         </div>
