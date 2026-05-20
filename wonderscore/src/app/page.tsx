@@ -1,6 +1,7 @@
 "use client";
 import { useSession, signOut } from "next-auth/react";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,14 +14,15 @@ import DayNightTab from "@/components/game/DayNightTab";
 export default function HomePage() {
   const { data: session, status } = useSession();
   const [guestReady, setGuestReady] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (status === "unauthenticated") {
-      fetch("/api/guest", { method: "POST" }).then(() => setGuestReady(true));
+      router.push("/auth/register");
     } else if (status === "authenticated") {
       setGuestReady(true);
     }
-  }, [status]);
+  }, [status, router]);
 
   const isGuest = status === "unauthenticated";
   const displayName = session?.user?.displayName || session?.user?.name || "Guest";
