@@ -177,7 +177,8 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
       night: { ...prev.night, scores: createDefaultScores(), isWinner: false },
     }));
     setSaved(false);
-    setSavedGameId(null);
+    setSavedDayGameId(null);
+    setSavedNightGameId(null);
   };
 
   const shareSummary = async () => {
