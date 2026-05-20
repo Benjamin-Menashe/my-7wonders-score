@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getGuestUserId } from "@/lib/guest";
 
 // PUT /api/games/[id] — update an existing game (replace players atomically)
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
@@ -20,9 +20,11 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
+    const { id } = await params;
+
     // Verify the game belongs to this user
     const existing = await prisma.game.findFirst({
-      where: { id: params.id, userId },
+      where: { id, userId },
       select: { id: true },
     });
 
@@ -56,9 +58,9 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
     // Delete old players and recreate — keeps the same game ID
     const game = await prisma.$transaction([
-      prisma.gamePlayer.deleteMany({ where: { gameId: params.id } }),
+      prisma.gamePlayer.deleteMany({ where: { gameId: id } }),
       prisma.game.update({
-        where: { id: params.id },
+        where: { id },
         data: {
           gameType,
           playedAt: new Date(),
@@ -94,7 +96,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/games/[id] — delete a game owned by the current user
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
@@ -109,9 +111,11 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
+    const { id } = await params;
+
     // Verify ownership before deleting
     const existing = await prisma.game.findFirst({
-      where: { id: params.id, userId },
+      where: { id, userId },
       select: { id: true },
     });
 
@@ -120,7 +124,7 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
     }
 
     // Players cascade-delete via schema onDelete: Cascade
-    await prisma.game.delete({ where: { id: params.id } });
+    await prisma.game.delete({ where: { id } });
 
     return NextResponse.json({ success: true });
   } catch (error) {
