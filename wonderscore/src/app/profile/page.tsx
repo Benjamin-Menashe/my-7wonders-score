@@ -7,6 +7,7 @@ import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel,
   AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
@@ -290,6 +291,9 @@ export default function ProfilePage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
+                            {mainPlayer.wonderSide === 'day'
+                              ? <Sun className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                              : <MoonStar className="w-3.5 h-3.5 text-blue-900 shrink-0" />}
                             <span className="font-bold text-slate-900">{BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard}</span>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>
