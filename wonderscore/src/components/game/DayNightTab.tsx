@@ -40,7 +40,8 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const [state, setState] = useState<DayNightState>({ ...createDN(), playerName: defaultPlayerName });
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [savedGameId, setSavedGameId] = useState<string | null>(null);
+  const [savedDayGameId, setSavedDayGameId] = useState<string | null>(null);
+  const [savedNightGameId, setSavedNightGameId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -74,48 +75,82 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   };
 
   const saveGame = async () => {
+    if (dayTotal === 0 && nightTotal === 0) {
+      toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
+      return;
+    }
     setSaving(true);
     try {
       const boardValue = state.board === "unassigned" ? "alexandria" : state.board;
       const name = state.playerName || BOARD_LABELS[state.board] || "Player";
-      const payload = {
-        gameType: "day-night",
-        players: [
-          {
-            playerName: name,
-            wonderBoard: boardValue,
-            wonderSide: "day",
-            isWinner: state.day.isWinner,
-            totalScore: dayTotal,
-            scores: state.day.scores,
-          },
-          {
-            playerName: name,
-            wonderBoard: boardValue,
-            wonderSide: "night",
-            isWinner: state.night.isWinner,
-            totalScore: nightTotal,
-            scores: state.night.scores,
-          },
-        ],
-      };
+      let newDayId = savedDayGameId;
+      let newNightId = savedNightGameId;
+      let savedCount = 0;
+      const wasUpdate = (dayTotal > 0 && savedDayGameId !== null) || (nightTotal > 0 && savedNightGameId !== null);
 
-      const isUpdate = savedGameId !== null;
-      const res = await fetch(
-        isUpdate ? `/api/games/${savedGameId}` : "/api/games",
-        {
-          method: isUpdate ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+      // Save Day side
+      if (dayTotal > 0) {
+        const isUpdate = savedDayGameId !== null;
+        const res = await fetch(
+          isUpdate ? `/api/games/${savedDayGameId}` : "/api/games",
+          {
+            method: isUpdate ? "PUT" : "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              gameType: "day-night",
+              players: [{
+                playerName: name,
+                wonderBoard: boardValue,
+                wonderSide: "day",
+                isWinner: state.day.isWinner,
+                totalScore: dayTotal,
+                scores: state.day.scores,
+              }],
+            }),
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          if (!isUpdate) newDayId = data.game.id;
+          savedCount++;
         }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        if (!isUpdate) setSavedGameId(data.game.id);
+      }
+
+      // Save Night side
+      if (nightTotal > 0) {
+        const isUpdate = savedNightGameId !== null;
+        const res = await fetch(
+          isUpdate ? `/api/games/${savedNightGameId}` : "/api/games",
+          {
+            method: isUpdate ? "PUT" : "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              gameType: "day-night",
+              players: [{
+                playerName: name,
+                wonderBoard: boardValue,
+                wonderSide: "night",
+                isWinner: state.night.isWinner,
+                totalScore: nightTotal,
+                scores: state.night.scores,
+              }],
+            }),
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          if (!isUpdate) newNightId = data.game.id;
+          savedCount++;
+        }
+      }
+
+      if (savedCount > 0) {
+        setSavedDayGameId(newDayId);
+        setSavedNightGameId(newNightId);
         setSaved(true);
         toast({
-          title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
-          description: "Your Day & Night game has been recorded.",
+          title: wasUpdate ? "Game updated! ✅" : "Game saved! ✅",
+          description: `${savedCount} board${savedCount > 1 ? "s" : ""} recorded.`,
           duration: 1000,
         });
       } else {
@@ -131,7 +166,8 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const resetGame = () => {
     setState({ ...createDN(), playerName: defaultPlayerName });
     setSaved(false);
-    setSavedGameId(null);
+    setSavedDayGameId(null);
+    setSavedNightGameId(null);
   };
 
   const resetScores = () => {

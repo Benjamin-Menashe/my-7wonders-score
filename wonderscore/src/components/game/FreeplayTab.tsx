@@ -76,6 +76,11 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   };
 
   const saveGame = async () => {
+    const mainBoard = boards.find(b => b.id === "main");
+    if (!mainBoard || calculateTotalScore(mainBoard.scores) === 0) {
+      toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
+      return;
+    }
     setSaving(true);
     try {
       const payload = {
