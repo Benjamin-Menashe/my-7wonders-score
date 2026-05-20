@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   BookOpen, LayoutGrid, Link2, ChevronRight,
-  Users, Sparkles, ChevronDown, Info, Search, HelpCircle
+  Users, Sparkles, ChevronDown, Info, Search, HelpCircle, ArrowUp
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
