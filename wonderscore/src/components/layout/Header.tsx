@@ -59,7 +59,7 @@ export default function Header() {
             <Button 
               variant="ghost" 
               size="sm" 
-              onClick={() => signOut({ callbackUrl: "/" })}
+              onClick={() => signOut({ callbackUrl: "https://my-7wonders-score.vercel.app/auth/login" })}
               className="border border-red-500/50 text-red-400 hover:bg-red-500/20 hover:text-red-300 h-7 sm:h-8 text-[10px] sm:text-sm px-2 sm:px-3 ml-0.5 sm:ml-1"
               title="Sign Out"
             >
