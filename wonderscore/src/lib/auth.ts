@@ -16,6 +16,7 @@ export const authOptions: NextAuthOptions = {
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID as string,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      allowDangerousEmailAccountLinking: true,
     }),
     CredentialsProvider({
       name: "credentials",
@@ -41,7 +42,7 @@ export const authOptions: NextAuthOptions = {
         return {
           id: user.id,
           email: user.email,
-          name: user.displayName || user.email,
+          name: user.displayName || user.name || user.email,
           displayName: user.displayName ?? undefined,
           isGuest: user.isGuest,
         };
@@ -53,7 +54,7 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id;
         token.isGuest = user.isGuest;
-        token.displayName = user.displayName;
+        token.displayName = user.displayName || user.name;
       }
       return token;
     },
