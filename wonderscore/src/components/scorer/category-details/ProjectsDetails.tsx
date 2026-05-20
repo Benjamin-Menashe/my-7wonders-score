@@ -16,7 +16,7 @@ const projectsCardsList = [
   { name: "Belvedere",        description: "1 point for each stage you constructed",                         step: 1 },
   { name: "Artisan District", description: "2 points for every pair of brown and gray card you own",         step: 2 },
   { name: "Amphitheater",     description: "1 point for every blue card you own",                            step: 1 },
-  { name: "Archives",         description: "1 point for every different color card you own",                 step: 1 },
+  { name: "Archives",         description: "1 point for every different color in the cards you own",         step: 1 },
   { name: "Agora",            description: "Reapply your highest scoring purple card",                       step: 1 },
 ];
 
