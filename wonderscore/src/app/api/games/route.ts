@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
     const games = await prisma.game.findMany({
       where: { userId },
       orderBy: { playedAt: "desc" },
-      take: 50,
+      take: 1000,
       select: {
         id: true,
         gameType: true,

@@ -291,10 +291,14 @@ export default function ProfilePage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            {mainPlayer.wonderSide === 'day'
-                              ? <Sun className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                              : <MoonStar className="w-3.5 h-3.5 text-blue-900 shrink-0" />}
-                            <span className="font-bold text-slate-900">{BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard}</span>
+                            {mainPlayer.wonderBoard && (
+                              mainPlayer.wonderSide === 'day'
+                                ? <Sun className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                                : <MoonStar className="w-3.5 h-3.5 text-blue-900 shrink-0" />
+                            )}
+                            <span className="font-bold text-slate-900">
+                              {BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard || "—"}
+                            </span>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>
                         </div>
@@ -302,7 +306,6 @@ export default function ProfilePage() {
                       <div className="flex items-center gap-3">
                         <div className="text-right">
                           <div className="text-lg font-black text-slate-800">{mainPlayer.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
-                          {isVictory && <div className="text-[10px] font-bold text-yellow-600 uppercase tracking-tighter">Victory</div>}
                         </div>
                         <Button
                           size="sm"

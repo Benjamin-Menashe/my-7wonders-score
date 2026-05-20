@@ -87,7 +87,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
         gameType: "freeplay",
         players: boards.filter(b => b.id === "main").map((b) => ({
           playerName: b.playerName || "Player",
-          wonderBoard: b.board === "unassigned" ? "alexandria" : b.board,
+          wonderBoard: b.board === "unassigned" ? "" : b.board,
           wonderSide: b.side,
           isWinner: b.isWinner,
           totalScore: calculateTotalScore(b.scores),

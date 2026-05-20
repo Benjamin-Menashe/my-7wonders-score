@@ -81,7 +81,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
     }
     setSaving(true);
     try {
-      const boardValue = state.board === "unassigned" ? "alexandria" : state.board;
+      const boardValue = state.board === "unassigned" ? "" : state.board;
       const name = state.playerName || BOARD_LABELS[state.board] || "Player";
       let newDayId = savedDayGameId;
       let newNightId = savedNightGameId;
