@@ -54,7 +54,7 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id;
         token.isGuest = user.isGuest;
-        token.displayName = user.displayName || user.name;
+        token.displayName = user.displayName || user.name || undefined;
       }
       return token;
     },
