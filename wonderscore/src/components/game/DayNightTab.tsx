@@ -116,6 +116,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
         toast({
           title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
           description: "Your Day & Night game has been recorded.",
+          duration: 1000,
         });
       } else {
         throw new Error();
@@ -149,7 +150,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
     
     try {
       await navigator.clipboard.writeText(text);
-      toast({ title: "Copied! 📋", description: "Score summary copied to clipboard.", duration: 1500 });
+      toast({ title: "Copied! 📋", description: "Score summary copied to clipboard.", duration: 1000 });
     } catch (e) {
       toast({ title: "Failed to copy", description: "Please try again.", variant: "destructive" });
     }
@@ -180,7 +181,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
         </DropdownMenu>
         <Button size="sm" onClick={saveGame} disabled={saving || saved} className="bg-green-700 hover:bg-green-800 text-white">
           <Save className="w-4 h-4 mr-1" />
-          {saved ? "Saved!" : saving ? "Saving…" : "Save"}
+          {saved ? "Saved!" : "Save"}
         </Button>
       </div>
 

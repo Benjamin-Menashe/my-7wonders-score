@@ -106,6 +106,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
         toast({
           title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
           description: "Your game has been recorded.",
+          duration: 1000,
         });
       } else {
         throw new Error("Save failed");
@@ -154,7 +155,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
           </DropdownMenu>
           <Button size="sm" onClick={saveGame} disabled={saving || saved} className="bg-green-700 hover:bg-green-800 text-white">
             <Save className="w-4 h-4 mr-1" />
-            {saved ? "Saved!" : saving ? "Saving…" : "Save"}
+            {saved ? "Saved!" : "Save"}
           </Button>
         </div>
       </div>

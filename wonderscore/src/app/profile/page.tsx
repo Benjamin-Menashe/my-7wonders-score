@@ -7,7 +7,11 @@ import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel,
+  AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { BarChart2, ArrowLeft, Star, Edit2, Check, X, Sun, MoonStar, Trophy, Crown, Brain, ChevronDown, ChevronUp, HelpCircle, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { BOARD_LABELS } from "@/data/boards";
@@ -65,7 +69,7 @@ export default function ProfilePage() {
       const res = await fetch(`/api/games/${id}`, { method: "DELETE" });
       if (res.ok) {
         setGames((prev) => prev.filter((g) => g.id !== id));
-        toast({ title: "Game deleted" });
+        toast({ title: "Game deleted", duration: 1000 });
       } else {
         throw new Error();
       }
@@ -87,7 +91,7 @@ export default function ProfilePage() {
     if (res.ok) {
       await update({ displayName: newName.trim() });
       setEditingName(false);
-      toast({ title: "Name updated!" });
+      toast({ title: "Name updated!", duration: 1000 });
     } else {
       toast({ title: "Failed to update name", variant: "destructive" });
     }
@@ -287,7 +291,6 @@ export default function ProfilePage() {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-900">{BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard}</span>
-                            <Badge variant="outline" className="text-[10px] h-4 px-1.5 border-slate-200 text-slate-400 uppercase tracking-widest">{game.gameType}</Badge>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>
                         </div>
@@ -297,38 +300,15 @@ export default function ProfilePage() {
                           <div className="text-lg font-black text-slate-800">{mainPlayer.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
                           {isVictory && <div className="text-[10px] font-bold text-yellow-600 uppercase tracking-tighter">Victory</div>}
                         </div>
-                        {confirmDeleteId === game.id ? (
-                          <div className="flex items-center gap-1">
-                            <span className="text-[10px] text-red-500 font-bold">Sure?</span>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              disabled={deleting}
-                              onClick={() => deleteGame(game.id)}
-                              className="h-7 px-2 text-red-600 hover:bg-red-50 hover:text-red-700 text-xs font-bold"
-                            >
-                              Yes
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="h-7 px-2 text-slate-400 hover:bg-slate-100 text-xs"
-                            >
-                              No
-                            </Button>
-                          </div>
-                        ) : (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => setConfirmDeleteId(game.id)}
-                            className="h-7 w-7 p-0 text-slate-300 hover:text-red-500 hover:bg-red-50"
-                            title="Delete game"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
-                        )}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setConfirmDeleteId(game.id)}
+                          className="h-7 w-7 p-0 text-slate-300 hover:text-red-500 hover:bg-red-50"
+                          title="Delete game"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
                       </div>
                     </div>
                   );
@@ -337,6 +317,28 @@ export default function ProfilePage() {
             )}
           </CardContent>
         </Card>
+
+        {/* Delete confirmation dialog */}
+        <AlertDialog open={confirmDeleteId !== null} onOpenChange={(open) => { if (!open) setConfirmDeleteId(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete this game?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently remove the game from your history. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                disabled={deleting}
+                onClick={() => confirmDeleteId && deleteGame(confirmDeleteId)}
+                className="bg-red-600 hover:bg-red-700 text-white"
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
 
         <div className="flex flex-col items-center gap-4 pt-4 pb-8">
           <Button 
