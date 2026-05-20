@@ -11,16 +11,10 @@ import { WonderBoardDetails } from "./category-details/WonderBoardDetails";
 import { GuildsDetails } from "./category-details/GuildsDetails";
 import { CityDetails } from "./category-details/CityDetails";
 import { ProjectsDetails } from "./category-details/ProjectsDetails";
-
-interface MilitaryTokens { minusOne: number; one: number; three: number; five: number; }
-interface DebtTokens { one: number; two: number; three: number; five: number; }
-interface ScienceSymbols { gear: number; tablet: number; compass: number; }
-interface CultureCard { id: string; score: number; name?: string; isPredefined?: boolean; }
-interface CommerceCard { id: string; name: string; score: number; description: string; step: number; }
-interface GuildsCard { id: string; name: string; score: number; description: string; step: number; maxScore?: number; }
-interface CityCard { id: string; name: string; score: number; description?: string; isVariable: boolean; step?: number; }
-
-interface CoinTokens { one: number; three: number; six: number; }
+import { 
+  CoinTokens, MilitaryTokens, DebtTokens, ScienceSymbols, 
+  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard 
+} from "@/types/scoring";
 
 interface CategoryDetailsProps {
   category: ScoreCategory;
@@ -45,8 +39,8 @@ interface CategoryDetailsProps {
   onGuildsCardsChange?: (cards: GuildsCard[]) => void;
   cityCards?: CityCard[];
   onCityCardsChange?: (cards: CityCard[]) => void;
-  projectsCards?: { id: string; name: string; score: number; description: string; step: number; }[];
-  onProjectsCardsChange?: (cards: { id: string; name: string; score: number; description: string; step: number; }[]) => void;
+  projectsCards?: ProjectCard[];
+  onProjectsCardsChange?: (cards: ProjectCard[]) => void;
 }
 
 export const CategoryDetails: React.FC<CategoryDetailsProps> = ({

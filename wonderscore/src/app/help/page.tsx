@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   ArrowLeft, HelpCircle, BookOpen, LayoutGrid, Link2, ChevronRight,
-  Users, Sparkles, ChevronDown, Info, ArrowRight, ArrowUp
+  Users, Sparkles, ChevronDown, Info, ArrowRight, ArrowUp, Search
 } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { rulesData } from "@/data/rules";
@@ -413,7 +413,7 @@ export default function HelpPage() {
             <Card className="border-stone-200 shadow-md mb-6 bg-white/80 backdrop-blur-sm overflow-hidden">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="relative flex-1">
-                  <HelpCircle className="w-5 h-5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-5 h-5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search game rules... (e.g. diplomacy, setup, science, combat)"

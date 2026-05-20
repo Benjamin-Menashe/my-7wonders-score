@@ -23,7 +23,7 @@ export default function HomePage() {
   }, [status]);
 
   const isGuest = status === "unauthenticated";
-  const displayName = (session?.user as any)?.displayName || session?.user?.name || "Guest";
+  const displayName = session?.user?.displayName || session?.user?.name || "Guest";
 
   if (status === "loading") {
     return (

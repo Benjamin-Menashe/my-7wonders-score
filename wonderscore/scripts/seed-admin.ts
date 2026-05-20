@@ -14,7 +14,13 @@ const BOARDS = [
 
 async function main() {
   const email = 'admin@example.com';
-  const password = 'password123';
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (!password) {
+    console.error('ERROR: ADMIN_PASSWORD environment variable is missing.');
+    process.exit(1);
+  }
+
   const passwordHash = await bcrypt.hash(password, 10);
 
   // Create user
@@ -54,8 +60,9 @@ async function main() {
     const scoreGuilds = Math.floor(Math.random() * 15);
     const scoreDebt = -Math.floor(Math.random() * 5);
     const scoreCity = Math.floor(Math.random() * 10);
+    const scoreProjects = Math.floor(Math.random() * 15);
 
-    const totalScore = scoreWonder + scoreWealth + scoreMilitary + scoreCulture + scoreCommerce + scoreScience + scoreGuilds + scoreDebt + scoreCity;
+    const totalScore = scoreWonder + scoreWealth + scoreMilitary + scoreCulture + scoreCommerce + scoreScience + scoreGuilds + scoreDebt + scoreCity + scoreProjects;
 
     const game = await prisma.game.create({
       data: {
@@ -78,6 +85,7 @@ async function main() {
             scoreGuilds,
             scoreDebt,
             scoreCity,
+            scoreProjects,
           }
         }
       }

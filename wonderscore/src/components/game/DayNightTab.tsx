@@ -6,6 +6,7 @@ import WonderBoard from "@/components/scorer/WonderBoard";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Save, RefreshCcw, Sun, MoonStar, ChevronDown, Share2 } from "lucide-react";
+import { ALL_BOARDS, BOARD_LABELS } from "@/data/boards";
 import { useToast } from "@/hooks/use-toast";
 
 interface BoardEntry {
@@ -19,17 +20,6 @@ interface DayNightState {
   day: BoardEntry;
   night: BoardEntry;
 }
-
-const ALL_BOARDS: WonderBoardType[] = [
-  "alexandria", "babylon", "byzantium", "carthage", "ephesus", "giza",
-  "greatwall", "halicarnassus", "olympia", "petra", "rhodes", "ur",
-];
-
-const BOARD_LABELS: Record<WonderBoardType, string> = {
-  alexandria: "Alexandria", babylon: "Babylon", ephesus: "Ephesos", giza: "Gizah",
-  halicarnassus: "Halikarnassos", olympia: "Olympia", rhodes: "Rhodos",
-  byzantium: "Byzantium", petra: "Petra", greatwall: "Great Wall", carthage: "Carthage", ur: "Ur", unassigned: "—",
-};
 
 function createDN(): DayNightState {
   return {
@@ -133,8 +123,6 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
     setSaved(false);
   };
 
-  const boardName = state.board !== "unassigned" ? BOARD_LABELS[state.board] : "";
-
   const shareSummary = async () => {
     const boardStr = state.board !== "unassigned" ? BOARD_LABELS[state.board] : "—";
     const text = `🏛️ 7 Wonders Day & Night Score\n🏛️ Board: ${boardStr}\n━━━━━━━━━━━━━━━━━━━\n☀️ Day Score: ${dayTotal} pts\n🌙 Night Score: ${nightTotal} pts\n🏆 Combined: ${combined} pts\n━━━━━━━━━━━━━━━━━━━\nScore your game: ${window.location.origin}`;
@@ -199,7 +187,6 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
         onRemove={() => {}}
         onToggleWinner={toggleDayWinner}
         isWinner={state.day.isWinner}
-        isEmpty={false}
         hideSideToggle
         hideRemoveButton
         showBoardSelector

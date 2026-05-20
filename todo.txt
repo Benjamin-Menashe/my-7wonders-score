@@ -1,4 +1,4 @@
-1. adjust rules (simply make sure all rules are in, organized, clear, complete).
-2. clean-up folder. delete redundant files, artifacts, anything not used or messy. 
-3. add google oauth support (and make an instruction file for me to get my keys and such)
-4. deploy instructions (github, prisma, vercel...)
+[x] 1. adjust rules (simply make sure all rules are in, organized, clear, complete).
+[x] 2. clean-up folder. delete redundant files, artifacts, anything not used or messy. 
+[x] 3. add google oauth support (and make an instruction file for me to get my keys and such)
+[ ] 4. deploy instructions (github, prisma, vercel...)

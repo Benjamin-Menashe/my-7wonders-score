@@ -76,7 +76,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           gameType: "freeplay",
-          players: boards.map((b) => ({
+          players: boards.filter(b => b.id === "main").map((b) => ({
             playerName: b.playerName || "Player",
             wonderBoard: b.board === "unassigned" ? "alexandria" : b.board,
             wonderSide: b.side,
@@ -108,8 +108,6 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
     setBoards((prev) => prev.map((b) => ({ ...b, scores: createDefaultScores(), isWinner: false })));
     setSaved(false);
   };
-
-  const topScore = Math.max(0, ...boards.map((b) => calculateTotalScore(b.scores)));
 
   return (
     <div className="space-y-4">
@@ -161,7 +159,6 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
                 onRemove={() => removeBoard(b.id)}
                 onToggleWinner={() => toggleWinner(b.id)}
                 isWinner={b.isWinner}
-                isEmpty={false}
                 showBoardSelector
                 hideRemoveButton
               />

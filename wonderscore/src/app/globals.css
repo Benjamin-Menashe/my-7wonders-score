@@ -57,15 +57,7 @@
   body { @apply bg-background text-foreground; }
 }
 
-/* Custom accordion animations */
-@keyframes accordion-down {
-  from { height: 0; }
-  to { height: var(--radix-accordion-content-height); }
-}
-@keyframes accordion-up {
-  from { height: var(--radix-accordion-content-height); }
-  to { height: 0; }
-}
+
 
 @keyframes pulse-slow {
   0%, 100% { opacity: 1; transform: scale(1.05); }

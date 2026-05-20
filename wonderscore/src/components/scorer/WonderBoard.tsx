@@ -9,6 +9,11 @@ import { WonderBoard as WonderBoardType, WonderSide, ScoreCategory } from "@/typ
 import { calculateTotalScore } from "@/utils/scoreCalculator";
 import { scoreCategories } from "./ScoreCategories";
 import { CategoryDetails } from "./CategoryDetails";
+import { BOARD_LABELS, ALL_BOARDS } from "@/data/boards";
+import { 
+  CoinTokens, MilitaryTokens, DebtTokens, ScienceSymbols, 
+  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard 
+} from "@/types/scoring";
 
 interface WonderBoardProps {
   board: WonderBoardType;
@@ -22,45 +27,12 @@ interface WonderBoardProps {
   onRemove: () => void;
   onToggleWinner?: () => void;
   isWinner?: boolean;
-  isEmpty: boolean;
-  forceExpanded?: boolean;
   availableBoards?: WonderBoardType[];
   showBoardSelector?: boolean;
-  isUnassigned?: boolean;
   readonlyName?: boolean;
   hideSideToggle?: boolean;
   hideRemoveButton?: boolean;
 }
-
-interface CoinTokens { one: number; three: number; six: number; }
-interface MilitaryTokens { minusOne: number; one: number; three: number; five: number; }
-interface DebtTokens { one: number; two: number; three: number; five: number; }
-interface ScienceSymbols { gear: number; tablet: number; compass: number; }
-interface CultureCard { id: string; score: number; name?: string; isPredefined?: boolean; }
-interface CommerceCard { id: string; name: string; score: number; description: string; step: number; }
-interface GuildsCard { id: string; name: string; score: number; description: string; step: number; maxScore?: number; }
-interface CityCard { id: string; name: string; score: number; description?: string; isVariable: boolean; step?: number; }
-
-const wonderInfo: Record<WonderBoardType, { name: string }> = {
-  alexandria: { name: "Alexandria" },
-  babylon: { name: "Babylon" },
-  ephesus: { name: "Ephesos" },
-  giza: { name: "Gizah" },
-  halicarnassus: { name: "Halikarnassos" },
-  olympia: { name: "Olympia" },
-  rhodes: { name: "Rhodos" },
-  byzantium: { name: "Byzantium" },
-  petra: { name: "Petra" },
-  greatwall: { name: "Great Wall" },
-  carthage: { name: "Carthage" },
-  ur: { name: "Ur" },
-  unassigned: { name: "Board" },
-};
-
-const ALL_BOARDS: WonderBoardType[] = [
-  "alexandria", "babylon", "byzantium", "carthage", "ephesus", "giza",
-  "greatwall", "halicarnassus", "olympia", "petra", "rhodes", "ur",
-];
 
 // Crown SVG icon — outline when not winner, solid gold when winner
 function CrownIcon({ filled }: { filled: boolean }) {
@@ -76,8 +48,8 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
   board, playerName, wonderSide, scores,
   onNameChange, onSideChange, onScoreChange, onBoardChange, onRemove,
   onToggleWinner, isWinner = false,
-  isEmpty, forceExpanded = false, availableBoards = [], showBoardSelector = false,
-  isUnassigned = false, readonlyName = false, hideSideToggle = false, hideRemoveButton = false,
+  availableBoards = [], showBoardSelector = false,
+  readonlyName = false, hideSideToggle = false, hideRemoveButton = false,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Record<ScoreCategory, boolean>>({
@@ -93,22 +65,11 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
   const [commerceCards, setCommerceCards] = useState<CommerceCard[]>([]);
   const [guildsCards, setGuildsCards] = useState<GuildsCard[]>([]);
   const [cityCards, setCityCards] = useState<CityCard[]>([]);
-  const [projectsCards, setProjectsCards] = useState<{ id: string; name: string; score: number; description: string; step: number; }[]>([]);
+  const [projectsCards, setProjectsCards] = useState<ProjectCard[]>([]);
   const [boardStages, setBoardStages] = useState<any[]>([]);
 
   const totalScore = calculateTotalScore(scores);
-  const wonder = wonderInfo[board];
   const isActuallyUnassigned = board === "unassigned";
-
-  // Board selector needs all boards (repeats allowed)
-  const boardOptions = availableBoards.length > 0 ? availableBoards : ALL_BOARDS;
-
-  useEffect(() => {
-    if (forceExpanded !== undefined) {
-      setIsExpanded(forceExpanded);
-      if (forceExpanded) setExpandedCategories({ wonder: false, wealth: false, military: false, culture: false, commerce: false, science: false, guilds: false, debt: false, city: false, projects: false });
-    }
-  }, [forceExpanded]);
 
   useEffect(() => {
     if (board === "unassigned") setExpandedCategories({ wonder: false, wealth: false, military: false, culture: false, commerce: false, science: false, guilds: false, debt: false, city: false, projects: false });
@@ -163,14 +124,14 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
                 </SelectTrigger>
                 <SelectContent>
                   {ALL_BOARDS.map((b) => (
-                    <SelectItem key={b} value={b}>{wonderInfo[b].name}</SelectItem>
+                    <SelectItem key={b} value={b}>{BOARD_LABELS[b]}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             ) : (
               <div className="font-bold text-xs min-w-0 text-left mr-1 flex items-center gap-1">
                 {wonderSide === "day" ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}
-                {wonder.name}
+                {BOARD_LABELS[board] || "Board"}
               </div>
             )}
 

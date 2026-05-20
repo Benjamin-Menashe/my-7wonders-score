@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { BarChart2, ArrowLeft, Star, Edit2, Check, X, Sun, MoonStar, Trophy, Crown, Brain, ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { BOARD_LABELS } from "@/data/boards";
 
 interface GamePlayer {
   id: string;
@@ -29,13 +30,6 @@ interface Game {
   playedAt: string;
   players: GamePlayer[];
 }
-
-const WONDER_LABELS: Record<string, string> = {
-  alexandria: "Alexandria", babylon: "Babylon", ephesus: "Ephesos", giza: "Gizah",
-  halicarnassus: "Halikarnassos", olympia: "Olympia", rhodes: "Rhodos",
-  byzantium: "Byzantium", petra: "Petra", greatwall: "Great Wall",
-  carthage: "Carthage", ur: "Ur",
-};
 
 export default function ProfilePage() {
   const { data: session, status, update } = useSession();
@@ -86,7 +80,7 @@ export default function ProfilePage() {
     );
   }
 
-  const displayName = isGuest ? "Guest" : ((session?.user as any)?.displayName || session?.user?.name || "Player");
+  const displayName = isGuest ? "Guest" : (session?.user?.displayName || session?.user?.name || "Player");
   
   // Stats Calculations
   const totalGames = games.length;
@@ -239,7 +233,7 @@ export default function ProfilePage() {
                         <MoonStar className="w-3.5 h-3.5 text-blue-900" />
                       }
                     </div>
-                    <span className="text-slate-500">{WONDER_LABELS[topScoreGame.players[0].wonderBoard] || topScoreGame.players[0].wonderBoard}</span>
+                    <span className="text-slate-500">{BOARD_LABELS[topScoreGame.players[0].wonderBoard as keyof typeof BOARD_LABELS] || topScoreGame.players[0].wonderBoard}</span>
                     <span className="text-slate-500">{new Date(topScoreGame.playedAt).toLocaleDateString()}</span>
                   </div>
                 )}
@@ -252,7 +246,7 @@ export default function ProfilePage() {
           <Card className="border-amber-100 shadow-sm h-full flex flex-col">
             <CardContent className="p-3 flex-1 flex flex-col justify-between">
               <div className="text-xl font-bold text-slate-800 truncate leading-none mb-1">
-                {WONDER_LABELS[favoriteBoard] || favoriteBoard}
+                {BOARD_LABELS[favoriteBoard as keyof typeof BOARD_LABELS] || favoriteBoard}
               </div>
               <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-auto">Favorite Board</div>
             </CardContent>
@@ -316,7 +310,7 @@ export default function ProfilePage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-900">{WONDER_LABELS[mainPlayer.wonderBoard] || mainPlayer.wonderBoard}</span>
+                            <span className="font-bold text-slate-900">{BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard}</span>
                             <Badge variant="outline" className="text-[10px] h-4 px-1.5 border-slate-200 text-slate-400 uppercase tracking-widest">{game.gameType}</Badge>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>

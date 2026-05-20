@@ -38,6 +38,7 @@ export const authOptions: NextAuthOptions = {
           email: user.email,
           name: user.displayName || user.email,
           displayName: user.displayName ?? undefined,
+          isGuest: user.isGuest,
         };
       },
     }),
@@ -46,14 +47,16 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.displayName = (user as any).displayName;
+        token.isGuest = user.isGuest;
+        token.displayName = user.displayName;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        (session.user as any).displayName = token.displayName;
+        session.user.isGuest = token.isGuest as boolean;
+        session.user.displayName = token.displayName as string;
       }
       return session;
     },
@@ -61,4 +64,3 @@ export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
 };
 
-export default NextAuth(authOptions);

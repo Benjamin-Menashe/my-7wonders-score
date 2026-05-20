@@ -1,0 +1,30 @@
+== FILES TO DELETE ==
+Reviewed and confirmed safe to remove — zero references from the running app.
+
+--- Root-level intermediate text dumps ---
+c:\Users\user\Documents\7Wonders\project_code_dump.txt        (563 KB - one-time code dump, not imported anywhere)
+c:\Users\user\Documents\7Wonders\pdf_dump_all.txt              (50 KB - output of dump_text.py, already consumed)
+c:\Users\user\Documents\7Wonders\effects_text_dump.txt         (14 KB - intermediate extraction, not used)
+
+--- Root-level duplicate images (exact copies already in wonderscore/public/) ---
+c:\Users\user\Documents\7Wonders\gear.png                      (duplicate of wonderscore/public/gear.png)
+c:\Users\user\Documents\7Wonders\logo.png                      (duplicate of wonderscore/public/logo.png)
+c:\Users\user\Documents\7Wonders\protractor.png                (duplicate of wonderscore/public/protractor.png)
+c:\Users\user\Documents\7Wonders\tablet.png                    (duplicate of wonderscore/public/tablet.png)
+
+--- Unused Next.js boilerplate SVGs (zero references in any source file) ---
+c:\Users\user\Documents\7Wonders\wonderscore\public\file.svg
+c:\Users\user\Documents\7Wonders\wonderscore\public\globe.svg
+c:\Users\user\Documents\7Wonders\wonderscore\public\next.svg
+c:\Users\user\Documents\7Wonders\wonderscore\public\vercel.svg
+c:\Users\user\Documents\7Wonders\wonderscore\public\window.svg
+
+--- Build artifact (auto-regenerated on every build) ---
+c:\Users\user\Documents\7Wonders\wonderscore\tsconfig.tsbuildinfo
+
+--- Folder created during earlier failed move attempt ---
+c:\Users\user\Documents\7Wonders\delete\                       (entire folder, including any copies inside)
+
+--- Unused source files (could not delete due to sandbox lock) ---
+c:\Users\user\Documents\7Wonders\wonderscore\src\components\game\SoloTab.tsx
+c:\Users\user\Documents\7Wonders\wonderscore\src\hooks\usePageProtection.ts
