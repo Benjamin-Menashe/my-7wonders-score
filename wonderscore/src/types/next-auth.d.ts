@@ -9,11 +9,13 @@ declare module "next-auth" {
       name?: string | null;
       image?: string | null;
       displayName?: string;
+      isGuest?: boolean;
     };
   }
   interface User {
     id: string;
     displayName?: string;
+    isGuest?: boolean;
   }
 }
 
@@ -21,5 +23,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     id: string;
     displayName?: string;
+    isGuest?: boolean;
   }
 }

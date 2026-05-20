@@ -1,6 +1,6 @@
-import { WonderBoardType } from "@/types/game";
+import { WonderBoard } from "@/types/game";
 
-export const BOARD_LABELS: Record<WonderBoardType, string> = {
+export const BOARD_LABELS: Record<WonderBoard, string> = {
   alexandria: "Alexandria",
   babylon: "Babylon",
   ephesus: "Ephesos",
@@ -16,7 +16,7 @@ export const BOARD_LABELS: Record<WonderBoardType, string> = {
   unassigned: "Board",
 };
 
-export const ALL_BOARDS: WonderBoardType[] = [
+export const ALL_BOARDS: WonderBoard[] = [
   "alexandria", "babylon", "byzantium", "carthage", "ephesus", "giza",
   "greatwall", "halicarnassus", "olympia", "petra", "rhodes", "ur",
 ];
