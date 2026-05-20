@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { WonderBoard as WonderBoardType, WonderSide, ScoreCategory } from "@/types/game";
 import { createDefaultScores, calculateTotalScore } from "@/utils/scoreCalculator";
 import WonderBoard from "@/components/scorer/WonderBoard";
@@ -39,6 +39,12 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (defaultPlayerName) {
+      setBoards((prev) => prev.map(b => b.id === "main" ? { ...b, playerName: defaultPlayerName } : b));
+    }
+  }, [defaultPlayerName]);
 
   const updateBoard = useCallback((id: string, updates: Partial<BoardState>) => {
     setSaved(false);

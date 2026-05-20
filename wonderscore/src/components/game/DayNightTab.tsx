@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { WonderBoard as WonderBoardType, WonderSide, ScoreCategory } from "@/types/game";
 import { createDefaultScores, calculateTotalScore } from "@/utils/scoreCalculator";
 import WonderBoard from "@/components/scorer/WonderBoard";
@@ -41,6 +41,12 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (defaultPlayerName) {
+      setState((prev) => ({ ...prev, playerName: defaultPlayerName }));
+    }
+  }, [defaultPlayerName]);
 
   const dayTotal = calculateTotalScore(state.day.scores);
   const nightTotal = calculateTotalScore(state.night.scores);

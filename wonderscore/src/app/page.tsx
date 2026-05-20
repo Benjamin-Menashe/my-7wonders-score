@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { User, BarChart2, LogOut, Sun, MoonStar, HelpCircle, Trophy } from "lucide-react";
+import { Sun, MoonStar, Trophy } from "lucide-react";
 import FreeplayTab from "@/components/game/FreeplayTab";
 import DayNightTab from "@/components/game/DayNightTab";
+import Header from "@/components/layout/Header";
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -36,70 +36,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0]">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-stone-800 to-stone-900 text-white shadow-xl">
-        <div className="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Image src="/logo.png" alt="7 Wonders Score" height={44} width={140} className="object-contain" priority />
-          </div>
-          <div className="flex items-center gap-2">
-            {isGuest ? (
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-stone-300 hidden sm:block">Playing as Guest</span>
-                <Link href="/help">
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
-                    <HelpCircle className="w-5 h-5" />
-                  </Button>
-                </Link>
-                <Link href="/profile">
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
-                    <BarChart2 className="w-4 h-4 sm:mr-1" />
-                    <span className="hidden sm:inline">Stats</span>
-                  </Button>
-                </Link>
-                <Link href="/auth/login">
-                  <Button variant="ghost" size="sm" className="border border-white/30 text-white hover:bg-white/10 hover:text-white">
-                    Sign In
-                  </Button>
-                </Link>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link href="/help">
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
-                    <HelpCircle className="w-5 h-5" />
-                  </Button>
-                </Link>
-                <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white flex items-center gap-2">
-                    <Image src="/logo.png" alt="" height={28} width={90} className="object-contain hidden sm:block" />
-                    <User className="w-4 h-4" />
-                    <span className="hidden sm:inline text-sm">{displayName}</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem asChild>
-                    <Link href="/help" className="flex items-center gap-2 cursor-pointer">
-                      <HelpCircle className="w-4 h-4" /> Help & Rules
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/profile" className="flex items-center gap-2 cursor-pointer">
-                      <BarChart2 className="w-4 h-4" /> My Stats & History
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => signOut({ callbackUrl: "/" })} className="flex items-center gap-2 text-red-600">
-                    <LogOut className="w-4 h-4" /> Sign Out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-2 py-4">

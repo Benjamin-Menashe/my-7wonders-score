@@ -3,6 +3,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -107,54 +108,9 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0] pb-12">
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-stone-800 to-stone-900 text-white shadow-xl">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/"><Button variant="ghost" size="sm" className="text-white hover:bg-white/10 p-1"><ArrowLeft className="w-5 h-5" /></Button></Link>
-            <div className="flex items-center gap-2">
-              <BarChart2 className="w-5 h-5" />
-              <h1 className="text-lg font-bold">My Profile</h1>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/help">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 p-1">
-                <HelpCircle className="w-5 h-5" />
-              </Button>
-            </Link>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => setShowAIAnalysis(!showAIAnalysis)}
-              className="bg-white/10 border-amber-400/50 text-white hover:bg-white/20 text-xs gap-1.5"
-            >
-              <Brain className="w-3.5 h-3.5" /> AI Analysis
-            </Button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       <main className="max-w-4xl mx-auto px-4 py-6 space-y-3">
-        {/* AI Analysis Box */}
-        {showAIAnalysis && (
-          <Card className="border-2 border-amber-400 bg-amber-50 animate-in fade-in slide-in-from-top-4 duration-300">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
-                <Brain className="w-7 h-7 text-amber-700" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-bold text-amber-900 flex items-center gap-2">
-                  AI Performance Analysis
-                  <Badge variant="outline" className="text-[10px] uppercase border-amber-300 text-amber-700">Beta</Badge>
-                </h3>
-                <p className="text-amber-800 text-sm italic">
-                  {isGuest ? "This feature is only available for signed up users." : "\"You're a great player! Keep building those wonders.\""}
-                </p>
-              </div>
-              <Button variant="ghost" size="sm" onClick={() => setShowAIAnalysis(false)} className="text-amber-400 hover:text-amber-600"><X className="w-4 h-4" /></Button>
-            </CardContent>
-          </Card>
-        )}
 
         {/* Player Card */}
         <Card className="border-2 border-[#E2725B]/20 shadow-lg overflow-hidden">
@@ -327,6 +283,37 @@ export default function ProfilePage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="flex flex-col items-center gap-4 pt-4 pb-8">
+          <Button 
+            variant="outline" 
+            onClick={() => setShowAIAnalysis(!showAIAnalysis)}
+            className="border-amber-400/50 text-amber-900 hover:bg-amber-50 text-sm gap-2"
+          >
+            <Brain className="w-4 h-4" /> AI Analysis
+          </Button>
+
+          {/* AI Analysis Box */}
+          {showAIAnalysis && (
+            <Card className="w-full border-2 border-amber-400 bg-amber-50 animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <CardContent className="p-4 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                  <Brain className="w-7 h-7 text-amber-700" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-bold text-amber-900 flex items-center gap-2">
+                    AI Performance Analysis
+                    <Badge variant="outline" className="text-[10px] uppercase border-amber-300 text-amber-700">Beta</Badge>
+                  </h3>
+                  <p className="text-amber-800 text-sm italic">
+                    {isGuest ? "This feature is only available for signed up users." : "\"You're a great player! Keep building those wonders.\""}
+                  </p>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setShowAIAnalysis(false)} className="text-amber-400 hover:text-amber-600"><X className="w-4 h-4" /></Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </main>
     </div>
   );

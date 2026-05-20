@@ -6,9 +6,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
-  ArrowLeft, HelpCircle, BookOpen, LayoutGrid, Link2, ChevronRight,
-  Users, Sparkles, ChevronDown, Info, ArrowRight, ArrowUp, Search
+  BookOpen, LayoutGrid, Link2, ChevronRight,
+  Users, Sparkles, ChevronDown, Info, Search
 } from "lucide-react";
+import Header from "@/components/layout/Header";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { rulesData } from "@/data/rules";
 import { effectsData } from "@/data/effects";
@@ -370,21 +371,7 @@ export default function HelpPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0] pb-12">
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-stone-800 to-stone-900 text-white shadow-xl">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 p-1">
-                <ArrowLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5" />
-              <h1 className="text-lg font-bold">Help & Rules</h1>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       <main className="max-w-6xl mx-auto px-4 py-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
