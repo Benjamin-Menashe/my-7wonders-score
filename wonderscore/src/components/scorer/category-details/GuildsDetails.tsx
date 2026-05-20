@@ -1,0 +1,84 @@
+"use client";
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Plus, Minus, X, ChevronDown } from "lucide-react";
+
+interface GuildsCard { id: string; name: string; score: number; description: string; step: number; maxScore?: number; }
+interface GuildsDetailsProps {
+  guildsCards: GuildsCard[];
+  onGuildsCardsChange: (cards: GuildsCard[]) => void;
+  onScoreChange: (score: number) => void;
+}
+
+const guildsCardsList = [
+  { name: "Builders Guild", description: "1 point for each stage you and your neighbors constructed", step: 1 },
+  { name: "Craftsmens Guild", description: "2 points for each gray card your neighbors own", step: 2 },
+  { name: "Decorators Guild", description: "7 points if you constructed all your stages", step: 7, maxScore: 7 },
+  { name: "Magistrates Guild", description: "1 point for each blue card your neighbors own", step: 1 },
+  { name: "Philosophers Guild", description: "1 point for each green card your neighbors own", step: 1 },
+  { name: "Shipowners Guild", description: "1 point for each brown, gray, and purple card you own", step: 1 },
+  { name: "Spies Guild", description: "1 point for each red card your neighbors own", step: 1 },
+  { name: "Traders Guild", description: "1 point for each yellow card your neighbors own", step: 1 },
+  { name: "Workers Guild", description: "1 point for each brown card your neighbors own", step: 1 },
+  { name: "Architects Guild", description: "3 points for each purple card your neighbors own", step: 3 },
+  { name: "Forgers Guild", description: "Fixed 5 points", step: 5, maxScore: 5 },
+  { name: "Gamers Guild", description: "1 point for every 3 coins your neighbors own (max 10)", step: 1, maxScore: 10 },
+  { name: "Shadow Guild", description: "1 point for every black card your neighbors own", step: 1 },
+  { name: "Mourners Guild", description: "1 point for every military victory token your neighbors own", step: 1 },
+];
+
+export const GuildsDetails: React.FC<GuildsDetailsProps> = ({ guildsCards, onGuildsCardsChange, onScoreChange }) => {
+  const calculateScore = (cards: GuildsCard[]) => { const s = cards.reduce((sum, c) => sum + c.score, 0); onScoreChange(s); return s; };
+  const add = (t: typeof guildsCardsList[0]) => { const n = [...guildsCards, { id: `${t.name}-${Date.now()}`, name: t.name, score: 0, description: t.description, step: t.step, maxScore: t.maxScore }]; onGuildsCardsChange(n); calculateScore(n); };
+  const remove = (id: string) => { const n = guildsCards.filter(c => c.id !== id); onGuildsCardsChange(n); calculateScore(n); };
+  const update = (id: string, score: number) => {
+    const card = guildsCards.find(c => c.id === id);
+    const maxScore = card?.maxScore ?? Infinity;
+    const n = guildsCards.map(c => c.id === id ? { ...c, score: Math.min(Math.max(0, score), maxScore) } : c);
+    onGuildsCardsChange(n); calculateScore(n);
+  };
+  const adjust = (id: string, delta: number) => { const c = guildsCards.find(x => x.id === id); if (c) update(id, c.score + delta); };
+  return (
+    <div className="p-3 bg-white border-t">
+      <div className="space-y-4">
+        <div className="flex justify-center">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="justify-between border-gray-300 text-black">Select a guild card... <ChevronDown className="ml-2 h-4 w-4" /></Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-white border shadow-lg z-50 max-h-60 overflow-y-auto">
+              {guildsCardsList.map(t => {
+                const isAdded = guildsCards.some(c => c.name === t.name);
+                return (
+                  <DropdownMenuItem key={t.name} onClick={() => !isAdded && add(t)} disabled={isAdded} className={`${isAdded ? "opacity-50" : ""} cursor-pointer`}>
+                    {t.name}
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        {guildsCards.length > 0 && (
+          <div className="space-y-3">
+            {guildsCards.map(card => (
+              <div key={card.id} className="border rounded-lg p-3 bg-gray-50">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="font-medium text-sm">{card.name}</div>
+                  <div className="flex items-center gap-1">
+                    <Button variant="ghost" size="sm" onClick={() => adjust(card.id, -card.step)} className="p-1 h-6 w-6 hover:bg-gray-200"><Minus className="w-3 h-3" /></Button>
+                    <Input type="number" value={card.score || ""} onChange={(e) => update(card.id, parseInt(e.target.value) || 0)} className="w-16 h-6 text-center text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" min="0" max={card.maxScore} />
+                    <Button variant="ghost" size="sm" onClick={() => adjust(card.id, card.step)} className="p-1 h-6 w-6 hover:bg-gray-200"><Plus className="w-3 h-3" /></Button>
+                    <Button variant="ghost" size="sm" onClick={() => remove(card.id)} className="p-1 h-6 w-6 hover:bg-red-200 ml-1"><X className="w-3 h-3" /></Button>
+                  </div>
+                </div>
+                <div className="text-xs text-gray-600">{card.description}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
