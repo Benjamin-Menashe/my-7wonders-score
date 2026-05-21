@@ -109,8 +109,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
         if (!isUpdate) setSavedGameId(data.game.id);
         setSaved(true);
         toast({
-          title: isUpdate ? "Game updated! ✅" : "Game saved! ✅",
-          description: "Your game has been recorded.",
+          title: "Board saved! ✅",
           duration: 1000,
         });
       } else {

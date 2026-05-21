@@ -149,8 +149,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
         setSavedNightGameId(newNightId);
         setSaved(true);
         toast({
-          title: wasUpdate ? "Game updated! ✅" : "Game saved! ✅",
-          description: `${savedCount} board${savedCount > 1 ? "s" : ""} recorded.`,
+          title: "Board saved! ✅",
           duration: 1000,
         });
       } else {
