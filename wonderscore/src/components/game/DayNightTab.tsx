@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { WonderBoard as WonderBoardType, WonderSide, ScoreCategory } from "@/types/game";
 import { createDefaultScores, calculateTotalScore } from "@/utils/scoreCalculator";
 import WonderBoard from "@/components/scorer/WonderBoard";
@@ -37,7 +38,7 @@ interface DayNightTabProps {
 }
 
 export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }: DayNightTabProps) {
-  const [state, setState] = useState<DayNightState>({ ...createDN(), playerName: defaultPlayerName });
+  const [state, setState] = useLocalStorage<DayNightState>("daynight-state", { ...createDN(), playerName: defaultPlayerName });
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savedDayGameId, setSavedDayGameId] = useState<string | null>(null);

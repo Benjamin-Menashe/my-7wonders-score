@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
 
 export const GUEST_TOKEN_COOKIE = "7w_guest_token";
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 365 days
 
 export async function getOrCreateGuestUser(token: string) {
   return prisma.user.findUnique({ where: { guestToken: token } });

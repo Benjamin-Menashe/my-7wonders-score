@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useCallback, useEffect } from "react";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { WonderBoard as WonderBoardType, WonderSide, ScoreCategory } from "@/types/game";
 import { createDefaultScores, calculateTotalScore } from "@/utils/scoreCalculator";
 import WonderBoard from "@/components/scorer/WonderBoard";
@@ -35,7 +36,7 @@ interface FreeplayTabProps {
 }
 
 export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }: FreeplayTabProps) {
-  const [boards, setBoards] = useState<BoardState[]>([{ ...createBoard("main"), playerName: defaultPlayerName }]);
+  const [boards, setBoards] = useLocalStorage<BoardState[]>("freeplay-boards", [{ ...createBoard("main"), playerName: defaultPlayerName }]);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);

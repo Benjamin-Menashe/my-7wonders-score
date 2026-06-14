@@ -7,7 +7,10 @@ import { prisma } from "@/lib/db";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
-  session: { strategy: "jwt" },
+  session: { 
+    strategy: "jwt",
+    maxAge: 365 * 24 * 60 * 60, // 365 days
+  },
   pages: {
     signIn: "/auth/login",
     error: "/auth/login",
