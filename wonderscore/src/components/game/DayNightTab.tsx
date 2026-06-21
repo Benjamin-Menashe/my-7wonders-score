@@ -15,11 +15,14 @@ interface BoardEntry {
   isWinner: boolean;
 }
 
+/** Persisted state — includes saved game IDs so they survive navigation */
 interface DayNightState {
   board: WonderBoardType;
   playerName: string;
   day: BoardEntry;
   night: BoardEntry;
+  savedDayGameId: string | null;
+  savedNightGameId: string | null;
 }
 
 function createDN(): DayNightState {
@@ -28,21 +31,23 @@ function createDN(): DayNightState {
     playerName: "",
     day: { scores: createDefaultScores(), isWinner: false },
     night: { scores: createDefaultScores(), isWinner: false },
+    savedDayGameId: null,
+    savedNightGameId: null,
   };
 }
 
 interface DayNightTabProps {
   isGuest: boolean;
   userId?: string;
+  storageKey?: string;
   defaultPlayerName?: string;
 }
 
-export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }: DayNightTabProps) {
-  const [state, setState] = useLocalStorage<DayNightState>("daynight-state", { ...createDN(), playerName: defaultPlayerName });
+export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayerName = "" }: DayNightTabProps) {
+  const lsKey = storageKey || `daynight-${userId || "default"}`;
+  const [state, setState] = useLocalStorage<DayNightState>(lsKey, { ...createDN(), playerName: defaultPlayerName });
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [savedDayGameId, setSavedDayGameId] = useState<string | null>(null);
-  const [savedNightGameId, setSavedNightGameId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -84,16 +89,15 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
     try {
       const boardValue = state.board === "unassigned" ? "" : state.board;
       const name = state.playerName || BOARD_LABELS[state.board] || "Player";
-      let newDayId = savedDayGameId;
-      let newNightId = savedNightGameId;
+      let newDayId = state.savedDayGameId;
+      let newNightId = state.savedNightGameId;
       let savedCount = 0;
-      const wasUpdate = (dayTotal > 0 && savedDayGameId !== null) || (nightTotal > 0 && savedNightGameId !== null);
 
       // Save Day side
       if (dayTotal > 0) {
-        const isUpdate = savedDayGameId !== null;
+        const isUpdate = state.savedDayGameId !== null;
         const res = await fetch(
-          isUpdate ? `/api/games/${savedDayGameId}` : "/api/games",
+          isUpdate ? `/api/games/${state.savedDayGameId}` : "/api/games",
           {
             method: isUpdate ? "PUT" : "POST",
             headers: { "Content-Type": "application/json" },
@@ -119,9 +123,9 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
 
       // Save Night side
       if (nightTotal > 0) {
-        const isUpdate = savedNightGameId !== null;
+        const isUpdate = state.savedNightGameId !== null;
         const res = await fetch(
-          isUpdate ? `/api/games/${savedNightGameId}` : "/api/games",
+          isUpdate ? `/api/games/${state.savedNightGameId}` : "/api/games",
           {
             method: isUpdate ? "PUT" : "POST",
             headers: { "Content-Type": "application/json" },
@@ -146,8 +150,7 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
       }
 
       if (savedCount > 0) {
-        setSavedDayGameId(newDayId);
-        setSavedNightGameId(newNightId);
+        setState((prev) => ({ ...prev, savedDayGameId: newDayId, savedNightGameId: newNightId }));
         setSaved(true);
         toast({
           title: "Board saved! ✅",
@@ -166,8 +169,6 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
   const resetGame = () => {
     setState({ ...createDN(), playerName: defaultPlayerName });
     setSaved(false);
-    setSavedDayGameId(null);
-    setSavedNightGameId(null);
   };
 
   const resetScores = () => {
@@ -175,10 +176,10 @@ export default function DayNightTab({ isGuest, userId, defaultPlayerName = "" }:
       ...prev,
       day: { ...prev.day, scores: createDefaultScores(), isWinner: false },
       night: { ...prev.night, scores: createDefaultScores(), isWinner: false },
+      savedDayGameId: null,
+      savedNightGameId: null,
     }));
     setSaved(false);
-    setSavedDayGameId(null);
-    setSavedNightGameId(null);
   };
 
   const shareSummary = async () => {

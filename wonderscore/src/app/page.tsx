@@ -1,6 +1,6 @@
 "use client";
 import { useSession, signOut } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,9 +10,29 @@ import FreeplayTab from "@/components/game/FreeplayTab";
 import DayNightTab from "@/components/game/DayNightTab";
 import Header from "@/components/layout/Header";
 
+/**
+ * Returns a stable per-browser client ID for localStorage namespacing.
+ * Each browser/profile gets its own ID, stored under '7w-client-id'.
+ */
+function getOrCreateClientId(): string {
+  const KEY = "7w-client-id";
+  let id = localStorage.getItem(KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(KEY, id);
+  }
+  return id;
+}
+
 export default function HomePage() {
   const { data: session, status } = useSession();
   const [guestReady, setGuestReady] = useState(false);
+  const [clientId, setClientId] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Generate stable client ID on mount (client-side only)
+    setClientId(getOrCreateClientId());
+  }, []);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -24,6 +44,9 @@ export default function HomePage() {
 
   const isGuest = status === "unauthenticated";
   const displayName = session?.user?.displayName || session?.user?.name || "Guest";
+
+  // Use the session userId for authenticated users, or the stable clientId for guests
+  const storageUserId = session?.user?.id || clientId;
 
   if (status === "loading") {
     return (
@@ -55,19 +78,21 @@ export default function HomePage() {
           </TabsList>
 
           <TabsContent value="freeplay" forceMount className="data-[state=inactive]:hidden">
-            {guestReady && (
+            {guestReady && storageUserId && (
               <FreeplayTab
                 isGuest={isGuest}
                 userId={session?.user?.id}
+                storageKey={`freeplay-${storageUserId}`}
                 defaultPlayerName={isGuest ? "Guest" : displayName}
               />
             )}
           </TabsContent>
           <TabsContent value="daynight" forceMount className="data-[state=inactive]:hidden">
-            {guestReady && (
+            {guestReady && storageUserId && (
               <DayNightTab
                 isGuest={isGuest}
                 userId={session?.user?.id}
+                storageKey={`daynight-${storageUserId}`}
                 defaultPlayerName={isGuest ? "Guest" : displayName}
               />
             )}
@@ -77,3 +102,4 @@ export default function HomePage() {
     </div>
   );
 }
+

@@ -29,34 +29,56 @@ function createBoard(id: string): BoardState {
   };
 }
 
+/** Persisted state shape — includes savedGameId so it survives navigation */
+interface FreeplayPersistedState {
+  boards: BoardState[];
+  savedGameId: string | null;
+}
+
 interface FreeplayTabProps {
   isGuest: boolean;
   userId?: string;
+  storageKey?: string;
   defaultPlayerName?: string;
 }
 
-export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }: FreeplayTabProps) {
-  const [boards, setBoards] = useLocalStorage<BoardState[]>("freeplay-boards", [{ ...createBoard("main"), playerName: defaultPlayerName }]);
+export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayerName = "" }: FreeplayTabProps) {
+  // Namespace the localStorage key per user to prevent cross-user collisions
+  const lsKey = storageKey || `freeplay-${userId || "default"}`;
+  const [persisted, setPersisted] = useLocalStorage<FreeplayPersistedState>(lsKey, {
+    boards: [{ ...createBoard("main"), playerName: defaultPlayerName }],
+    savedGameId: null,
+  });
+
+  const boards = persisted.boards;
+  const savedGameId = persisted.savedGameId;
+
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [savedGameId, setSavedGameId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
     if (defaultPlayerName) {
-      setBoards((prev) => prev.map(b => b.id === "main" ? { ...b, playerName: defaultPlayerName } : b));
+      setPersisted((prev) => ({
+        ...prev,
+        boards: prev.boards.map(b => b.id === "main" ? { ...b, playerName: defaultPlayerName } : b),
+      }));
     }
   }, [defaultPlayerName]);
+
+  const setBoards = useCallback((updater: (prev: BoardState[]) => BoardState[]) => {
+    setPersisted((prev) => ({ ...prev, boards: updater(prev.boards) }));
+  }, [setPersisted]);
 
   const updateBoard = useCallback((id: string, updates: Partial<BoardState>) => {
     setSaved(false);
     setBoards((prev) => prev.map((b) => (b.id === id ? { ...b, ...updates } : b)));
-  }, []);
+  }, [setBoards]);
 
   const updateScore = useCallback((id: string, category: ScoreCategory, value: number) => {
     setSaved(false);
     setBoards((prev) => prev.map((b) => b.id === id ? { ...b, scores: { ...b.scores, [category]: value } } : b));
-  }, []);
+  }, [setBoards]);
 
   const addBoard = () => {
     const newId = `board-${Date.now()}`;
@@ -107,7 +129,7 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
       );
       if (res.ok) {
         const data = await res.json();
-        if (!isUpdate) setSavedGameId(data.game.id);
+        if (!isUpdate) setPersisted((prev) => ({ ...prev, savedGameId: data.game.id }));
         setSaved(true);
         toast({
           title: "Board saved! ✅",
@@ -124,15 +146,20 @@ export default function FreeplayTab({ isGuest, userId, defaultPlayerName = "" }:
   };
 
   const resetGame = () => {
-    setBoards([{ ...createBoard("main"), playerName: defaultPlayerName }]);
+    setPersisted({
+      boards: [{ ...createBoard("main"), playerName: defaultPlayerName }],
+      savedGameId: null,
+    });
     setSaved(false);
-    setSavedGameId(null);
   };
 
   const resetScores = () => {
-    setBoards((prev) => prev.map((b) => ({ ...b, scores: createDefaultScores(), isWinner: false })));
+    setPersisted((prev) => ({
+      ...prev,
+      boards: prev.boards.map((b) => ({ ...b, scores: createDefaultScores(), isWinner: false })),
+      savedGameId: null,
+    }));
     setSaved(false);
-    setSavedGameId(null);
   };
 
   return (
