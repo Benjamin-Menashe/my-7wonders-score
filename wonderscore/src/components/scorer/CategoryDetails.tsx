@@ -51,7 +51,7 @@ export const CategoryDetails: React.FC<CategoryDetailsProps> = ({
   coinTokens = { one: 0, three: 0, six: 0 }, onCoinTokensChange,
   militaryTokens = { minusOne: 0, one: 0, three: 0, five: 0 }, onMilitaryTokensChange,
   debtTokens = { one: 0, two: 0, three: 0, five: 0 }, onDebtTokensChange,
-  scienceSymbols = { gear: 0, tablet: 0, compass: 0 }, onScienceSymbolsChange,
+  scienceSymbols = { gear: 0, tablet: 0, compass: 0, wild: 0 }, onScienceSymbolsChange,
   cultureCards = [], onCultureCardsChange,
   wonderBoard = "alexandria", wonderSide = "day",
   boardStages = [], onBoardStagesChange,

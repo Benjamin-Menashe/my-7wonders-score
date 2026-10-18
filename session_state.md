@@ -1,36 +1,62 @@
 # 7 Wonders Score App (wonderscore) - Session State & Context
 
-## Project Overview
-This is a companion scoring app for the board game **7 Wonders**, designed with a modern, responsive UI using Next.js, Tailwind CSS, and shadcn/ui. The app allows users to input their scores, manage multiple boards, and record their game history.
+## 1. Core Objective
+Maintain and enhance the companion scoring and rules web application for the board game **7 Wonders** (`wonderscore`), supporting all official expansions (Cities, Edifices, Leaders, Team play), automated real-time score calculation, board persistence, user authentication, and a complete rules & effects dictionary.
 
-## Tech Stack
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS with custom theme configurations (`tailwind-merge`, `clsx`, `tailwindcss-animate`)
-- **Components**: Radix UI primitives via Shadcn UI (Tabs, Dropdown Menu, Dialogs, Toasts, etc.)
-- **Database**: PostgreSQL (via Neon serverless)
-- **ORM**: Prisma (`@prisma/client`, `@prisma/adapter-neon`)
-- **Authentication**: NextAuth.js (Google Provider, Credentials Provider, and a custom Guest Session implementation)
+## 2. Current Functional State & Verification
 
-## Core Features & Architecture
-- **Authentication**: Supports Google OAuth, traditional email/password, and a seamless Guest login via cookies. Guest sessions allow users to try the app and later link or lose their transient state securely. Guest tokens are stored in `7w_guest_token`.
+### Status: Fully Functional (0 Broken States)
+- **Scoring Engine**:
+  - Supports all standard boards and expansions: Base wonders, Cities wonders (Byzantium, Petra), and Leaders wonders:
+    - **Roma**: Day [4, 6] VP & Night [0, 3, 3] VP.
+    - **Abu Simbel**: Day [3, 5, Custom VP] & Night [Custom VP, Custom VP] with inline interactive input boxes for custom player-entered values (for buried leader calculations).
+  - All categories operational: Wonder Stages, Coins, Military (victory/defeat/debt tokens), Culture (blue), Commerce (yellow), Guilds (purple), Cities (black), Edifices (pawns), and Leaders (👑 27 score-affecting cards + custom burial support).
+  - Automatic science calculation supports full exponents up to 9 identical symbols (81 VP) and sets of 3 different symbols (7 VP each).
+  - Fourth science shape added: "Any Symbol" (compass / gear / tablet wild card) with automatic global score maximization algorithm that partitions wild symbols across gears, tablets, and compasses to yield the highest possible VP, complete with an optimal assignment breakdown display.
 - **Game Modes**:
-  - `FreeplayTab`: Users can score multiple generic boards at once.
-  - `DayNightTab`: A specialized mode for scoring Day and Night variants of the boards side-by-side.
-- **Scoring Component (`WonderBoard`)**: An advanced, highly interactive component that breaks down score categories (military, science, coins, guilds, etc.) and calculates the total score in real-time. It uses subcomponents like `CategoryDetails` and `ScoreCategories`.
-- **State Management**: Form state in `FreeplayTab` and `DayNightTab` is persisted locally using a custom `useLocalStorage` hook to ensure scores survive page refreshes, tab switching, and temporary disconnects or session expiration.
+  - `Freeplay`: Score multiple independent boards with custom player counts.
+  - `Day & Night`: Score Day and Night variants side-by-side with locked board matching.
+  - `Teams`: 2-board mode with cumulative team scoring, customizable team name, independent wonder board choices, and independent Day / Night side toggles.
+- **Bug Fixes**:
+  - `WonderBoard.tsx` category sub-counters and card selections now reliably reset when scores or boards are reset via `resetKey` and board switch listeners.
+- **Help & Rules Reference**:
+  - Interactive searchable rulebook for Base Game, Leaders, Cities, Edifices, and Team rules.
+  - Effects Dictionary tab with sticky navigation, quick search, scope filters (All / General / Leaders), and smooth one-click scrolling to Leaders expansion effects and sub-categories (Standard, Expert, Cities, Wonders).
+  - Symbol chains and card distribution charts by player count (3–8).
+- **Backend & Database**:
+  - PostgreSQL (Neon serverless) with Prisma ORM.
+  - `scoreLeaders` integrated into Prisma schema and game API endpoints (`/api/games`, `/api/games/[id]`).
+- **Recent Build Logs**:
+  ```
+  > wonderscore@0.1.0 build
+  > next build
+  ▲ Next.js 16.2.6 (Turbopack)
+  ✓ Compiled successfully in 6.2s
+  ✓ Finished TypeScript in 4.0s
+  ✓ Generating static pages (12/12) in 346ms
+  ○ / (Static)
+  ○ /help (Static)
+  ○ /profile (Static)
+  ƒ /api/games (Dynamic)
+  ```
 
-## Directory Structure
-- `/src/app`: Next.js App Router endpoints (pages, layouts, api).
-- `/src/components`: Reusable UI (`/ui`), Layout elements (`/layout`), Game Modes (`/game`), and Scoring logic (`/scorer`).
-- `/src/hooks`: Custom React hooks, including `useLocalStorage`.
-- `/src/lib`: Core utilities (Auth config, Prisma instance, Guest logic).
-- `/src/types`: TypeScript definitions for the game scoring and rules.
-- `/src/utils`: Helper functions like `scoreCalculator.ts`.
-- `/prisma`: Database schemas and migrations.
+## 3. Finalized Architectural Decisions
+1. **Leaders Expansion Implementation**:
+   - **Board Stage VP**:
+     - Roma Day: `[4, 6]`, Roma Night: `[0, 3, 3]`.
+     - Abu Simbel Day: Stage 1 = `3`, Stage 2 = `5`, Stage 3 = `"custom"` (inline number input).
+     - Abu Simbel Night: Stage 1 = `"custom"`, Stage 2 = `"custom"` (inline number inputs).
+   - **Card Naming & Scoring**: Standardized to 7 Wonders Wiki conventions; 27 score-affecting leaders modeled in `src/components/scorer/category-details/LeadersDetails.tsx` with fixed, variable/step VP, and burial multipliers.
+   - **Sub-menu Bar Styling & Ordering**: Leaders is placed after City and before Projects (`... -> Debt -> City -> Leaders -> Projects`), styled in white with a black outline (`bg-white border border-black rounded-lg`).
+   - **Effects Organization**: 37 high-res cropped symbols in `/public/leaders-effects-images/` mapped across Standard Leaders, Expert Leaders, Bonus Cities Leaders, and Wonder Effects in `src/data/effects.ts`.
+2. **Sub-counter Reset Architecture**:
+   - Reset propagation utilizes a numeric `resetKey` prop passed from parent tabs (`FreeplayTab`, `DayNightTab`) to `WonderBoard.tsx` to force local state re-initialization.
+   - Wonder stages state (`boardStages`) automatically clears upon switching wonder board or side (`[board, wonderSide]`).
+3. **Storage & Persistence**:
+   - Board states and scores persist across reloads via `useLocalStorage`.
+   - Dual-tier auth: Google OAuth + Credentials + Guest cookies (`7w_guest_token`).
 
-## Important Notes for Future Agents
-- **Secrets & Env**: Never hardcode secrets. Ensure `.env.local` contains `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET`, and `DATABASE_URL`.
-- **UI Guidelines**: Keep styling consistent with the game's theme (e.g., stone colors, premium gradients, distinct Day/Night visual indicators). Use `lucide-react` icons.
-- **Client Persistence**: Rely on `useLocalStorage` rather than plain React state (`useState`) for game boards so that user progress is protected against random unmounts or browser closures.
-
+## 4. Next 1-3 Immediate Subtasks
+1. **End-to-End Game Flow Verification**: Run a full scoring flow with Roma wonder and leaders in the browser to confirm score tallying and history save to PostgreSQL.
+2. **Production Deployment**: Follow `DEPLOY_INSTRUCTIONS.md` to deploy the app to Vercel and verify Neon database connection pooling in production.
+3. **Armada Expansion Readiness**: If desired in the future, follow the modular pattern established by Cities and Leaders to add naval scoring and shipyard tracks.

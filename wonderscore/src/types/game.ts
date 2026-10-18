@@ -12,6 +12,7 @@ export type WonderBoard =
   | "carthage"
   | "ur"
   | "roma"
+  | "abusimbel"
   | "unassigned";
 
 export type WonderSide = "day" | "night";
@@ -26,8 +27,8 @@ export type ScoreCategory =
   | "guilds"
   | "debt"
   | "city"
-  | "projects"
-  | "leaders";
+  | "leaders"
+  | "projects";
 
 export interface Player {
   id: string;

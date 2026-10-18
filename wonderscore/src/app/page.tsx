@@ -5,9 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Sun, MoonStar, Trophy } from "lucide-react";
+import { Sun, MoonStar, Trophy, Users } from "lucide-react";
 import FreeplayTab from "@/components/game/FreeplayTab";
 import DayNightTab from "@/components/game/DayNightTab";
+import TeamsTab from "@/components/game/TeamsTab";
 import Header from "@/components/layout/Header";
 
 /**
@@ -64,16 +65,21 @@ export default function HomePage() {
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-2 py-4">
         <Tabs defaultValue="freeplay" className="w-full">
-          <TabsList className="w-full grid grid-cols-2 mb-4 bg-stone-100 border border-stone-200">
+          <TabsList className="w-full grid grid-cols-3 mb-4 bg-stone-100 border border-stone-200">
             <TabsTrigger value="freeplay"
-              className="flex items-center gap-2 data-[state=active]:bg-[#5D4037] data-[state=active]:text-white font-medium">
-              <Trophy className="w-4 h-4" />
-              Freeplay
+              className="flex items-center justify-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5D4037] data-[state=active]:text-white font-medium text-xs sm:text-sm py-2">
+              <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Freeplay</span>
             </TabsTrigger>
             <TabsTrigger value="daynight"
-              className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-700 data-[state=active]:to-slate-800 data-[state=active]:text-white font-medium">
-              <Sun className="w-4 h-4" /><span>/</span><MoonStar className="w-4 h-4" />
-              Day & Night
+              className="flex items-center justify-center gap-1.5 sm:gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-700 data-[state=active]:to-slate-800 data-[state=active]:text-white font-medium text-xs sm:text-sm py-2">
+              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="text-[10px]">/</span><MoonStar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Day & Night</span>
+            </TabsTrigger>
+            <TabsTrigger value="teams"
+              className="flex items-center justify-center gap-1.5 sm:gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-700 data-[state=active]:to-amber-900 data-[state=active]:text-white font-medium text-xs sm:text-sm py-2">
+              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Teams</span>
             </TabsTrigger>
           </TabsList>
 
@@ -93,6 +99,16 @@ export default function HomePage() {
                 isGuest={isGuest}
                 userId={session?.user?.id}
                 storageKey={`daynight-${storageUserId}`}
+                defaultPlayerName={isGuest ? "Guest" : displayName}
+              />
+            )}
+          </TabsContent>
+          <TabsContent value="teams" forceMount className="data-[state=inactive]:hidden">
+            {guestReady && storageUserId && (
+              <TeamsTab
+                isGuest={isGuest}
+                userId={session?.user?.id}
+                storageKey={`teams-${storageUserId}`}
                 defaultPlayerName={isGuest ? "Guest" : displayName}
               />
             )}

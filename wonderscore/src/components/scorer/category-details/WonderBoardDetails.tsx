@@ -11,7 +11,7 @@ interface WonderBoardDetailsProps {
   onScoreChange: (score: number) => void;
 }
 
-type StageDef = number | [number, number];
+type StageDef = number | [number, number] | "custom";
 
 const boardStagePoints: Record<WonderBoard, Record<WonderSide, StageDef[]>> = {
   alexandria: { day: [3, 0, 7], night: [0, 0, 7] },
@@ -27,18 +27,41 @@ const boardStagePoints: Record<WonderBoard, Record<WonderSide, StageDef[]>> = {
   carthage: { day: [3, 2, 7], night: [[4, 0], [0, 0]] },
   ur: { day: [3, 0, 7], night: [0, 0, 0] },
   roma: { day: [4, 6], night: [0, 3, 3] },
+  abusimbel: { day: [3, 5, "custom"], night: ["custom", "custom"] },
   unassigned: { day: [], night: [] },
 };
 
 export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
   wonderBoard, wonderSide, boardStages, onBoardStagesChange, onScoreChange,
 }) => {
+  const isStageActive = (stageState: any, def: StageDef) => {
+    if (stageState === false || stageState === undefined || stageState === null) return false;
+    if (def === "custom") {
+      if (typeof stageState === "object" && stageState !== null) {
+        return stageState.completed === true;
+      }
+      return true;
+    }
+    return true;
+  };
+
   const calculateScore = (stages: any[], board: WonderBoard, side: WonderSide) => {
     const pts = boardStagePoints[board][side];
-    const score = stages.reduce((total, completed, index) => {
-      if (completed !== false && pts[index] !== undefined) {
-        if (Array.isArray(pts[index])) {
-          return total + ((pts[index] as number[])[completed as number] || 0);
+    const score = stages.reduce((total, stageState, index) => {
+      if (stageState !== false && pts[index] !== undefined) {
+        if (pts[index] === "custom") {
+          if (typeof stageState === "object" && stageState !== null) {
+            if (stageState.completed) {
+              const num = parseInt(stageState.value) || 0;
+              return total + num;
+            }
+            return total;
+          } else if (typeof stageState === "number") {
+            return total + stageState;
+          }
+          return total;
+        } else if (Array.isArray(pts[index])) {
+          return total + ((pts[index] as number[])[stageState as number] || 0);
         } else {
           return total + (pts[index] as number);
         }
@@ -55,8 +78,28 @@ export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
     const current = [...boardStages];
     while (current.length < pts.length) current.push(false);
     
+    // Custom stage toggle
+    if (pts[stageIndex] === "custom") {
+      const state = current[stageIndex];
+      const isCompleted = isStageActive(state, pts[stageIndex]);
+
+      if (isCompleted) {
+        for (let i = stageIndex; i < current.length; i++) current[i] = false;
+      } else {
+        for (let i = 0; i < stageIndex; i++) if (!isStageActive(current[i], pts[i])) return;
+        const prevVal = typeof state === "object" && state !== null ? state.value : "";
+        current[stageIndex] = { completed: true, value: prevVal !== "" ? prevVal : "" };
+      }
+
+      onBoardStagesChange(current);
+      calculateScore(current, wonderBoard, wonderSide);
+      return;
+    }
+
+    const isCurrentCompleted = isStageActive(current[stageIndex], pts[stageIndex]);
+
     // If it's already completed
-    if (current[stageIndex] !== false) {
+    if (isCurrentCompleted) {
       if (branch !== undefined && current[stageIndex] !== branch) {
         // Switch branches
         current[stageIndex] = branch;
@@ -66,10 +109,31 @@ export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
       }
     } else {
       // Toggle on: ensure previous stages are completed
-      for (let i = 0; i < stageIndex; i++) if (current[i] === false) return;
+      for (let i = 0; i < stageIndex; i++) if (!isStageActive(current[i], pts[i])) return;
       current[stageIndex] = branch !== undefined ? branch : true;
     }
     
+    onBoardStagesChange(current);
+    calculateScore(current, wonderBoard, wonderSide);
+  };
+
+  const handleCustomValueChange = (stageIndex: number, rawValue: string) => {
+    if (!wonderBoard || !wonderSide) return;
+    const pts = boardStagePoints[wonderBoard][wonderSide];
+    const current = [...boardStages];
+    while (current.length < pts.length) current.push(false);
+
+    // Prerequisite check: earlier stages must be built
+    for (let i = 0; i < stageIndex; i++) {
+      if (!isStageActive(current[i], pts[i])) return;
+    }
+
+    const sanitized = rawValue.replace(/[^0-9]/g, "");
+    current[stageIndex] = {
+      completed: true,
+      value: sanitized,
+    };
+
     onBoardStagesChange(current);
     calculateScore(current, wonderBoard, wonderSide);
   };
@@ -88,16 +152,67 @@ export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
   return (
     <div className="p-3 bg-white border-t">
       <div className="flex justify-center">
-        <div className="flex gap-2 items-end">
+        <div className="flex gap-2 items-end flex-wrap justify-center">
           {stagePoints.map((pointsDef, index) => {
-            const isCompleted = current[index] !== false;
-            const canComplete = index === 0 || current[index - 1] !== false;
+            const isCompleted = isStageActive(current[index], pointsDef);
+            const canComplete = index === 0 || isStageActive(current[index - 1], stagePoints[index - 1]);
             const lines = Array.from({ length: index + 1 }, (_, i) => (
               <div key={i} className={`w-6 h-1 rounded-full ${isCompleted ? "bg-yellow-400" : "bg-gray-400"}`} />
             ));
             
+            // Custom Input Stage (e.g. Abu Simbel: buried leader points)
+            if (pointsDef === "custom") {
+              const customVal = typeof current[index] === "object" && current[index] !== null
+                ? current[index].value
+                : (typeof current[index] === "number" ? current[index].toString() : "");
+
+              return (
+                <div
+                  key={index}
+                  className={`min-w-[80px] p-1.5 rounded-lg border-2 flex flex-col items-center justify-between transition-all ${
+                    isCompleted
+                      ? "bg-yellow-50 border-yellow-400 shadow-sm"
+                      : "bg-gray-50 border-gray-300 opacity-80"
+                  }`}
+                >
+                  <div className="flex flex-col gap-0.5 items-center mb-1">{lines}</div>
+                  <div className="flex items-center justify-center gap-1 w-full my-0.5">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      disabled={!canComplete && !isCompleted}
+                      placeholder="VP"
+                      value={customVal}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => handleCustomValueChange(index, e.target.value)}
+                      className={`w-11 h-6 text-center font-bold text-xs rounded border transition-all ${
+                        isCompleted
+                          ? "bg-white border-yellow-400 text-stone-900 focus:outline-none focus:ring-1 focus:ring-yellow-500"
+                          : "bg-gray-100 border-gray-300 text-gray-400"
+                      }`}
+                    />
+                    <span className="text-[10px] font-bold text-stone-500">VP</span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={!canComplete && !isCompleted}
+                    onClick={() => toggle(index)}
+                    className={`h-5 px-2 mt-1 text-[10px] font-bold rounded ${
+                      isCompleted
+                        ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-200 border border-yellow-300"
+                        : "bg-gray-200 text-gray-700 hover:bg-gray-300 border border-gray-300"
+                    }`}
+                  >
+                    {isCompleted ? "Built ✓" : "Build"}
+                  </Button>
+                </div>
+              );
+            }
+
+            // Branching Stage
             if (Array.isArray(pointsDef)) {
-              // Render branching stage
               return (
                 <div key={index} className="flex flex-col gap-1 items-center bg-gray-50 p-1 rounded-lg border border-gray-200 shadow-sm">
                   <div className="flex flex-col gap-0.5 items-center mb-1">{lines}</div>

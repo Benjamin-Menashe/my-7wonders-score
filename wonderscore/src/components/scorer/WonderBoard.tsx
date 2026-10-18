@@ -56,19 +56,19 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Record<ScoreCategory, boolean>>({
     wonder: false, wealth: false, military: false, culture: false, commerce: false,
-    science: false, guilds: false, debt: false, city: false, projects: false, leaders: false,
+    science: false, guilds: false, debt: false, city: false, leaders: false, projects: false,
   });
   const [isEditingName, setIsEditingName] = useState(false);
   const [coinTokens, setCoinTokens] = useState<CoinTokens>({ one: 0, three: 0, six: 0 });
   const [militaryTokens, setMilitaryTokens] = useState<MilitaryTokens>({ minusOne: 0, one: 0, three: 0, five: 0 });
   const [debtTokens, setDebtTokens] = useState<DebtTokens>({ one: 0, two: 0, three: 0, five: 0 });
-  const [scienceSymbols, setScienceSymbols] = useState<ScienceSymbols>({ gear: 0, tablet: 0, compass: 0 });
+  const [scienceSymbols, setScienceSymbols] = useState<ScienceSymbols>({ gear: 0, tablet: 0, compass: 0, wild: 0 });
   const [cultureCards, setCultureCards] = useState<CultureCard[]>([]);
   const [commerceCards, setCommerceCards] = useState<CommerceCard[]>([]);
   const [guildsCards, setGuildsCards] = useState<GuildsCard[]>([]);
   const [cityCards, setCityCards] = useState<CityCard[]>([]);
-  const [projectsCards, setProjectsCards] = useState<ProjectCard[]>([]);
   const [leadersCards, setLeadersCards] = useState<LeaderCard[]>([]);
+  const [projectsCards, setProjectsCards] = useState<ProjectCard[]>([]);
   const [boardStages, setBoardStages] = useState<any[]>([]);
 
   const totalScore = calculateTotalScore(scores);
@@ -78,7 +78,7 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
     if (board === "unassigned") {
       setExpandedCategories({
         wonder: false, wealth: false, military: false, culture: false, commerce: false,
-        science: false, guilds: false, debt: false, city: false, projects: false, leaders: false,
+        science: false, guilds: false, debt: false, city: false, leaders: false, projects: false,
       });
     }
   }, [board]);
@@ -89,7 +89,7 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
       setCoinTokens({ one: 0, three: 0, six: 0 });
       setMilitaryTokens({ minusOne: 0, one: 0, three: 0, five: 0 });
       setDebtTokens({ one: 0, two: 0, three: 0, five: 0 });
-      setScienceSymbols({ gear: 0, tablet: 0, compass: 0 });
+      setScienceSymbols({ gear: 0, tablet: 0, compass: 0, wild: 0 });
       setCultureCards([]);
       setCommerceCards([]);
       setGuildsCards([]);

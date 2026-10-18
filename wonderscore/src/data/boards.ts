@@ -14,10 +14,11 @@ export const BOARD_LABELS: Record<WonderBoard, string> = {
   carthage: "Carthage",
   ur: "Ur",
   roma: "Roma",
+  abusimbel: "Abu Simbel",
   unassigned: "Board",
 };
 
 export const ALL_BOARDS: WonderBoard[] = [
-  "alexandria", "babylon", "byzantium", "carthage", "ephesus", "giza",
+  "abusimbel", "alexandria", "babylon", "byzantium", "carthage", "ephesus", "giza",
   "greatwall", "halicarnassus", "olympia", "petra", "rhodes", "roma", "ur",
 ];

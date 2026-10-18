@@ -19,8 +19,8 @@ export const createDefaultScores = (): Record<ScoreCategory, number> => ({
   commerce: 0,
   science: 0,
   guilds: 0,
-  projects: 0,
   debt: 0,
   city: 0,
   leaders: 0,
+  projects: 0,
 });
