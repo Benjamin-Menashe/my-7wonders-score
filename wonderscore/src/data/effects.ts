@@ -57,3 +57,57 @@ export const effectsData: EffectData[] = [
   { description: "Once this symbol enters play, take the corresponding Participation pawn from the box, and place it on your Wonder board.", images: ["/effects-help-images/9189.jpg"] },
   { description: "Once this symbol enters play, take any Participation pawn from the box and place it on your Wonder board.", images: ["/effects-help-images/9190.jpg"] },
 ];
+
+export interface LeaderEffectData {
+  section: "Standard Leaders" | "Expert Leaders" | "Bonus Cities Leaders" | "Wonder Effects";
+  description: string;
+  images: string[];
+}
+
+export const leadersEffectsData: LeaderEffectData[] = [
+  // Standard Leaders
+  { section: "Standard Leaders", description: "Once this symbol enters play, you may construct all Purple cards for free.", images: ["/leaders-effects-images/std_purple_free.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, recruit all your next Leaders for free.", images: ["/leaders-effects-images/std_leaders_free.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, once per turn, you can buy any resource from the reserve by paying 1 Coin.", images: ["/leaders-effects-images/std_buy_reserve.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, each time you gain a Military Victory token, immediately gain 2 Coins (from the reserve).", images: ["/leaders-effects-images/std_mil_victory_coins.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, each time you construct a Yellow card, immediately gain 2 Coins (from the reserve).", images: ["/leaders-effects-images/std_yellow_coins.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, each time you construct a card for free through chains, immediately gain 2 Coins (from the reserve).", images: ["/leaders-effects-images/std_chain_coins.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, pay 1 fewer resource (your choice) to construct cards of this color (Green, Red, or Blue).", images: ["/leaders-effects-images/std_discount_cards.png"] },
+  { section: "Standard Leaders", description: "Once this symbol enters play, pay 1 fewer resource (your choice) to construct the stages of your Wonder.", images: ["/leaders-effects-images/std_wonder_discount.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain 2 victory points for each Wonder stage constructed in your City.", images: ["/leaders-effects-images/std_wonder_stages_vp.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain the number of victory points indicated for each card of this color in your City (1 VP for Brown, 1 VP for Green, 2 VP for Red, 1 VP for Yellow, 2 VP for Grey, 1 VP for Blue, 2 VP for Purple).", images: ["/leaders-effects-images/std_color_cards_vp.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain the number of victory points indicated for each complete set of Age cards in these colors in your City (3 VP for Blue-Red-Green set; 7 VP for full set of all colors).", images: ["/leaders-effects-images/std_sets_cards_vp.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain 1 extra victory point for each Military Victory token you have in your City.", images: ["/leaders-effects-images/std_mil_token_vp.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain 3 extra victory points for each complete set of 3 different science symbols you have in your City.", images: ["/leaders-effects-images/std_science_set_vp.png"] },
+  { section: "Standard Leaders", description: "At the end of the game, gain 1 extra victory point for each complete set of 3 Coins you have in your City.", images: ["/leaders-effects-images/std_coins_vp.png"] },
+
+  // Expert Leaders
+  { section: "Expert Leaders", description: "As soon as this symbol enters play, immediately gain a Military Victory token for the current Age.", images: ["/leaders-effects-images/exp_mil_token_age.png"] },
+  { section: "Expert Leaders", description: "As soon as this symbol enters play, immediately discard all your Military Defeat tokens. All other players discard 1 of their Military Victory tokens (their choice).", images: ["/leaders-effects-images/exp_discard_mil.png"] },
+  { section: "Expert Leaders", description: "Once this symbol enters play, once per turn, when you gain Coins from the reserve, you take 1 extra Coin.", images: ["/leaders-effects-images/exp_extra_coin_reserve.png"] },
+  { section: "Expert Leaders", description: "Once this symbol enters play, once per turn and per neighbor, gain 1 Coin (from the reserve) after buying a resource from them.", images: ["/leaders-effects-images/exp_coin_after_buy.png"] },
+  { section: "Expert Leaders", description: "Once this symbol enters play, each time you take a Military Defeat token during the Resolution of Military Conflicts, give this token to your winning neighbor.", images: ["/leaders-effects-images/exp_defeat_to_neighbor.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, you can replace 1 science symbol in your City or on your Leaders with the science symbol of your choice.", images: ["/leaders-effects-images/exp_replace_science.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, gain 1 extra science symbol: whichever one you have the most of. In case of tie between multiple science symbols, choose one of the tied symbols.", images: ["/leaders-effects-images/exp_extra_science_most.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, gain 6 victory points if you have no Military Defeat tokens in your City.", images: ["/leaders-effects-images/exp_no_defeat_vp.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, gain 7 victory points if this Leader is the only Leader face up in your City.", images: ["/leaders-effects-images/exp_only_leader_vp.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, for each pair of identical Military Victory tokens you have, gain victory points equal to the value of these tokens (1, 3, or 5).", images: ["/leaders-effects-images/exp_mil_pairs_vp.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, gain 5 victory points only if you have more Coins in your Treasure than each of your neighbors, counted separately.", images: ["/leaders-effects-images/exp_more_coins_vp.png"] },
+  { section: "Expert Leaders", description: "At the end of the game, gain 5 victory points only if you have more cards of this color in your City than each of your neighbors, counted separately (Blue, Red, Yellow, or Green).", images: ["/leaders-effects-images/exp_more_cards_vp.png"] },
+
+  // Bonus Cities Leaders
+  { section: "Bonus Cities Leaders", description: "As soon as this symbol enters play, immediately take 4 Coins (from the reserve). All other players lose as many Coins as the current Age (1, 2, or 3).", images: ["/leaders-effects-images/cit_take4_others_lose.png"] },
+  { section: "Bonus Cities Leaders", description: "Once this symbol enters play, each time you construct a stage of your Wonder, immediately gain 2 Coins (from the reserve). All other players lose 1 Coin.", images: ["/leaders-effects-images/cit_stage_coins_loss.png"] },
+  { section: "Bonus Cities Leaders", description: "Once this symbol enters play, once per Age, you can construct a Black card for free.", images: ["/leaders-effects-images/cit_black_card_free.png"] },
+  { section: "Bonus Cities Leaders", description: "Once this symbol enters play, each time you construct a Black card, immediately gain 2 Coins (from the reserve).", images: ["/leaders-effects-images/cit_black_card_coins.png"] },
+  { section: "Bonus Cities Leaders", description: "Once this symbol enters play, take 1 Diplomacy token (from the reserve) and place it on your Wonder board.", images: ["/leaders-effects-images/cit_diplomacy_token.png"] },
+  { section: "Bonus Cities Leaders", description: "At the end of the game, gain 1 victory point for each Black card in your City.", images: ["/leaders-effects-images/cit_black_card_vp.png"] },
+
+  // Wonder Effects
+  { section: "Wonder Effects", description: "You do not produce a starting resource, but you recruit all of your Leaders for free.", images: ["/leaders-effects-images/won_leaders_free.png"] },
+  { section: "Wonder Effects", description: "You do not produce a starting resource, but you recruit all of your Leaders for 2 Coins less than their initial cost. Your neighbors recruit all of their Leaders for 1 Coin less.", images: ["/leaders-effects-images/won_leaders_discount.png"] },
+  { section: "Wonder Effects", description: "As soon as this symbol enters play, immediately and randomly draw 4 Leader cards from those in the box and add them to your hand of Leaders.", images: ["/leaders-effects-images/won_draw4_leaders.png"] },
+  { section: "Wonder Effects", description: "As soon as this symbol enters play, immediately recruit an extra Leader and pay its cost.", images: ["/leaders-effects-images/won_recruit_extra.png"] },
+  { section: "Wonder Effects", description: "As soon as this symbol enters play, choose one of your previously recruited Leaders and place it face down on the reserved space of your Wonder board. You can no longer benefit from this Leader's effect. At the end of the game, gain victory points equal to double the cost of this Leader. (Note: If you choose a Leader whose cost depends on the current Age, gain 6 victory points at the end of the game).", images: ["/leaders-effects-images/won_bury_leader.png"] },
+];
+

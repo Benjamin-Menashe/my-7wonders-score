@@ -26,6 +26,7 @@ const boardStagePoints: Record<WonderBoard, Record<WonderSide, StageDef[]>> = {
   greatwall: { day: [0, 0, 0, 0], night: [0, 0, 0, 0] },
   carthage: { day: [3, 2, 7], night: [[4, 0], [0, 0]] },
   ur: { day: [3, 0, 7], night: [0, 0, 0] },
+  roma: { day: [4, 6], night: [0, 3, 3] },
   unassigned: { day: [], night: [] },
 };
 

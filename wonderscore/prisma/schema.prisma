@@ -88,4 +88,5 @@ model GamePlayer {
   scoreProjects  Int     @default(0)
   scoreDebt      Int     @default(0)
   scoreCity      Int     @default(0)
+  scoreLeaders   Int     @default(0)
 }

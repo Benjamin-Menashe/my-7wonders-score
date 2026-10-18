@@ -11,6 +11,7 @@ export type WonderBoard =
   | "greatwall"
   | "carthage"
   | "ur"
+  | "roma"
   | "unassigned";
 
 export type WonderSide = "day" | "night";
@@ -25,7 +26,8 @@ export type ScoreCategory =
   | "guilds"
   | "debt"
   | "city"
-  | "projects";
+  | "projects"
+  | "leaders";
 
 export interface Player {
   id: string;

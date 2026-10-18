@@ -166,12 +166,16 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
     }
   };
 
+  const [resetKey, setResetKey] = useState(0);
+
   const resetGame = () => {
+    setResetKey((k) => k + 1);
     setState({ ...createDN(), playerName: defaultPlayerName });
     setSaved(false);
   };
 
   const resetScores = () => {
+    setResetKey((k) => k + 1);
     setState((prev) => ({
       ...prev,
       day: { ...prev.day, scores: createDefaultScores(), isWinner: false },
@@ -246,6 +250,7 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
         onRemove={() => {}}
         onToggleWinner={toggleDayWinner}
         isWinner={state.day.isWinner}
+        resetKey={resetKey}
         hideSideToggle
         hideRemoveButton
         showBoardSelector
@@ -264,6 +269,7 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
         onRemove={() => {}}
         onToggleWinner={toggleNightWinner}
         isWinner={state.night.isWinner}
+        resetKey={resetKey}
         hideSideToggle
         hideRemoveButton
         readonlyName

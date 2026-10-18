@@ -7,3 +7,4 @@ export interface CommerceCard { id: string; name: string; score: number; descrip
 export interface GuildsCard { id: string; name: string; score: number; description: string; step: number; maxScore?: number; }
 export interface CityCard { id: string; name: string; score: number; description?: string; isVariable: boolean; step?: number; }
 export interface ProjectCard { id: string; name: string; score: number; description: string; step: number; }
+export interface LeaderCard { id: string; name: string; score: number; description?: string; isVariable: boolean; step?: number; }

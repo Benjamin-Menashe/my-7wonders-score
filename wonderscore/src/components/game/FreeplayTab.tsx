@@ -145,7 +145,10 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
     }
   };
 
+  const [resetKey, setResetKey] = useState(0);
+
   const resetGame = () => {
+    setResetKey((k) => k + 1);
     setPersisted({
       boards: [{ ...createBoard("main"), playerName: defaultPlayerName }],
       savedGameId: null,
@@ -154,6 +157,7 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
   };
 
   const resetScores = () => {
+    setResetKey((k) => k + 1);
     setPersisted((prev) => ({
       ...prev,
       boards: prev.boards.map((b) => ({ ...b, scores: createDefaultScores(), isWinner: false })),
@@ -211,7 +215,8 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
                 onBoardChange={(board) => updateBoard(b.id, { board })}
                 onRemove={() => removeBoard(b.id)}
                 onToggleWinner={() => toggleWinner(b.id)}
-                isWinner={b.isWinner}
+                isWinner={b.id ? b.isWinner : false}
+                resetKey={resetKey}
                 showBoardSelector
                 hideRemoveButton
               />

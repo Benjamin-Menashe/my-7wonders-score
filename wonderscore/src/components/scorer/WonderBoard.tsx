@@ -12,7 +12,7 @@ import { CategoryDetails } from "./CategoryDetails";
 import { BOARD_LABELS, ALL_BOARDS } from "@/data/boards";
 import { 
   CoinTokens, MilitaryTokens, DebtTokens, ScienceSymbols, 
-  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard 
+  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard, LeaderCard 
 } from "@/types/scoring";
 
 interface WonderBoardProps {
@@ -32,6 +32,7 @@ interface WonderBoardProps {
   readonlyName?: boolean;
   hideSideToggle?: boolean;
   hideRemoveButton?: boolean;
+  resetKey?: number;
 }
 
 // Crown SVG icon — outline when not winner, solid gold when winner
@@ -50,11 +51,12 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
   onToggleWinner, isWinner = false,
   availableBoards = [], showBoardSelector = false,
   readonlyName = false, hideSideToggle = false, hideRemoveButton = false,
+  resetKey = 0,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Record<ScoreCategory, boolean>>({
     wonder: false, wealth: false, military: false, culture: false, commerce: false,
-    science: false, guilds: false, debt: false, city: false, projects: false,
+    science: false, guilds: false, debt: false, city: false, projects: false, leaders: false,
   });
   const [isEditingName, setIsEditingName] = useState(false);
   const [coinTokens, setCoinTokens] = useState<CoinTokens>({ one: 0, three: 0, six: 0 });
@@ -66,14 +68,42 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
   const [guildsCards, setGuildsCards] = useState<GuildsCard[]>([]);
   const [cityCards, setCityCards] = useState<CityCard[]>([]);
   const [projectsCards, setProjectsCards] = useState<ProjectCard[]>([]);
+  const [leadersCards, setLeadersCards] = useState<LeaderCard[]>([]);
   const [boardStages, setBoardStages] = useState<any[]>([]);
 
   const totalScore = calculateTotalScore(scores);
   const isActuallyUnassigned = board === "unassigned";
 
   useEffect(() => {
-    if (board === "unassigned") setExpandedCategories({ wonder: false, wealth: false, military: false, culture: false, commerce: false, science: false, guilds: false, debt: false, city: false, projects: false });
+    if (board === "unassigned") {
+      setExpandedCategories({
+        wonder: false, wealth: false, military: false, culture: false, commerce: false,
+        science: false, guilds: false, debt: false, city: false, projects: false, leaders: false,
+      });
+    }
   }, [board]);
+
+  // Reset internal menu board counts when resetKey is triggered
+  useEffect(() => {
+    if (resetKey > 0) {
+      setCoinTokens({ one: 0, three: 0, six: 0 });
+      setMilitaryTokens({ minusOne: 0, one: 0, three: 0, five: 0 });
+      setDebtTokens({ one: 0, two: 0, three: 0, five: 0 });
+      setScienceSymbols({ gear: 0, tablet: 0, compass: 0 });
+      setCultureCards([]);
+      setCommerceCards([]);
+      setGuildsCards([]);
+      setCityCards([]);
+      setProjectsCards([]);
+      setLeadersCards([]);
+      setBoardStages([]);
+    }
+  }, [resetKey]);
+
+  // Clear completed stages if the board or side changes
+  useEffect(() => {
+    setBoardStages([]);
+  }, [board, wonderSide]);
 
   const handleScoreChange = (category: ScoreCategory, value: string) => {
     onScoreChange(category, value === "" ? 0 : parseInt(value) || 0);
@@ -234,6 +264,7 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
                     debtTokens={debtTokens} onDebtTokensChange={setDebtTokens}
                     wonderBoard={board} wonderSide={wonderSide}
                     boardStages={boardStages} onBoardStagesChange={setBoardStages}
+                    leadersCards={leadersCards} onLeadersCardsChange={setLeadersCards}
                   />
                 )}
               </div>

@@ -96,6 +96,7 @@ export async function POST(req: NextRequest) {
           projects: number;
           debt: number;
           city: number;
+          leaders?: number;
         };
       }>;
     };
@@ -121,6 +122,7 @@ export async function POST(req: NextRequest) {
             scoreProjects: p.scores.projects,
             scoreDebt: p.scores.debt,
             scoreCity: p.scores.city,
+            scoreLeaders: p.scores.leaders || 0,
           })),
         },
       },

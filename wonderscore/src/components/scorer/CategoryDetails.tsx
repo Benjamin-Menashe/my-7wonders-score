@@ -11,9 +11,10 @@ import { WonderBoardDetails } from "./category-details/WonderBoardDetails";
 import { GuildsDetails } from "./category-details/GuildsDetails";
 import { CityDetails } from "./category-details/CityDetails";
 import { ProjectsDetails } from "./category-details/ProjectsDetails";
+import { LeadersDetails } from "./category-details/LeadersDetails";
 import { 
   CoinTokens, MilitaryTokens, DebtTokens, ScienceSymbols, 
-  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard 
+  CultureCard, CommerceCard, GuildsCard, CityCard, ProjectCard, LeaderCard 
 } from "@/types/scoring";
 
 interface CategoryDetailsProps {
@@ -41,6 +42,8 @@ interface CategoryDetailsProps {
   onCityCardsChange?: (cards: CityCard[]) => void;
   projectsCards?: ProjectCard[];
   onProjectsCardsChange?: (cards: ProjectCard[]) => void;
+  leadersCards?: LeaderCard[];
+  onLeadersCardsChange?: (cards: LeaderCard[]) => void;
 }
 
 export const CategoryDetails: React.FC<CategoryDetailsProps> = ({
@@ -56,6 +59,7 @@ export const CategoryDetails: React.FC<CategoryDetailsProps> = ({
   guildsCards = [], onGuildsCardsChange,
   cityCards = [], onCityCardsChange,
   projectsCards = [], onProjectsCardsChange,
+  leadersCards = [], onLeadersCardsChange,
 }) => {
   switch (category) {
     case "wealth": return <WealthDetails coinTokens={coinTokens} onCoinTokensChange={onCoinTokensChange!} onScoreChange={onScoreChange} />;
@@ -68,6 +72,7 @@ export const CategoryDetails: React.FC<CategoryDetailsProps> = ({
     case "projects": return <ProjectsDetails projectsCards={projectsCards} onProjectsCardsChange={onProjectsCardsChange!} onScoreChange={onScoreChange} />;
     case "debt": return <DebtDetails debtTokens={debtTokens} onDebtTokensChange={onDebtTokensChange!} onScoreChange={onScoreChange} />;
     case "city": return <CityDetails cityCards={cityCards} onCityCardsChange={onCityCardsChange!} onScoreChange={onScoreChange} />;
+    case "leaders": return <LeadersDetails leadersCards={leadersCards} onLeadersCardsChange={onLeadersCardsChange!} onScoreChange={onScoreChange} />;
     default: return <div className="p-3 bg-white border-t"><p className="text-sm text-gray-600 text-center">Enter individual victory point components</p></div>;
   }
 };
