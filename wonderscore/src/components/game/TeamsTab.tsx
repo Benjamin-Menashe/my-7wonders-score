@@ -37,7 +37,7 @@ function createDefaultMember(name: string, defaultBoard: WonderBoardType = "unas
 
 function createDefaultTeamsState(defaultName: string = ""): TeamsState {
   return {
-    teamName: "Team",
+    teamName: "",
     member1: createDefaultMember(defaultName || "Player 1", "unassigned", "day"),
     member2: createDefaultMember("Player 2", "unassigned", "day"),
     savedGameId: null,
@@ -185,7 +185,8 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
     const b2Str = state.member2.board !== "unassigned" ? BOARD_LABELS[state.member2.board] : "—";
     const p1Name = state.member1.playerName || "Player 1";
     const p2Name = state.member2.playerName || "Player 2";
-    const text = `🏛️ 7 Wonders Team Score\n👥 ${state.teamName || "Team"}\n━━━━━━━━━━━━━━━━━━━\n👤 ${p1Name} (${b1Str} - ${state.member1.wonderSide}): ${m1Total} pts\n👤 ${p2Name} (${b2Str} - ${state.member2.wonderSide}): ${m2Total} pts\n🏆 Cumulative Team Score: ${combined} pts\n━━━━━━━━━━━━━━━━━━━\nScore your game: ${window.location.origin}`;
+    const teamHeader = state.teamName?.trim() ? `👥 Team: ${state.teamName.trim()}\n` : "";
+    const text = `🏛️ 7 Wonders Team Score\n${teamHeader}━━━━━━━━━━━━━━━━━━━\n👤 ${p1Name} (${b1Str} - ${state.member1.wonderSide}): ${m1Total} pts\n👤 ${p2Name} (${b2Str} - ${state.member2.wonderSide}): ${m2Total} pts\n🏆 Cumulative Team Score: ${combined} pts\n━━━━━━━━━━━━━━━━━━━\nScore your game: ${window.location.origin}`;
     
     try {
       await navigator.clipboard.writeText(text);
@@ -198,72 +199,73 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
   return (
     <div className="space-y-4">
       {/* Controls Bar */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        {/* Team Name Input */}
-        <div className="flex items-center gap-1.5 bg-white border border-stone-200 rounded-lg px-2.5 py-1.5 shadow-sm">
-          <Users className="w-4 h-4 text-amber-700 shrink-0" />
-          <input
-            type="text"
-            value={state.teamName}
-            onChange={(e) => {
-              setSaved(false);
-              setState((p) => ({ ...p, teamName: e.target.value }));
-            }}
-            placeholder="Team Name"
-            className="text-xs font-bold text-stone-850 bg-transparent border-0 focus:outline-none w-24 sm:w-36"
-          />
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={shareSummary}>
-            <Share2 className="w-4 h-4 sm:mr-1" />
-            <span className="hidden sm:inline">Share</span>
-          </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
-                <RefreshCcw className="w-4 h-4 mr-1" /> Reset <ChevronDown className="w-3 h-3 ml-1" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={resetScores} className="cursor-pointer">
-                Reset Scores Only
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={resetGame} className="cursor-pointer text-red-600">
-                Complete Reset
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button size="sm" onClick={saveGame} disabled={saving || saved} className="bg-green-700 hover:bg-green-800 text-white">
-            <Save className="w-4 h-4 mr-1" />
-            {saved ? "Saved!" : "Save"}
-          </Button>
-        </div>
+      <div className="flex items-center justify-end gap-2 flex-wrap">
+        <Button variant="outline" size="sm" onClick={shareSummary}>
+          <Share2 className="w-4 h-4 sm:mr-1" />
+          <span className="hidden sm:inline">Share</span>
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm">
+              <RefreshCcw className="w-4 h-4 mr-1" /> Reset <ChevronDown className="w-3 h-3 ml-1" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={resetScores} className="cursor-pointer">
+              Reset Scores Only
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={resetGame} className="cursor-pointer text-red-600">
+              Complete Reset
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <Button size="sm" onClick={saveGame} disabled={saving || saved} className="bg-green-700 hover:bg-green-800 text-white">
+          <Save className="w-4 h-4 mr-1" />
+          {saved ? "Saved!" : "Save"}
+        </Button>
       </div>
 
-      {/* Cumulative Team Score Banner */}
-      <div className="bg-[#EAEAEA] rounded-lg p-2.5 text-slate-800 shadow-sm border border-stone-300/60 max-w-md mx-auto flex items-center justify-between px-4">
-        <div className="flex flex-col">
-          <div className="text-[9px] font-black opacity-40 uppercase tracking-widest leading-none">
-            Cumulative
-          </div>
-          <div className="text-xs font-black text-amber-950 flex items-center gap-1 mt-0.5">
-            <Users className="w-3 h-3 text-amber-700" />
-            <span className="truncate max-w-[85px]">{state.teamName || "Team"}</span>
+      {/* Cumulative Team Score Banner with Optional Team Name Window */}
+      <div className="bg-[#EAEAEA] rounded-lg p-2.5 text-slate-800 shadow-sm border border-stone-300/60 max-w-md mx-auto flex items-center justify-between gap-3 px-4">
+        {/* Optional Team Name Window next to score */}
+        <div className="flex flex-col flex-1 min-w-0 max-w-[150px] sm:max-w-[170px]">
+          <span className="text-[9px] font-black opacity-45 uppercase tracking-wider leading-none mb-1">
+            Team Name (Optional)
+          </span>
+          <div className="flex items-center gap-1.5 bg-white/90 hover:bg-white focus-within:bg-white focus-within:ring-1 focus-within:ring-amber-500/50 border border-stone-300 rounded-md px-2 py-1 shadow-inner transition-all">
+            <Users className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+            <input
+              type="text"
+              value={state.teamName}
+              onChange={(e) => {
+                setSaved(false);
+                setState((p) => ({ ...p, teamName: e.target.value }));
+              }}
+              placeholder="Enter team name"
+              className="text-xs font-bold text-slate-900 bg-transparent border-0 focus:outline-none w-full placeholder:text-stone-400 placeholder:font-normal"
+            />
           </div>
         </div>
-        <div className="text-3xl font-black tracking-tighter flex-1 text-center text-slate-900">
-          {combined}
+
+        {/* Big Cumulative Total Score */}
+        <div className="flex flex-col items-center justify-center px-1">
+          <span className="text-[9px] font-black opacity-40 uppercase tracking-widest leading-none">
+            Total
+          </span>
+          <div className="text-3xl font-black tracking-tighter text-slate-900 leading-none mt-0.5">
+            {combined}
+          </div>
         </div>
-        <div className="flex flex-col gap-1 text-[11px] font-bold min-w-[100px] items-end border-l border-stone-300/60 pl-3">
+
+        {/* Members Breakdown */}
+        <div className="flex flex-col gap-1 text-[11px] font-bold min-w-[95px] items-end border-l border-stone-300/60 pl-3 shrink-0">
           <div className="flex items-center gap-1.5 leading-none">
             {state.member1.wonderSide === "day" ? (
               <Sun className="w-3 h-3 text-amber-500 shrink-0" />
             ) : (
               <MoonStar className="w-3 h-3 text-slate-700 shrink-0" />
             )}
-            <span className="text-stone-600 truncate max-w-[60px] text-[10px]">
+            <span className="text-stone-600 truncate max-w-[55px] text-[10px]">
               {state.member1.playerName || "P1"}:
             </span>
             <span className="text-slate-900 font-black">{m1Total}</span>
@@ -274,7 +276,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
             ) : (
               <MoonStar className="w-3 h-3 text-slate-700 shrink-0" />
             )}
-            <span className="text-stone-600 truncate max-w-[60px] text-[10px]">
+            <span className="text-stone-600 truncate max-w-[55px] text-[10px]">
               {state.member2.playerName || "P2"}:
             </span>
             <span className="text-slate-900 font-black">{m2Total}</span>

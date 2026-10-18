@@ -16,12 +16,14 @@ Maintain and enhance the companion scoring and rules web application for the boa
 - **Game Modes**:
   - `Freeplay`: Score multiple independent boards with custom player counts.
   - `Day & Night`: Score Day and Night variants side-by-side with locked board matching.
-  - `Teams`: 2-board mode with cumulative team scoring, customizable team name, independent wonder board choices, and independent Day / Night side toggles.
+  - `Teams`: 2-board mode with cumulative team scoring, optional team name input window next to the total score, independent wonder board choices, and independent Day / Night side toggles.
 - **Bug Fixes**:
   - `WonderBoard.tsx` category sub-counters and card selections now reliably reset when scores or boards are reset via `resetKey` and board switch listeners.
 - **Help & Rules Reference**:
   - Interactive searchable rulebook for Base Game, Leaders, Cities, Edifices, and Team rules.
-  - Effects Dictionary tab with sticky navigation, quick search, scope filters (All / General / Leaders), and smooth one-click scrolling to Leaders expansion effects and sub-categories (Standard, Expert, Cities, Wonders).
+  - Distant trading house rule added (4 Coins for neighbor's neighbor, 6 Coins for neighbor's neighbor's neighbor, no market discounts) with styled callout box rendering.
+  - Team play military rules updated to resolve wars against opposing neighbor and equidistant opponent directly across, with diplomacy transferring conflict between opponents.
+  - Effects Dictionary organized into 3 clear groups: "Age cards" (including Cities), "Leader cards" (unified without subsections), and "Wonder stages", with search, jump-to navigation, and zero emojis.
   - Symbol chains and card distribution charts by player count (3–8).
 - **Backend & Database**:
   - PostgreSQL (Neon serverless) with Prisma ORM.
@@ -46,8 +48,9 @@ Maintain and enhance the companion scoring and rules web application for the boa
      - Roma Day: `[4, 6]`, Roma Night: `[0, 3, 3]`.
      - Abu Simbel Day: Stage 1 = `3`, Stage 2 = `5`, Stage 3 = `"custom"` (inline number input).
      - Abu Simbel Night: Stage 1 = `"custom"`, Stage 2 = `"custom"` (inline number inputs).
-   - **Card Naming & Scoring**: Standardized to 7 Wonders Wiki conventions; 27 score-affecting leaders modeled in `src/components/scorer/category-details/LeadersDetails.tsx` with fixed, variable/step VP, and burial multipliers.
+   - **Card Naming & Scoring**: Standardized to 7 Wonders Wiki conventions; 27 score-affecting leaders modeled in `src/components/scorer/category-details/LeadersDetails.tsx` with fixed and variable/step VP.
    - **Sub-menu Bar Styling & Ordering**: Leaders is placed after City and before Projects (`... -> Debt -> City -> Leaders -> Projects`), styled in white with a black outline (`bg-white border border-black rounded-lg`).
+   - **Sub-menu Controls**: Mimics `CityDetails.tsx` with `Add Manually` and `Select Specific Card` (no emojis/crowns), a unified alphabetical dropdown (no separation of City leaders), showing points only for fixed cards, and full interactive step adjustment and explanations once selected.
    - **Effects Organization**: 37 high-res cropped symbols in `/public/leaders-effects-images/` mapped across Standard Leaders, Expert Leaders, Bonus Cities Leaders, and Wonder Effects in `src/data/effects.ts`.
 2. **Sub-counter Reset Architecture**:
    - Reset propagation utilizes a numeric `resetKey` prop passed from parent tabs (`FreeplayTab`, `DayNightTab`) to `WonderBoard.tsx` to force local state re-initialization.

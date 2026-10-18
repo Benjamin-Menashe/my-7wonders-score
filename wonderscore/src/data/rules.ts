@@ -84,6 +84,7 @@ export const rulesData = [
           "• Resources you can buy from your neighbors include: the starting resource on their Wonder board, resources on their Brown cards, and resources on their Grey cards. It is **impossible** to buy resources produced by their Yellow cards or the stages of their Wonder.",
           "• If your neighbor has a card that produces a choice of 1 resource from two resources shown, you can choose which one to buy, regardless of what your neighbor has chosen.",
           "Note: To buy resources, you must spend the required Coins at the beginning of your turn. You cannot use Coins you receive from other players during the same turn. You cannot buy resources from a Building your neighbor constructed that same turn. You can never prevent a player from buying your resources.",
+          "House Rule: You can buy resources from your neighbors' neighbor for 4 Coins, and from your neighbors' neighbors' neighbor for 6 Coins. Commercial discounts (e.g., Markets or Trading Posts) do not work for these distant purchases (no discounts).",
           "Free Cost Through Chains:",
           "• Starting in Age II, certain cards have a free construction condition shown as a chain symbol. If you have previously constructed a card with the same symbol in the upper right corner, you can construct this card for free.",
           "• If you do not have the symbol that corresponds to a card's chain, you can still construct this card by paying its resource cost.",
@@ -284,11 +285,14 @@ export const rulesData = [
         "title": "Team Military Conflicts",
         "content": [
           "You do not enter into conflict with your teammate.",
-          "During the Resolution of Military Conflicts, compare your military strength with your opposing neighbor (the player next to you who is not your teammate) and gain **double** the Military Conflict tokens:",
-          "- If strengths are equal, do not gain tokens.",
-          "- If lower, take **2 Military Defeat** tokens.",
-          "- If higher, take **2 Military Victory** tokens.",
-          "• Diplomacy in Team Play: If you have a Diplomacy token, you must use its effect on yourself only, separate from your team, and then discard it. In this case, you still compare your military strength with your opposing neighbor, but you take only **1 Military Victory or Defeat** token each (instead of 2). If both you and your opposing neighbor use a Diplomacy token, neither one of you takes any tokens."
+          "During the Resolution of Military Conflicts, each player enters into war against two opponents:",
+          "1. The person next to you who isn't your teammate (opposing neighbor).",
+          "2. The person directly across from you (in terms of equidistant table seating).",
+          "For each of these two conflicts, compare your military strength as normal:",
+          "- If strengths are equal, neither player takes a token.",
+          "- If lower, take a **Military Defeat** token (-1 VP).",
+          "- If higher, take the **Military Victory** token corresponding to the current Age (+1 for Age I, +3 for Age II, +5 for Age III).",
+          "• **Diplomacy in Team Play**: If you play a Diplomacy token (from the Cities expansion), you avoid military conflict this Age. Instead, your two opponents (the person next to you and the person directly across from you) fight each other."
         ]
       },
       {

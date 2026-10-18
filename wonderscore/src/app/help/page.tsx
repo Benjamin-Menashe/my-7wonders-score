@@ -12,7 +12,7 @@ import {
 import Header from "@/components/layout/Header";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { rulesData } from "@/data/rules";
-import { effectsData, leadersEffectsData, LeaderEffectData } from "@/data/effects";
+import { ageCardsEffects, leaderCardsEffects, wonderStagesEffects } from "@/data/effects";
 import { baseCards } from "@/data/cards";
 import { chainsData } from "@/data/chains";
 import { cardImagesData } from "@/data/cardImages";
@@ -75,7 +75,7 @@ export default function HelpPage() {
   const [expandedSection, setExpandedSection] = useState<string | null>("base-overview");
   const [searchQuery, setSearchQuery] = useState("");
   const [effectsSearchQuery, setEffectsSearchQuery] = useState("");
-  const [effectsCategoryFilter, setEffectsCategoryFilter] = useState<"all" | "general" | "leaders">("all");
+  const [effectsCategoryFilter, setEffectsCategoryFilter] = useState<"all" | "age" | "leaders" | "wonders">("all");
   const [openSubsections, setOpenSubsections] = useState<Record<string, boolean>>({
     "base-overview": true,
     "leaders-overview": true,
@@ -148,29 +148,23 @@ export default function HelpPage() {
     }
   }, [searchQuery]);
 
-  const filteredGeneralEffects = useMemo(() => {
+  const filteredAgeCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
-    if (!q) return effectsData;
-    return effectsData.filter(e => e.description.toLowerCase().includes(q));
+    if (!q) return ageCardsEffects;
+    return ageCardsEffects.filter(e => e.description.toLowerCase().includes(q));
   }, [effectsSearchQuery]);
 
-  const filteredLeadersEffects = useMemo(() => {
+  const filteredLeaderCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
-    if (!q) return leadersEffectsData;
-    return leadersEffectsData.filter(e => 
-      e.description.toLowerCase().includes(q) || 
-      e.section.toLowerCase().includes(q)
-    );
+    if (!q) return leaderCardsEffects;
+    return leaderCardsEffects.filter(e => e.description.toLowerCase().includes(q));
   }, [effectsSearchQuery]);
 
-  const leadersBySection = useMemo(() => {
-    return {
-      "Standard Leaders": filteredLeadersEffects.filter(e => e.section === "Standard Leaders"),
-      "Expert Leaders": filteredLeadersEffects.filter(e => e.section === "Expert Leaders"),
-      "Bonus Cities Leaders": filteredLeadersEffects.filter(e => e.section === "Bonus Cities Leaders"),
-      "Wonder Effects": filteredLeadersEffects.filter(e => e.section === "Wonder Effects"),
-    };
-  }, [filteredLeadersEffects]);
+  const filteredWonderStages = useMemo(() => {
+    const q = effectsSearchQuery.trim().toLowerCase();
+    if (!q) return wonderStagesEffects;
+    return wonderStagesEffects.filter(e => e.description.toLowerCase().includes(q));
+  }, [effectsSearchQuery]);
 
   if (!mounted) return null;
 
@@ -359,8 +353,8 @@ export default function HelpPage() {
       );
     }
 
-    // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City
-    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions):\s+(.*)/i);
+    // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City, House Rule
+    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules):\s+(.*)/i);
     if (noteMatch) {
       const type = noteMatch[1].toUpperCase();
       const rest = noteMatch[2];
@@ -383,6 +377,9 @@ export default function HelpPage() {
       } else if (type === "NEIGHBORS" || type === "CITY" || type === "DEFINITIONS") {
         bgColor = "bg-purple-50/70 border-purple-200 text-purple-950 shadow-purple-50/20";
         icon = <Info className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />;
+      } else if (type === "HOUSE RULE" || type === "HOUSE RULES") {
+        bgColor = "bg-amber-100/70 border-amber-300 text-amber-950 shadow-amber-100/40 border-2";
+        icon = <Sparkles className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />;
       }
 
       return (
@@ -475,10 +472,7 @@ export default function HelpPage() {
                         return (
                           <Collapsible key={section.id} open={isExpanded} onOpenChange={(isOpen) => setExpandedSection(isOpen ? section.id : null)}>
                             <CollapsibleTrigger className="w-full text-left px-3 py-2 text-sm rounded-md hover:bg-stone-100 text-stone-850 font-bold flex items-center justify-between group transition-colors">
-                              <span className="flex items-center gap-1.5">
-                                {section.id === "leaders" && <span>👑</span>}
-                                {section.title}
-                              </span>
+                              <span>{section.title}</span>
                               <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                             </CollapsibleTrigger>
                             <CollapsibleContent className="pl-4 pr-2 py-1 space-y-1">
@@ -551,10 +545,7 @@ export default function HelpPage() {
                   <Card className="border-amber-200/80 shadow-lg bg-white/95 backdrop-blur-sm overflow-hidden" id="leaders">
                     <div className="h-2 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600" />
                     <CardHeader className="bg-gradient-to-r from-amber-50 via-yellow-50/40 to-amber-50 border-b border-amber-200/60">
-                      <CardTitle className="text-2xl font-black text-amber-950 uppercase tracking-tight flex items-center gap-2.5">
-                        <span className="text-2xl">👑</span>
-                        <span>{leadersRules.title}</span>
-                      </CardTitle>
+                      <CardTitle className="text-2xl font-black text-amber-950 uppercase tracking-tight">{leadersRules.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="p-6 space-y-6">
                       {filterSubsections(leadersRules.subsections).map((sub) => (
@@ -683,23 +674,31 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("general-effects")}
+                    onClick={() => scrollToSection("age-cards")}
                     className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
                   >
-                    📜 General Effects
+                    Age cards ↓
                   </Button>
                   <Button
-                    variant="default"
+                    variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("leaders-effects")}
-                    className="text-xs h-9 font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm shrink-0 flex items-center gap-1.5"
+                    onClick={() => scrollToSection("leader-cards")}
+                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
                   >
-                    <span>👑 Jump to Leaders Effects ↓</span>
+                    Leader cards ↓
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => scrollToSection("wonder-stages")}
+                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                  >
+                    Wonder stages ↓
                   </Button>
                 </div>
               </div>
 
-              {/* Filter Tabs & Section Sub-pills */}
+              {/* Filter Tabs */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/60">
                 {/* Scope selector */}
                 <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-stone-200 shadow-sm text-xs">
@@ -711,67 +710,47 @@ export default function HelpPage() {
                         : "text-stone-600 hover:text-stone-900"
                     }`}
                   >
-                    All ({filteredGeneralEffects.length + filteredLeadersEffects.length})
+                    All ({filteredAgeCards.length + filteredLeaderCards.length + filteredWonderStages.length})
                   </button>
                   <button
-                    onClick={() => setEffectsCategoryFilter("general")}
+                    onClick={() => setEffectsCategoryFilter("age")}
                     className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                      effectsCategoryFilter === "general"
+                      effectsCategoryFilter === "age"
                         ? "bg-[#5D4037] text-white shadow-sm"
                         : "text-stone-600 hover:text-stone-900"
                     }`}
                   >
-                    General Cards ({filteredGeneralEffects.length})
+                    Age cards ({filteredAgeCards.length})
                   </button>
                   <button
                     onClick={() => setEffectsCategoryFilter("leaders")}
-                    className={`px-3 py-1 rounded-md font-semibold transition-colors flex items-center gap-1 ${
+                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
                       effectsCategoryFilter === "leaders"
-                        ? "bg-amber-600 text-white shadow-sm"
-                        : "text-amber-800 hover:text-amber-950 hover:bg-amber-50"
+                        ? "bg-[#5D4037] text-white shadow-sm"
+                        : "text-stone-600 hover:text-stone-900"
                     }`}
                   >
-                    <span>👑 Leaders ({filteredLeadersEffects.length})</span>
+                    Leader cards ({filteredLeaderCards.length})
+                  </button>
+                  <button
+                    onClick={() => setEffectsCategoryFilter("wonders")}
+                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
+                      effectsCategoryFilter === "wonders"
+                        ? "bg-[#5D4037] text-white shadow-sm"
+                        : "text-stone-600 hover:text-stone-900"
+                    }`}
+                  >
+                    Wonder stages ({filteredWonderStages.length})
                   </button>
                 </div>
-
-                {/* Leaders Sub-section Navigation */}
-                {effectsCategoryFilter !== "general" && (
-                  <div className="flex items-center gap-1 text-[11px] overflow-x-auto">
-                    <span className="text-stone-400 font-medium hidden md:inline">Jump:</span>
-                    <button
-                      onClick={() => scrollToSection("leaders-standard")}
-                      className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold border border-amber-200 transition-colors shrink-0"
-                    >
-                      Standard ({leadersBySection["Standard Leaders"].length})
-                    </button>
-                    <button
-                      onClick={() => scrollToSection("leaders-expert")}
-                      className="px-2 py-0.5 rounded bg-purple-100 hover:bg-purple-200 text-purple-900 font-semibold border border-purple-200 transition-colors shrink-0"
-                    >
-                      Expert ({leadersBySection["Expert Leaders"].length})
-                    </button>
-                    <button
-                      onClick={() => scrollToSection("leaders-cities")}
-                      className="px-2 py-0.5 rounded bg-stone-200 hover:bg-stone-300 text-stone-900 font-semibold border border-stone-300 transition-colors shrink-0"
-                    >
-                      Cities ({leadersBySection["Bonus Cities Leaders"].length})
-                    </button>
-                    <button
-                      onClick={() => scrollToSection("leaders-wonders")}
-                      className="px-2 py-0.5 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold border border-emerald-200 transition-colors shrink-0"
-                    >
-                      Wonders ({leadersBySection["Wonder Effects"].length})
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 
             {/* No Results Empty State */}
-            {((effectsCategoryFilter === "all" && filteredGeneralEffects.length === 0 && filteredLeadersEffects.length === 0) ||
-              (effectsCategoryFilter === "general" && filteredGeneralEffects.length === 0) ||
-              (effectsCategoryFilter === "leaders" && filteredLeadersEffects.length === 0)) && (
+            {((effectsCategoryFilter === "all" && filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0) ||
+              (effectsCategoryFilter === "age" && filteredAgeCards.length === 0) ||
+              (effectsCategoryFilter === "leaders" && filteredLeaderCards.length === 0) ||
+              (effectsCategoryFilter === "wonders" && filteredWonderStages.length === 0)) && (
               <Card className="border-stone-200 shadow-md bg-white p-8 text-center max-w-md mx-auto my-6">
                 <HelpCircle className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-stone-850 mb-1">No matching effects found</h3>
@@ -782,30 +761,23 @@ export default function HelpPage() {
               </Card>
             )}
 
-            {/* GENERAL GAME EFFECTS SECTION */}
-            {effectsCategoryFilter !== "leaders" && filteredGeneralEffects.length > 0 && (
-              <section id="general-effects" className="scroll-mt-36 space-y-3">
+            {/* 1. AGE CARDS SECTION (INCLUDES CITIES) */}
+            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "age") && filteredAgeCards.length > 0 && (
+              <section id="age-cards" className="scroll-mt-36 space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
                   <div className="flex items-center gap-2">
-                    <span className="text-xl">📜</span>
-                    <h2 className="text-xl font-bold text-stone-900">General Game & Expansion Effects</h2>
+                    <h2 className="text-xl font-bold text-stone-900">Age cards</h2>
                     <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
-                      {filteredGeneralEffects.length}
+                      {filteredAgeCards.length}
+                    </span>
+                    <span className="text-xs text-stone-500 font-medium">
+                      (Includes Cities)
                     </span>
                   </div>
-                  {effectsCategoryFilter === "all" && (
-                    <button
-                      onClick={() => scrollToSection("leaders-effects")}
-                      className="text-xs text-amber-700 hover:text-amber-900 font-bold flex items-center gap-1 group"
-                    >
-                      <span>Jump to Leaders Effects</span>
-                      <span className="group-hover:translate-y-0.5 transition-transform">↓</span>
-                    </button>
-                  )}
                 </div>
 
                 <div className="flex flex-col space-y-1.5">
-                  {filteredGeneralEffects.map((effect, idx) => (
+                  {filteredAgeCards.map((effect, idx) => (
                     <div key={idx} className="bg-white border border-stone-200 shadow-sm rounded-lg flex flex-row items-stretch overflow-hidden hover:border-stone-300 transition-colors">
                       <div className="bg-white p-0 border-r border-stone-100 flex items-center justify-center w-[30%] sm:w-auto sm:max-w-[45%] shrink-0 m-0">
                         <div className="flex flex-col w-full items-center justify-center gap-0 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-0 m-0 p-0">
@@ -836,229 +808,83 @@ export default function HelpPage() {
               </section>
             )}
 
-            {/* LEADERS EXPANSION EFFECTS SECTION */}
-            {effectsCategoryFilter !== "general" && filteredLeadersEffects.length > 0 && (
-              <section id="leaders-effects" className="scroll-mt-36 mt-10 space-y-6">
-                {/* Section Hero Banner */}
-                <div className="bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700 rounded-2xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
-                  <div className="absolute right-3 -bottom-4 text-8xl opacity-15 select-none pointer-events-none">
-                    👑
-                  </div>
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-2xl">👑</span>
-                      <span className="text-xs uppercase font-extrabold tracking-wider bg-black/25 text-amber-100 px-2.5 py-0.5 rounded-full">
-                        Expansion Effects Dictionary
-                      </span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
-                      Leaders Expansion Effects
-                    </h2>
-                    <p className="text-amber-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
-                      Complete reference of special symbols and abilities from all Standard, Expert, Bonus Cities Leader cards and Wonder boards (Roma).
-                    </p>
-                    
-                    {/* Quick Section Anchor Pills */}
-                    <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/20">
-                      <span className="text-xs font-semibold text-amber-100">Subsections:</span>
-                      <button
-                        onClick={() => scrollToSection("leaders-standard")}
-                        className="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-colors backdrop-blur-sm"
-                      >
-                        Standard Leaders ({leadersBySection["Standard Leaders"].length})
-                      </button>
-                      <button
-                        onClick={() => scrollToSection("leaders-expert")}
-                        className="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-colors backdrop-blur-sm"
-                      >
-                        Expert Leaders ({leadersBySection["Expert Leaders"].length})
-                      </button>
-                      <button
-                        onClick={() => scrollToSection("leaders-cities")}
-                        className="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-colors backdrop-blur-sm"
-                      >
-                        Bonus Cities Leaders ({leadersBySection["Bonus Cities Leaders"].length})
-                      </button>
-                      <button
-                        onClick={() => scrollToSection("leaders-wonders")}
-                        className="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-colors backdrop-blur-sm"
-                      >
-                        Wonder Effects ({leadersBySection["Wonder Effects"].length})
-                      </button>
-                    </div>
+            {/* 2. LEADER CARDS SECTION (NO SUBSECTIONS) */}
+            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "leaders") && filteredLeaderCards.length > 0 && (
+              <section id="leader-cards" className="scroll-mt-36 space-y-3 pt-6">
+                <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-stone-900">Leader cards</h2>
+                    <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
+                      {filteredLeaderCards.length}
+                    </span>
                   </div>
                 </div>
 
-                {/* 1. Standard Leaders Sub-section */}
-                {leadersBySection["Standard Leaders"].length > 0 && (
-                  <div id="leaders-standard" className="scroll-mt-36 space-y-3">
-                    <div className="flex items-center gap-2 pb-2 border-b border-amber-300">
-                      <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
-                      <h3 className="text-lg sm:text-xl font-black text-amber-950">
-                        Standard Leaders Effects
-                      </h3>
-                      <span className="text-xs bg-amber-100 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-full font-bold">
-                        {leadersBySection["Standard Leaders"].length}
-                      </span>
-                    </div>
-                    <div className="flex flex-col space-y-2">
-                      {leadersBySection["Standard Leaders"].map((effect, idx) => (
-                        <div key={idx} className="bg-white border border-stone-200 rounded-xl shadow-sm flex flex-row items-stretch overflow-hidden hover:border-amber-400 hover:shadow-md transition-all">
-                          <div className="bg-stone-50/70 p-2 sm:p-3 border-r border-stone-100 flex items-center justify-center w-[110px] sm:w-[150px] shrink-0">
-                            <div className="relative w-20 h-16 sm:w-28 sm:h-20 flex items-center justify-center">
-                              <Image
-                                src={effect.images[0]}
-                                alt="Standard Leader Effect"
-                                fill
-                                className="object-contain p-1"
-                                unoptimized
-                              />
-                            </div>
-                          </div>
-                          <div className="p-3 sm:p-5 flex flex-col justify-center flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                                Standard Leader
-                              </span>
-                            </div>
-                            <p className="text-xs sm:text-base text-stone-850 leading-relaxed font-medium">
-                              {effect.description}
-                            </p>
-                          </div>
+                <div className="flex flex-col space-y-1.5">
+                  {filteredLeaderCards.map((effect, idx) => (
+                    <div key={idx} className="bg-white border border-stone-200 shadow-sm rounded-lg flex flex-row items-stretch overflow-hidden hover:border-stone-300 transition-colors">
+                      <div className="bg-white p-0 border-r border-stone-100 flex items-center justify-center w-[30%] sm:w-auto sm:max-w-[45%] shrink-0 m-0">
+                        <div className="relative w-full aspect-square sm:w-20 sm:h-20 m-0 p-0">
+                          <Image
+                            src={effect.images[0]}
+                            alt="Leader Card Effect"
+                            fill
+                            className="object-contain p-1"
+                            unoptimized
+                            onError={(e) => {
+                               (e.target as HTMLImageElement).src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+                            }}
+                          />
                         </div>
-                      ))}
+                      </div>
+                      <div className="p-2.5 sm:p-4 flex items-center flex-1">
+                        <p className="text-xs sm:text-base text-stone-800 leading-snug">
+                          {effect.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  ))}
+                </div>
+              </section>
+            )}
 
-                {/* 2. Expert Leaders Sub-section */}
-                {leadersBySection["Expert Leaders"].length > 0 && (
-                  <div id="leaders-expert" className="scroll-mt-36 space-y-3 pt-4">
-                    <div className="flex items-center gap-2 pb-2 border-b border-purple-300">
-                      <span className="w-3 h-3 rounded-full bg-purple-600 inline-block" />
-                      <h3 className="text-lg sm:text-xl font-black text-purple-950">
-                        Expert Leaders Effects
-                      </h3>
-                      <span className="text-xs bg-purple-100 text-purple-900 border border-purple-200 px-2 py-0.5 rounded-full font-bold">
-                        {leadersBySection["Expert Leaders"].length}
-                      </span>
-                    </div>
-                    <div className="flex flex-col space-y-2">
-                      {leadersBySection["Expert Leaders"].map((effect, idx) => (
-                        <div key={idx} className="bg-white border border-stone-200 rounded-xl shadow-sm flex flex-row items-stretch overflow-hidden hover:border-purple-400 hover:shadow-md transition-all">
-                          <div className="bg-stone-50/70 p-2 sm:p-3 border-r border-stone-100 flex items-center justify-center w-[110px] sm:w-[150px] shrink-0">
-                            <div className="relative w-20 h-16 sm:w-28 sm:h-20 flex items-center justify-center">
-                              <Image
-                                src={effect.images[0]}
-                                alt="Expert Leader Effect"
-                                fill
-                                className="object-contain p-1"
-                                unoptimized
-                              />
-                            </div>
-                          </div>
-                          <div className="p-3 sm:p-5 flex flex-col justify-center flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
-                                Expert Leader
-                              </span>
-                            </div>
-                            <p className="text-xs sm:text-base text-stone-850 leading-relaxed font-medium">
-                              {effect.description}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+            {/* 3. WONDER STAGES SECTION */}
+            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "wonders") && filteredWonderStages.length > 0 && (
+              <section id="wonder-stages" className="scroll-mt-36 space-y-3 pt-6">
+                <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-stone-900">Wonder stages</h2>
+                    <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
+                      {filteredWonderStages.length}
+                    </span>
                   </div>
-                )}
+                </div>
 
-                {/* 3. Bonus Cities Leaders Sub-section */}
-                {leadersBySection["Bonus Cities Leaders"].length > 0 && (
-                  <div id="leaders-cities" className="scroll-mt-36 space-y-3 pt-4">
-                    <div className="flex items-center gap-2 pb-2 border-b border-stone-400">
-                      <span className="w-3 h-3 rounded-full bg-stone-800 inline-block" />
-                      <h3 className="text-lg sm:text-xl font-black text-stone-900">
-                        Bonus Cities Leaders Effects
-                      </h3>
-                      <span className="text-xs bg-stone-200 text-stone-900 border border-stone-300 px-2 py-0.5 rounded-full font-bold">
-                        {leadersBySection["Bonus Cities Leaders"].length}
-                      </span>
-                    </div>
-                    <p className="text-xs text-stone-500">
-                      Note: These cards are only used when playing with both the Leaders and Cities expansions.
-                    </p>
-                    <div className="flex flex-col space-y-2">
-                      {leadersBySection["Bonus Cities Leaders"].map((effect, idx) => (
-                        <div key={idx} className="bg-white border border-stone-200 rounded-xl shadow-sm flex flex-row items-stretch overflow-hidden hover:border-stone-500 hover:shadow-md transition-all">
-                          <div className="bg-stone-50/70 p-2 sm:p-3 border-r border-stone-100 flex items-center justify-center w-[110px] sm:w-[150px] shrink-0">
-                            <div className="relative w-20 h-16 sm:w-28 sm:h-20 flex items-center justify-center">
-                              <Image
-                                src={effect.images[0]}
-                                alt="Bonus Cities Leader Effect"
-                                fill
-                                className="object-contain p-1"
-                                unoptimized
-                              />
-                            </div>
-                          </div>
-                          <div className="p-3 sm:p-5 flex flex-col justify-center flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-stone-800 text-stone-100 border border-stone-900">
-                                Cities Leader
-                              </span>
-                            </div>
-                            <p className="text-xs sm:text-base text-stone-850 leading-relaxed font-medium">
-                              {effect.description}
-                            </p>
-                          </div>
+                <div className="flex flex-col space-y-1.5">
+                  {filteredWonderStages.map((effect, idx) => (
+                    <div key={idx} className="bg-white border border-stone-200 shadow-sm rounded-lg flex flex-row items-stretch overflow-hidden hover:border-stone-300 transition-colors">
+                      <div className="bg-white p-0 border-r border-stone-100 flex items-center justify-center w-[30%] sm:w-auto sm:max-w-[45%] shrink-0 m-0">
+                        <div className="relative w-full aspect-square sm:w-20 sm:h-20 m-0 p-0">
+                          <Image
+                            src={effect.images[0]}
+                            alt="Wonder Stage Effect"
+                            fill
+                            className="object-contain p-1"
+                            unoptimized
+                            onError={(e) => {
+                               (e.target as HTMLImageElement).src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+                            }}
+                          />
                         </div>
-                      ))}
+                      </div>
+                      <div className="p-2.5 sm:p-4 flex items-center flex-1">
+                        <p className="text-xs sm:text-base text-stone-800 leading-snug">
+                          {effect.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                )}
-
-                {/* 4. Wonder Effects Sub-section */}
-                {leadersBySection["Wonder Effects"].length > 0 && (
-                  <div id="leaders-wonders" className="scroll-mt-36 space-y-3 pt-4">
-                    <div className="flex items-center gap-2 pb-2 border-b border-emerald-300">
-                      <span className="w-3 h-3 rounded-full bg-emerald-600 inline-block" />
-                      <h3 className="text-lg sm:text-xl font-black text-emerald-950">
-                        Wonder Effects & Roma
-                      </h3>
-                      <span className="text-xs bg-emerald-100 text-emerald-900 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
-                        {leadersBySection["Wonder Effects"].length}
-                      </span>
-                    </div>
-                    <div className="flex flex-col space-y-2">
-                      {leadersBySection["Wonder Effects"].map((effect, idx) => (
-                        <div key={idx} className="bg-white border border-stone-200 rounded-xl shadow-sm flex flex-row items-stretch overflow-hidden hover:border-emerald-400 hover:shadow-md transition-all">
-                          <div className="bg-stone-50/70 p-2 sm:p-3 border-r border-stone-100 flex items-center justify-center w-[110px] sm:w-[150px] shrink-0">
-                            <div className="relative w-20 h-16 sm:w-28 sm:h-20 flex items-center justify-center">
-                              <Image
-                                src={effect.images[0]}
-                                alt="Wonder Leader Effect"
-                                fill
-                                className="object-contain p-1"
-                                unoptimized
-                              />
-                            </div>
-                          </div>
-                          <div className="p-3 sm:p-5 flex flex-col justify-center flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
-                                Wonder Ability
-                              </span>
-                            </div>
-                            <p className="text-xs sm:text-base text-stone-850 leading-relaxed font-medium">
-                              {effect.description}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                  ))}
+                </div>
               </section>
             )}
           </TabsContent>
