@@ -7,89 +7,91 @@ export const rulesData = [
         "id": "base-overview",
         "title": "Overview of the Game",
         "content": [
-          "A game plays over **3 rounds**, called **Ages**, during which you simultaneously play cards one by one to develop your City. These cards represent the different Buildings you can construct: resource production, civil, commercial, military, scientific, and guild Buildings.",
-          "At the end of each Age, head to war with your two neighbors. At the close of 3 Ages, count your total victory points provided by your City, Wonder, military prowess, and Treasure. The player with the highest score wins the game.",
-          "Definitions: The following key terms are used throughout the rules:",
-          "• **Neighbors**: The term neighbors refers to the player directly on your left and the player directly on your right.",
-          "• **City**: The term City refers to your developments, which includes your Wonder board and constructed cards."
+          "A game spans **3 rounds (Ages)**. In each Age, players simultaneously draft and play cards to develop their City.",
+          "Cards represent Buildings across seven categories: resource production, civilian structures, commercial buildings, military structures, scientific buildings, and guilds.",
+          "At the end of each Age, players resolve military conflicts with their two adjacent neighbors. After Age III, players tally victory points from their Wonder stages, constructed buildings, military conflict tokens, and treasury. The player with the highest score wins.",
+          "Definitions: Key terminology used throughout the rules:",
+          "• **Neighbors**: The player seated directly to your left and the player seated directly to your right.",
+          "• **City**: The sum of your developments, consisting of your Wonder board and all constructed cards."
         ]
       },
       {
         "id": "base-elements",
         "title": "Elements of the Game",
         "content": [
-          "**Wonder Board**: Each board represents a Wonder you can construct during the game. Wonders have a **Day side** and a **Night side** showing two, three, or four different construction stages. Each construction stage has a cost and an effect. Your Wonder board will also provide you with a starting resource.",
-          "**Age Cards**: Age cards represent Buildings you can construct during the game. The back of each card indicates to which Age the card belongs (Age I, Age II, and Age III). There are **seven different types of cards**:",
-          "• **Brown cards (common resources)**: Provide common resources: **Clay**, **Stone**, **Ore**, and **Wood**.",
-          "• **Grey cards (rare resources)**: Provide rare resources: **Glass**, **Cloth**, and **Papyrus**.",
-          "• **Red cards (military)**: Increase your military strength.",
-          "• **Blue cards (culture)**: Provide victory points.",
-          "• **Yellow cards (commerce)**: Provide commercial advantages or Coins.",
-          "• **Green cards (science)**: Provide scientific advancements in three domains: **Tablet**, **Compass**, and **Gear**.",
-          "• **Purple cards (guilds)**: Provide victory points according to certain conditions at the end of the game.",
-          "On the front of each Age card is a cost zone, an effect, a name, a colorblind friendly symbol, possibly one or two chain symbols, and a minimum number of players required. On the back is the number of the Age and the direction for passing.",
-          "**Coins**: Coins represent your Treasure. They are worth 1 or 3.",
-          "Note: In these rules, when you see **x Coins**, the **x** corresponds to the total value of your Coins. In other words, **Take x Coins** means you take Coins worth a total of x.",
-          "**Military Conflict Tokens**: Military Conflict tokens represent your Military Victories and Defeats. There are four types: Military Defeat -1 tokens, Military Victory +1 tokens (Age I), Military Victory +3 tokens (Age II), and Military Victory +5 tokens (Age III)."
+          "• **Wonder Board**: Each board represents an ancient Wonder with a **Day side** and a **Night side**, featuring 2 to 4 construction stages. Each stage specifies a construction cost and granted effect. The top-left corner indicates your City's permanent starting resource.",
+          "• **Age Cards**: Represent buildings constructed throughout the game across **seven categories**:",
+          "- **Brown cards (Raw Materials)**: Produce common resources: **Clay**, **Stone**, **Ore**, or **Wood**.",
+          "- **Grey cards (Manufactured Goods)**: Produce rare resources: **Glass**, **Cloth**, or **Papyrus**.",
+          "- **Red cards (Military)**: Provide shields that increase military strength.",
+          "- **Blue cards (Civilian)**: Provide direct victory points.",
+          "- **Yellow cards (Commercial)**: Provide coins, trade discounts, or commercial resource options.",
+          "- **Green cards (Scientific)**: Provide scientific symbols in three disciplines: **Tablet**, **Compass**, or **Gear**.",
+          "- **Purple cards (Guilds)**: Provide end-game victory points based on specific criteria in your City and/or neighboring Cities.",
+          "• **Card Anatomy**: The card front displays construction cost (top-left), card effect (top-right/center), card name, colorblind symbol, chain symbols (if applicable), and minimum player count requirement (bottom). The card back displays the Age number (I, II, III) and drafting direction arrow.",
+          "• **Coins**: Denominations are 1 and 3, representing treasury wealth.",
+          "Note: In rules and card texts, **x Coins** refers to total coin value, not token count (e.g., 'Take 3 Coins' means gain 3 total coin value).",
+          "• **Military Conflict Tokens**: Awarded at the end of each Age based on combat outcomes against neighbors:",
+          "- **Military Defeat**: -1 VP (all Ages).",
+          "- **Military Victory**: +1 VP (Age I), +3 VP (Age II), and +5 VP (Age III)."
         ]
       },
       {
         "id": "base-setup",
         "title": "Setup",
         "content": [
-          "1. **Wonder Board**: Each player randomly takes a Wonder Board and places it in front of themself, with the gameplay side facing up (**Day** or **Night**). We recommend playing 2 consecutive games, one with Day side and one with Night side.",
-          "2. **Starting Coins**: Take **3 Coins (worth 1)** and place them on your Wonder board. These Coins make up your starting Treasure. Place the leftover Coins in the middle of the table to make the Coin reserve.",
-          "3. **Military Tokens**: Place all of the Military Conflict tokens in the middle of the table to make the Military Conflict token reserve.",
-          "4. **Prepare the Age cards**:",
-          "• Separate the Age cards into three decks: Age I, Age II, and Age III.",
-          "• For each Age, sort the cards by the minimum number of players required and keep only the cards with a number less than or equal to the number of players. Put the other cards back in the box.",
-          "• In the Age III deck, take all the Purple cards (Guilds). Randomly draw as many cards from these as the **number of players + 2** and keep them face down. Add these cards to the other Age III cards. Put the other Purple cards back in the box.",
-          "• Shuffle each decks of Age cards and put them face down in the middle of the table.",
-          "Example: In a 5-player game, keep all cards with 3+, 4+, and 5+ in each deck of Age cards. For Age III, you will randomly draw 7 Purple cards (5 players + 2) and shuffle them with the other cards."
+          "1. **Wonder Board**: Each player randomly receives a Wonder board. All players agree beforehand to play either the **Day side** or the **Night side**.",
+          "2. **Starting Treasury**: Each player takes **3 Coins** (value 1) and places them on their Wonder board. Place remaining coins in the center of the table as the bank reserve.",
+          "3. **Military Tokens**: Sort all Military Conflict tokens into a central reserve.",
+          "4. **Prepare Age Decks**:",
+          "• Separate the cards into three decks: Age I, Age II, and Age III.",
+          "• **Filter by Player Count**: For each deck, retain only cards marked with a player count less than or equal to the active number of players. Return higher-count cards to the box (e.g., in a 4-player game, remove cards marked 5+, 6+, and 7+).",
+          "• **Prepare Age III Guilds**: Randomly draw Purple cards equal to **player count + 2** without revealing them. Shuffle these into the Age III deck and return unused Guilds to the box.",
+          "• **Shuffle**: Shuffle each Age deck thoroughly and place them face down.",
+          "Example: In a 5-player game, keep cards marked 3+, 4+, and 5+ in all decks. For Age III, shuffle 7 randomly drawn Guild cards (5 + 2) into the deck."
         ]
       },
       {
         "id": "base-gameplay",
         "title": "Gameplay & Turn Structure",
         "content": [
-          "A game plays over three successive rounds: **Age I**, **Age II**, then **Age III**. Each round plays in a similar fashion. Victory points are scored at the end of Age III.",
-          "At the start of each Age, take the corresponding deck of cards (I, II, or III) and randomly deal **7 cards** to each player face down. These cards will make up your starting hand.",
-          "Each Age has 6 turns during which you all play simultaneously. A turn is comprised of three actions, which happen in this order:",
-          "1. **CHOOSE A CARD**: Take stock of the cards in your hand without showing them to the other players. From these cards, choose 1 and place it face down in front of you. Set the remaining cards aside face down.",
-          "2. **PLAY THIS CARD**: When everyone has chosen a card, play them simultaneously. You can use this card to complete **one single action** from the ones listed below:",
-          "• **A. Construct the Building on your card**: To construct the Building on your card, pay any listed costs and place it face up above your Wonder board. Stack cards of the same color making sure to keep their effects visible and stack resources above your starting resource.",
-          "• **B. Construct a stage of your Wonder**: To construct a stage of your Wonder, pay only the cost shown on your Wonder board for this stage. Put your card face down under your board so that half is covered by the stage of the Wonder you are constructing. The effect of this stage is now available for the rest of the game. You may play any card as a Wonder stage, ignoring its cost and effects.",
-          "• **C. Sell the card**: To gain Coins, you can sell your card. To do so, discard your card face down in the middle of the table (onto a pile that makes up the discard) and take **3 Coins** from the reserve that you add to your Treasure.",
-          "3. **PASS YOUR HAND**: When all players have completed their action, take the cards you did not choose and give them to the neighbor on your **left** (during Ages I and III) or to the neighbor on your **right** (during Age II). The direction for passing is shown on the back of the Age cards. You will receive a hand of cards from your neighbor. These cards will make up your new hand of cards for the next turn. You will have one fewer cards each turn, and will ultimately have only two on the last turn.",
-          "Last Turn: At the start of the last turn of each Age, you will receive a hand of 2 cards from your neighbor. Choose 1 of these cards and discard the other face down to the discard pile. The discarded card **does not** give you any Coins. Play your sixth and last card as normal. Continue to the Resolution of Military Conflicts.",
-          "Important: You can **never** construct two identical Buildings, meaning no two cards in your City can have the same name.",
-          "Reminder: Wonder stages can be constructed at any moment during the game. In other words, you can construct the first stage of your Wonder in Age I, II, or III. However, you are required to construct the stages of your Wonder from left to right (stage 1 before stage 2, then stage 2 before stage 3). Constructing stages of your Wonder is optional."
+          "The game plays over 3 successive rounds (**Age I**, **Age II**, and **Age III**). At the start of each Age, deal **7 cards** face down to each player.",
+          "Each Age consists of **6 turns** played simultaneously. Every turn follows three sequential steps:",
+          "1. **Choose a Card**: Examine your hand secretly, select 1 card, and place it face down in front of you. Set your remaining cards aside.",
+          "2. **Play the Card**: Once all players have chosen, reveal cards simultaneously and resolve **one** of three actions:",
+          "• **A. Construct the Building**: Pay the card's cost (if any) and place it face up in your City. Stack cards of the same color with names and effects clearly visible.",
+          "• **B. Construct a Wonder Stage**: Pay the cost shown on the next available Wonder stage (from left to right). Slide the chosen card face down beneath that stage so it is partially covered. The card's printed identity, cost, and effects are ignored.",
+          "• **C. Discard for 3 Coins**: Discard the card face down into the central discard pile and take **3 Coins** from the reserve.",
+          "3. **Pass Remaining Cards**: Pass your remaining hand to your adjacent neighbor:",
+          "• **Age I & Age III**: Pass to the **left** (clockwise).",
+          "• **Age II**: Pass to the **right** (counterclockwise).",
+          "Last Turn: On Turn 6, you receive 2 cards from your neighbor. Choose 1 to play normally, then discard the unchosen 7th card face down to the discard pile without taking coins. Then proceed to Military Conflicts.",
+          "Important: You can **never** construct two identical buildings—no two cards in your City may share the same name.",
+          "Clarification: When retrieving and constructing a card from the discard pile (e.g., via Halicarnassus or Manneken Pis), the duplicate building rule still strictly applies—you cannot construct a card that shares a name with one already in your City.",
+          "Reminder: Wonder stages must be constructed strictly from left to right (Stage 1, then Stage 2, etc.). Building Wonder stages is optional and can be completed during any Age."
         ]
       },
       {
         "id": "base-constructing",
         "title": "Constructing & Commerce",
         "content": [
-          "During the entire game, you will have the option of constructing Buildings or Wonder stages. To do this, you must pay the corresponding construction cost, shown on the cost zone of cards or each of the Wonder stages.",
-          "There are different types of costs:",
-          "• **A. No cost**: If the cost zone is empty, the card is free and requires no resources or Coins to be constructed.",
-          "• **B. Coin cost**: Certain cards cost Coins. Pay the indicated number of Coins from your Treasure and place them in the reserve when constructing the Building on the card.",
-          "• **C. Resource cost**: Certain cards and Wonder stages require one or more resources to be constructed. You can use resources produced by your City and/or buy resources from your neighbors.",
-          "Using resources produced by your City: You produce one resource per resource symbol shown in your City: starting resource on your Wonder board, Grey, Brown, and Yellow cards, and certain Wonder stages. Each resource symbol can only be used once per turn. Resources used for constructing are never lost and can be used on every turn of the entire game.",
-          "Buying resources from a neighboring City:",
-          "• If your City does not produce the resources needed to construct a card or Wonder stage, check your neighbors' Cities. If they produce the resources you need, you can buy these resources from them.",
-          "• For each resource bought, give **2 Coins** to the owner of the resource.",
-          "• This player keeps their card and can still use the resource you just bought. Both of your neighbors can buy the same resource from your City.",
-          "• Each resource symbol can only be bought once per turn by the same player. Resources must be used on the same turn as they were bought.",
-          "• Resources you can buy from your neighbors include: the starting resource on their Wonder board, resources on their Brown cards, and resources on their Grey cards. It is **impossible** to buy resources produced by their Yellow cards or the stages of their Wonder.",
-          "• If your neighbor has a card that produces a choice of 1 resource from two resources shown, you can choose which one to buy, regardless of what your neighbor has chosen.",
-          "Note: To buy resources, you must spend the required Coins at the beginning of your turn. You cannot use Coins you receive from other players during the same turn. You cannot buy resources from a Building your neighbor constructed that same turn. You can never prevent a player from buying your resources.",
-          "House Rule: You can buy resources from your neighbors' neighbor for 4 Coins, and from your neighbors' neighbors' neighbor for 6 Coins. Commercial discounts (e.g., Markets or Trading Posts) do not work for these distant purchases (no discounts).",
-          "Free Cost Through Chains:",
-          "• Starting in Age II, certain cards have a free construction condition shown as a chain symbol. If you have previously constructed a card with the same symbol in the upper right corner, you can construct this card for free.",
-          "• If you do not have the symbol that corresponds to a card's chain, you can still construct this card by paying its resource cost.",
-          "• Certain cards grant access to two chains; in this case, you will see two symbols in the upper right corner of the card.",
-          "Example: In Age I, if you constructed the **Theater** in your City, you can construct the **Gardens** in Age III for free, since you have the corresponding chain symbol."
+          "To construct a Building or Wonder stage, you must pay its listed cost from your City's resources, coins, or neighbor trade:",
+          "• **Free (No Cost)**: If the cost area is empty, the card is constructed for free.",
+          "• **Coin Cost**: Pay the required coin value directly to the bank reserve.",
+          "• **Resource Cost**: Requires specific resources produced by your City and/or bought from adjacent neighbors.",
+          "• **Chains (Free Construction)**: Starting in Age II, cards may show a chain prerequisite icon. If your City already contains the building named or symbolized, you construct the card for free, bypassing all resource and coin costs.",
+          "Clarification: Buildings constructed for free (e.g., via Olympia's Wonder ability) still provide their printed chain prerequisite icons for free construction in future Ages.",
+          "Clarification: **Resources are never consumed or discarded.** Each resource icon in your City (Wonder base, Brown cards, Grey cards, Yellow cards, Wonder stages) produces 1 unit of that resource every turn for the rest of the game.",
+          "Commerce (Buying from Neighbors):",
+          "• **Base Price**: Pay **2 Coins** directly to the neighboring owner for each resource purchased (reduced to **1 Coin** with relevant commercial buildings like East/West Trading Post or Marketplace).",
+          "• **Non-Depleting**: The owner retains full use of their resources that turn, and both neighbors can buy the same resource simultaneously.",
+          "• **Multi-Resource Purchases**: You may purchase multiple resources from the *same* neighbor on a single turn, provided they produce multiple distinct eligible resource symbols (e.g., 1 on their Wonder board and 1 on a Brown card). Each individual printed symbol can only be bought once per turn.",
+          "• **Eligible Resources**: You may only buy a neighbor's starting Wonder resource, Brown cards (raw materials), and Grey cards (manufactured goods).",
+          "• **Ineligible Resources**: You **cannot** buy resources produced by commercial cards (Yellow), Wonder stage abilities, or buildings constructed during the current turn.",
+          "• **Multi-Resource Cards**: For dual-resource cards (e.g., Clay/Stone), the buyer selects which resource to produce for that transaction, independent of the owner's choice.",
+          "• **Trade Timing & Rules**: Coins spent on trade must come from your treasury at the start of the turn. You cannot spend coins earned from neighbors buying from you during that same turn. A player can **never** refuse to sell an eligible resource.",
+          "House Rule: Distant Commerce allows buying from a neighbor's neighbor for **4 Coins**, and from a neighbor's neighbor's neighbor for **6 Coins**. Commercial discounts do not apply to distant purchases.",
+          "Example: In Age I, building the **Theater** provides the mask chain icon. In Age III, you can construct the **Gardens** for free instead of paying 2 Clay + 1 Ore."
         ]
       },
       {
@@ -97,37 +99,35 @@ export const rulesData = [
         "title": "Resolution of Military Conflicts",
         "content": [
           "Each Age ends with the Resolution of Military Conflicts.",
-          "Count all military symbols (shields) on cards you have constructed and those on your Wonder board, if any, to determine your military strength. Then compare your total military strength with that of each of your neighbors.",
-          "For each neighbor:",
-          "• If your military strengths are equal, neither one of you takes a token.",
-          "• If your military strength is lower, take a **Military Defeat** token (-1 Victory Point).",
-          "• If your military strength is higher, take the **Military Victory** token that corresponds to the current Age:",
-          "- **Age I**: +1 Victory Point token",
-          "- **Age II**: +3 Victory Points token",
-          "- **Age III**: +5 Victory Points token",
-          "After the Resolution of Conflicts, the current Age ends and you continue to the next Age. After the Resolution of Conflicts in Age III, continue to the End of the game.",
-          "Example: At the end of Age II, your military strength is 4. The strength of the neighbor on your left is 5 and the strength of the one to your right is 2. You suffer a Defeat against the neighbor on your left and therefore take a Military Defeat token (-1). You emerge as the victor of the Conflict against the neighbor on your right and take a Victory token (+3) for Age II."
+          "Count all shield icons on your constructed cards and Wonder stages to determine your military strength. Compare your total strength against each adjacent neighbor independently.",
+          "For each neighbor comparison:",
+          "• **Victory (Higher Strength)**: Take a Military Victory token for the current Age: **+1 VP** in Age I, **+3 VP** in Age II, or **+5 VP** in Age III.",
+          "• **Defeat (Lower Strength)**: Take a **Military Defeat token (-1 VP)**.",
+          "• **Tie (Equal Strength)**: Neither player takes a token.",
+          "Note: Each player receives at most two tokens per Age (one per neighbor). After resolving conflicts, proceed to the next Age (or end-game scoring after Age III).",
+          "Example: At the end of Age II, your military strength is 4. Your left neighbor has strength 5 and your right neighbor has strength 2. You suffer a defeat on the left (take a -1 Defeat token) and win on the right (take a +3 Victory token)."
         ]
       },
       {
         "id": "base-scoring",
         "title": "End of the Game & Scoring",
         "content": [
-          "The game ends at the close of Age III, after the Resolution of Military Conflicts. Proceed with counting victory points. The player with the highest score wins the game. If there is a tie, all tied players share the victory.",
-          "Counting victory points: Use the score pad to count your victory points in the following categories:",
-          "1. **Wonder Board**: Add victory points from constructed stages of your Wonder.",
-          "2. **Wealth**: Earn **1 victory point** for each complete set of **3 Coins** in your Treasure.",
-          "3. **Military**: Add the value of all your Military Defeat and Victory tokens to determine your score for Military Conflicts (the total may be a negative number).",
-          "4. **Culture**: Add victory points on Blue cards in your City.",
-          "5. **Commerce**: Add any victory points on Yellow cards in your City, according to the effects described on the cards.",
-          "6. **Guilds**: Add victory points on Purple cards in your City, according to the effects described on the cards and neighbors' Cities.",
-          "7. **Science**: Count all of the science symbols in your City and on constructed stages of your Wonder, if any. These symbols provide victory points in **two different ways which will be added together**:",
-          "• **Identical symbols**: Check how many identical symbols you have for each type of symbol (Tablet, Compass, Gear) and refer to the calculations below. You score points equal to the number of symbols multiplied by itself (squared). For example: 1 symbol = 1 VP, 2 symbols = 4 VP, 3 symbols = 9 VP, 4 symbols = 16 VP, 5 symbols = 25 VP, 6 symbols = 36 VP.",
-          "• **Sets of 3 different symbols**: For each complete set of 3 different science symbols, gain **7 victory points**.",
-          "Example of Science Scoring: If you have 3 Tablets, 1 Compass, and 1 Gear:",
-          "• From identical symbols: 3 Tablets = 9 points (3x3), 1 Compass = 1 point (1x1), 1 Gear = 1 point (1x1) for a total of 11 points.",
-          "• From sets of 3 different symbols: You have 1 complete set (1 Tablet + 1 Compass + 1 Gear), which gives you 7 points.",
-          "• Your total science score is therefore 18 victory points (11 + 7)."
+          "The game ends at the conclusion of Age III, following the Resolution of Military Conflicts. Tally victory points across 7 categories. The player with the highest total score wins:",
+          "Clarification: **Tie-Breaker**: Ties are broken strictly by leftover coins in your treasury that were not counted for victory points (i.e., 1 or 2 leftover coins). If leftover coins are also equal, the victory is shared.",
+          "1. **Wonder**: Victory points printed on all constructed stages of your Wonder board.",
+          "2. **Treasury (Wealth)**: **1 VP per complete set of 3 Coins** (rounded down; leftover coins score 0).",
+          "3. **Military Conflicts**: Sum of all Military Victory tokens (+1, +3, +5) and Military Defeat tokens (-1). The total may be negative.",
+          "4. **Civilian Structures (Blue)**: Sum of printed victory points on Blue cards.",
+          "5. **Commercial Structures (Yellow)**: Victory points from Yellow cards based on their individual scoring conditions.",
+          "6. **Guilds (Purple)**: Victory points from Purple cards based on specific conditions in your City and/or adjacent Cities.",
+          "7. **Scientific Structures (Green)**: Scientific symbols (**Tablet**, **Compass**, **Gear**) score via two cumulative methods:",
+          "• **Identical Symbols (Squared Sets)**: For each distinct symbol type, score the count squared: 1 symbol = 1 VP, 2 = 4 VP, 3 = 9 VP, 4 = 16 VP, 5 = 25 VP, 6 = 36 VP (n²).",
+          "• **Complete Sets of 3 Unique Symbols**: Earn **7 VP** for each set containing 1 Tablet, 1 Compass, and 1 Gear.",
+          "Clarification: **Science Wildcards & Copying**: Scientific wildcards (e.g., Babylon Wonder stage 2, Scientists Guild) and copied science symbols are not declared during the game. At the end of the game, each wildcard is automatically assigned to whichever symbol maximizes your total science score.",
+          "Example: A player with 3 Tablets, 1 Compass, and 1 Gear scores:",
+          "• Identical symbols: 3² (Tablets) + 1² (Compass) + 1² (Gear) = 9 + 1 + 1 = 11 VP.",
+          "• Complete sets: 1 set of 3 distinct symbols = 7 VP.",
+          "• Total scientific score: 11 + 7 = **18 VP**."
         ]
       }
     ]
@@ -140,55 +140,48 @@ export const rulesData = [
         "id": "cities-elements",
         "title": "Game Elements",
         "content": [
-          "**Wonder Boards**: Byzantium and Petra are only used if playing with this expansion.",
-          "**Cities Cards**: Black cards are a **new category of Building**. They are added to the Age cards from the base game.",
-          "**Debt Tokens**: These tokens represent Debts contracted by players during the game. They have a negative value (**-1** and **-5**).",
-          "**Diplomacy Tokens**: These tokens represent the new Diplomacy effect.",
-          "**Coins**: New Coins worth 6 are added to the reserve."
+          "• **Wonder Boards**: Introduces **Byzantium** (Diplomacy) and **Petra** (Treasury and debt mechanics).",
+          "• **Cities Cards (Black)**: An 8th card category introducing espionage, debt penalties, and diplomacy.",
+          "• **Debt Tokens**: Negative victory point tokens (**-1 VP** and **-5 VP**) taken when unable or unwilling to pay forced coin losses.",
+          "• **Diplomacy Tokens**: Dove-shaped tokens that exempt players from Military Conflicts.",
+          "• **Coins**: High-value coins worth 6 added to the reserve bank."
         ]
       },
       {
         "id": "cities-setup",
         "title": "Setup Adjustments",
         "content": [
-          "Setup follows the normal 7 Wonders rules with the exception of the following adjustments:",
-          "• **Prepare the Age cards**:",
-          "1. Separate the Black cards into three decks (Age I, Age II, and Age III), then shuffle each deck separately.",
-          "2. For each Age, **randomly take as many Black cards as the number of players**. The remaining cards are put out of play; they will not be used during the game.",
-          "3. Shuffle the Purple cards from the base game, then draw as many cards as the **number of players + 2**.",
-          "4. Add the selected Black and Purple cards to the corresponding Age decks from the base game, then shuffle each deck of Age cards.",
-          "• **Place the Debt and Diplomacy tokens** in the middle of the table.",
-          "**Exception**: For 8 players, add 7 Black cards per age and 9 Purple cards to the decks.",
-          "Example: In a 5-player game, you will randomly draw 5 Black cards per Age and add them to the main decks, and randomly draw 7 Purple cards for Age III."
+          "Follow standard 7 Wonders setup with these adjustments:",
+          "1. **Prepare Black Cards**: Separate Black cards by Age and shuffle each group. Randomly add **Black cards equal to the player count** to each corresponding Age deck. Return unused Black cards to the box.",
+          "2. **Prepare Guilds**: Draw Purple cards equal to **player count + 2** and shuffle into the Age III deck.",
+          "3. **Stock Token Reserves**: Place Debt tokens (-1, -5) and Diplomacy tokens in the central supply.",
+          "Exception: In an 8-player game, add exactly **7 Black cards** per Age and **9 Guild cards** to Age III.",
+          "Example: In a 5-player game, shuffle 5 random Black cards into each of Decks I, II, and III, and shuffle 7 Guild cards (5 + 2) into Deck III."
         ]
       },
       {
         "id": "cities-gameplay",
         "title": "New Gameplay Mechanics",
         "content": [
-          "Gameplay follows the normal 7 Wonders rules with the exception of three new rules: Extra Turn, Losing Coins and Debts, and Diplomacy.",
-          "**A. Extra Turn**: At the beginning of each Age, each player receives **8 cards** (instead of 7 as in the base game). During each Age, you will therefore play an extra turn (**7 turns total**).",
-          "Exception: For 8 players, each player receives **7 cards** (in the base game).",
-          "**B. Losing Coins and Debts**:",
-          "• Certain Black cards trigger a loss of Coins for all other players. Players always lose these Coins at the end of the turn, after everyone has played a card and paid any construction costs. Losing Coins always happens after gaining Coins.",
-          "• Each time you must lose Coins (by putting them back in the reserve), you must take **1 Debt token worth -1** for each Coin you do not lose.",
-          "• You can choose to take Debts even if you have enough Coins in your Treasure. It is possible to resolve a loss by both losing Coins and taking Debts.",
-          "• At the end of the game, you will lose the victory points shown on each Debt token you have. Debts can never be paid back.",
-          "Important: Debts you gain can **never** be paid back. Losing Coins always happens after gaining Coins.",
-          "**C. Diplomacy**:",
-          "• Certain Black cards, as well as the Byzantium Wonder, grant a Diplomacy token.",
-          "• With this token, during the Resolution of Military Conflicts, **you do not participate in Conflicts**. You do not take any Conflict tokens (neither Defeat nor Victory).",
-          "• Your neighbors are therefore considered to be adjacent to each other and their militaries will enter conflict following the normal 7 Wonders rules.",
-          "• At the end of the Resolution of Military Conflicts, discard 1 Diplomacy token back to the reserve.",
-          "Clarification: If there are ever only 2 players participating in the Resolution of Military Conflicts, they only face each other once and only take a single Military Conflict token each.",
-          "House Rule: Players holding a Diplomacy token may choose whether or not to activate it during the Resolution of Military Conflicts. If activated, the player sits out of the conflict as normal; if not activated, they enter war against their neighbors as usual. In either case, the Diplomacy token must be discarded at the end of the Age (tokens cannot be saved for future Ages)."
+          "Cities introduces three new core mechanics to standard gameplay:",
+          "• **A. Hand Size & Extra Turn**: Deal **8 cards** per player at the start of each Age (instead of 7). Players play **7 turns** per Age, discarding the unchosen 8th card on turn 7. *(Exception: In 8-player games, deal 7 cards and play 6 turns).*",
+          "• **B. Forced Coin Loss & Debt**:",
+          "- **Timing**: Coin loss effects trigger at the very end of the turn, strictly after all players have played cards, resolved costs, and collected coin gains.",
+          "- **Resolving Loss**: Pay the required coins to the reserve. Paying coins is mandatory—you cannot choose to keep coins and take debt. For each coin you are strictly unable to pay, you must take **one -1 Debt token**.",
+          "- **Debt Rules**: Debt tokens deduct victory points at end of game and can **never** be paid off or discarded.",
+          "• **C. Diplomacy**:",
+          "- **Conflict Exemption**: Holding a Diplomacy token at the end of an Age exempts you from the Resolution of Military Conflicts. You receive neither Victory nor Defeat tokens.",
+          "- **Neighbor Conflict**: Your adjacent neighbors resolve combat directly against each other as if they were seated side-by-side.",
+          "- **Discard**: Discard 1 active Diplomacy token to the reserve after combat resolves.",
+          "Clarification: **Chained Diplomacy**: If multiple consecutive players activate Diplomacy, conflicts 'skip' them until two active, non-diplomacy players face each other (e.g., if Players B and C both hold Diplomacy, Player A and Player D fight directly). If diplomacy reduces the table to only 2 active players, they fight each other once; if only 1 player remains active, no combat takes place.",
+          "House Rule: Diplomacy activation is optional. A player holding a token may choose whether or not to sit out before military resolution. In either case, the token is discarded at the end of the Age."
         ]
       },
       {
         "id": "cities-science",
         "title": "Science Card Clarification",
         "content": [
-          "**Clarification on Green Cards**: In this expansion, it is possible to have more identical science symbols than in the base game. You gain victory points equal to the number of identical symbols multiplied by itself (squared), in addition to 7 points for each complete set of 3 different science symbols."
+          "Clarification: Cities introduces additional scientific cards and card-copy abilities (Spy cards). A Spy card copies a green scientific card from an adjacent neighbor at the end of the game. It **cannot** copy another Spy card (it must copy a printed scientific symbol). If neither neighbor owns a green card, the Spy card provides 0 symbols. The science scoring formula remains identical: sum of squares for each symbol type (n²) plus **7 VP** per complete set of 3 unique symbols."
         ]
       }
     ]
@@ -201,59 +194,56 @@ export const rulesData = [
         "id": "edifices-elements",
         "title": "Overview & Game Elements",
         "content": [
-          "This expansion to 7 Wonders lets you participate in building communal edifices to turn a profit. You are not required to participate, although you will bear responsibility for any projects that fail. The Edifices expansion slightly changes the base rules to 7 Wonders, but the victory conditions remain the same.",
-          "**Wonder Boards**: Ur is only used if playing with this expansion. Carthage adds a new way to build the stages of your Wonder (with a choice of effects). It can be used with the base game or any expansion.",
-          "**Edifice Cards**: Edifice cards represent prestigious buildings that you can construct together during the game. Each Edifice has a **Project side** and a **Constructed side**.",
-          "**Participation Pawns**: These pawns represent your participation in constructing Edifices. There are 3 types of pawns, each corresponding to a different Age (Age I, Age II, Age III).",
-          "**Debt Tokens**: These tokens represent victory points that you might lose if an Edifice fails to be constructed. They have a negative value (**-2**, **-3**, and **-5**), each corresponding to a different Age.",
-          "**Military Conflict Tokens and Coins**: Additional Military Conflict tokens and Coins are added to the reserves."
+          "Edifices allows players to collaborate on communal construction projects across each Age, earning rewards if completed or suffering penalties if abandoned.",
+          "• **Wonder Boards**: **Ur** (interacts directly with Edifices) and **Carthage** (modular stage construction; compatible with any set).",
+          "• **Edifice Cards**: 3 communal project cards (1 per Age) with a **Project side** (cost and failure penalty) and a **Constructed side** (completion reward).",
+          "• **Participation Pawns**: Track player contributions toward the active Edifice across Ages I, II, and III.",
+          "• **Debt Tokens**: Age-specific penalty tokens (**-2 VP** for Age I, **-3 VP** for Age II, **-5 VP** for Age III) assigned to non-participants if an Edifice fails.",
+          "• **Reserves**: Additional coins and military conflict tokens to support expanded components."
         ]
       },
       {
         "id": "edifices-setup",
         "title": "Edifice Setup",
         "content": [
-          "Setup follows the normal 7 Wonders rules with the exception of the following adjustments:",
-          "• Place the Debt tokens in the middle of the table.",
-          "• **Prepare the Edifice cards**:",
-          "1. Separate the Edifice cards into three decks (Age I, Age II, and Age III), then shuffle each deck separately.",
-          "2. Take **1 random Edifice card per Age** and place these 3 cards in the middle of the table, Project side up. The remaining cards are put back in the box.",
-          "• **Place Participation pawns**: Consult the player count table and take for each Age the corresponding number of Participation pawns, placing them directly on the Edifice card of the matching Age:",
-          "- **3 players**: 2 Participation pawns",
-          "- **4 players**: 3 Participation pawns",
-          "- **5 players**: 4 Participation pawns",
-          "- **6 players**: 5 Participation pawns",
-          "- **7 players**: 6 Participation pawns",
-          "The remaining Participation pawns are put back in the box.",
-          "Beginner varient: Each player starts with 4 Coins."
+          "Follow standard setup with these additions:",
+          "1. **Prepare Edifice Cards**: Separate Edifice cards by Age. Draw **1 random Edifice card per Age** and place all 3 in the center of the table, **Project side up**. Return remaining cards to the box.",
+          "2. **Stock Participation Pawns**: Place pawns equal to **Player Count - 1** on each corresponding Edifice card:",
+          "- **3 players**: 2 pawns",
+          "- **4 players**: 3 pawns",
+          "- **5 players**: 4 pawns",
+          "- **6 players**: 5 pawns",
+          "- **7 players**: 6 pawns",
+          "3. **Token Reserve**: Place Edifice Debt tokens (-2, -3, -5) in the central supply.",
+          "Beginner Variant: Each player begins the game with 4 Coins instead of 3."
         ]
       },
       {
         "id": "edifices-project",
         "title": "Participating in a Project",
         "content": [
-          "Once per Age, when you construct a stage of your Wonder, if you wish, you can participate in the construction of the current Age's Edifice.",
-          "You can participate in the construction of the Edifice as long as there is at least **1 Participation pawn** on the card.",
-          "To participate, you must pay, at the same time: the **cost of your Wonder stage** (following base rules) AND the **project's participation cost** (shown on the Edifice card).",
-          "Then take a Participation pawn from the Edifice card and place it on your Wonder board.",
-          "Note: If multiple players participate in the construction of an Edifice on the same turn, and there are not enough Participation pawns, take pawns from the box so that each participant has one.",
-          "Example: In Age I, you construct the first stage of your Wonder and decide to participate in the Belvedere. The Wonder stage costs 2 Wood and the Belvedere costs 1 Coin. Therefore you pay a total of 2 Wood and 1 Coin. Your Wonder stage is constructed and you take 1 Participation pawn from the Belvedere card."
+          "When you construct a Wonder stage during an Age, you may optionally participate in that Age's Edifice project, provided at least **1 Participation pawn** remains on the card.",
+          "Important: A player may only participate **once per Age / per Edifice project**, even if their Wonder allows constructing multiple Wonder stages in the same Age.",
+          "• **Combined Cost**: Pay both your **Wonder stage cost** AND the **Edifice participation cost** simultaneously during turn resolution.",
+          "• **Pawn Claim**: Take 1 Participation pawn from the Edifice card and place it onto your Wonder board.",
+          "Note: If multiple players participate on the exact same turn and the remaining pawns are insufficient, draw extra pawns from the box so every contributing player receives one.",
+          "Example: In Age I, building your Wonder stage costs 2 Wood, and the active Edifice (Belvedere) requires 1 Coin. You pay 2 Wood and 1 Coin, advance your Wonder stage, and claim 1 Participation pawn."
         ]
       },
       {
         "id": "edifices-resolution",
         "title": "Construction Resolution & Penalties",
         "content": [
-          "There are two possibilities for how an Edifice construction project ends:",
-          "• **1. Construction is finished during the Age**:",
-          "- As soon as the last Participation pawn is taken from the Edifice card, it is constructed.",
-          "- Flip the Edifice card over to its Constructed side.",
-          "- If you have a Participation pawn for this Edifice, **immediately gain its Reward** (as described on the new sheets). Rewards can be: military victory tokens, discarding defeat tokens, earning Coins, or gaining victory points.",
-          "• **2. At the end of the Age, construction is not finished**:",
-          "- Before the Resolution of Military Conflicts, if there is at least 1 Participation pawn left on the Edifice card, the construction fails and no one gains its Reward.",
-          "- If you **do not** have any Participation pawns for this Age, you **must suffer the Penalty** shown on the Project card (such as losing Coins, discarding military victory tokens, or discarding cards from your City).",
-          "- If you have at least 1 Participation pawn, you **do not** suffer any Penalty.",
-          "Important: For coin penalties, if you cannot pay the full Penalty, you do not have to take the entire penalty in debt. Instead, take a **Debt token for the current Age** (-2 for Age I, -3 for Age II, or -5 for Age III)."
+          "An Edifice project resolves in one of two ways:",
+          "• **1. Project Completed (All Pawns Claimed)**:",
+          "- The moment the last pawn is claimed, the Edifice is immediately finished. Flip the card to its **Constructed side**.",
+          "- Each player holding a Participation pawn for this Edifice **immediately gains its printed Reward** (e.g., victory points, coins, military victory tokens, or discarding defeat tokens).",
+          "• **2. Project Failed (Pawns Remain at Age End)**:",
+          "- At the end of the Age (before Military Conflicts), if any pawns remain on the Edifice card, construction fails and rewards are voided.",
+          "- **Non-Participants (0 pawns)**: Must suffer the printed **Penalty** on the Project card (e.g., losing coins, discarding military victories, or trashing cards).",
+          "- **Participants (≥1 pawn)**: Protected from all penalties.",
+          "Clarification: For non-coin penalties (e.g., discarding military victory tokens, shields, or cards), players discard whatever they can. If you possess none of the required items, you suffer no alternative penalty (Debt tokens are strictly taken only for unpaid coins).",
+          "Important: If an Edifice penalty requires paying coins that you cannot fully afford, take a single **Debt token for the current Age** (**-2 VP** in Age I, **-3 VP** in Age II, or **-5 VP** in Age III), regardless of the number of unpaid coins."
         ]
       }
     ]
@@ -266,42 +256,59 @@ export const rulesData = [
         "id": "team-overview",
         "title": "Introduction & Seating",
         "content": [
-          "During 4-, 6-, or 8-player games (with Cities expansion), you have the option of playing 7 Wonders in teams. Make teams of 2 and sit next to your teammate.",
-          "During the game, you can freely talk with your teammate and show each other your hand of cards (including Leader cards, if playing with that expansion).",
-          "Restrictions: You **cannot** exchange cards with each other. However, you may discuss hands and strategy with your teammate."
+          "Designed for **4, 6, or 8 players** (requiring the Cities expansion). Players form 2-person teams and sit side-by-side.",
+          "• **Communication**: Teammates may freely discuss strategy and view each other's hands and Leader cards at any time.",
+          "Restrictions: Teammates may **never** exchange or swap cards directly.",
+          "Important: The card **Gamers Guild** must be removed from the Age III deck. If playing with the Leaders expansion, **Midas**, **Makeda**, and **Hatshepsut** must also be removed from the Leader deck."
         ]
       },
       {
         "id": "team-gameplay",
         "title": "Gameplay Adjustments",
         "content": [
-          "Gameplay follows base rules with these exceptions:",
-          "• You may share your coins with your teammate but only before the start of the turn.",
-          "• You must pay the cost for your teammates resources. Note that even if you buy resources from each other, you and your teammate must always have enough coins at the start of the turn to pay for all the resources bought.",
-          "• When constructing a Building that triggers a loss of Coins (such as Black cards from Cities), your teammate is also affected and must pay the cost."
+          "Follow standard rules with three team-specific adjustments:",
+          "• **Coin Sharing**: Teammates may transfer coins between their treasuries freely, but **only before cards are chosen** at the start of a turn. Mid-turn coin transfers to pay for neighbor trade or Wonder stages are strictly prohibited.",
+          "• **Commerce Between Teammates**: You may buy resources from your teammate following normal trade rules (2 Coins per resource, unless discounted). Both teammates must have adequate funds in their own treasuries at the start of the turn to cover all planned purchases.",
+          "• **Forced Coin Losses**: When a card effect forces coin loss on other players (e.g., Black cards), your teammate is also affected and must resolve the loss independently."
         ]
       },
       {
         "id": "team-military",
         "title": "Team Military Conflicts",
         "content": [
-          "You do not enter into conflict with your teammate.",
-          "During the Resolution of Military Conflicts, each player enters into war against two opponents:",
-          "1. The person next to you who isn't your teammate (opposing neighbor).",
-          "2. The person directly across from you (in terms of equidistant table seating).",
-          "For each of these two conflicts, compare your military strength as normal:",
-          "- If strengths are equal, neither player takes a token.",
-          "- If lower, take a **Military Defeat** token (-1 VP).",
-          "- If higher, take the **Military Victory** token corresponding to the current Age (+1 for Age I, +3 for Age II, +5 for Age III).",
-          "• **Diplomacy in Team Play**: If you play a Diplomacy token (from the Cities expansion), you avoid military conflict this Age. Instead, your two opponents (the person next to you and the person directly across from you) fight each other."
+          "Teammates never enter military conflict against each other. Instead, each player resolves conflicts against **two opposing players**:",
+          "1. The opposing neighbor seated on their other side.",
+          "2. The player seated diametrically opposite them across the table.",
+          "• **Conflict Resolution**: Compare military strength against each opponent individually, taking a Victory token (+1, +3, +5 VP) or Defeat token (-1 VP) for each match.",
+          "• **Diplomacy in Team Play**: A player activating a Diplomacy token sits out of combat entirely. Their two designated opponents resolve combat against each other instead."
         ]
       },
       {
         "id": "team-scoring",
         "title": "Scoring & Victory",
         "content": [
-          "The game ends at the close of Age III. Add your and your teammate's scores together to calculate your team's total score.",
-          "The team with the highest combined score wins the game."
+          "At the end of Age III, combine individual scores for each team. The team with the highest combined total wins.",
+          "Clarification: **Team Tie-Breaker**: Ties between teams are broken strictly by combined leftover coins not counted for victory points (1 or 2 leftover coins per teammate). If combined leftover coins are also equal, the victory is shared."
+        ]
+      },
+      {
+        "id": "team-houserules",
+        "title": "Card Removals & Optional House Rules",
+        "content": [
+          "Important: **Mandatory Removals for Team Play**: The card **Gamers Guild** (Age III Guild) must be removed from the deck. When playing with Leaders, **Midas**, **Makeda**, and **Hatshepsut** must also be removed from the Leader deck.",
+          "House Rule: **Optional Excluded Cards**: The following cards may optionally be removed from the deck during setup:",
+          "- **Smuggler's Cache**",
+          "- **Pigeonhole**",
+          "- **Band of Spies**",
+          "- **Torture Chamber**",
+          "- **Aganis**",
+          "House Rule: **Diplomacy-Free Variant**: For a game without the Diplomacy mechanic, remove all cards and Wonder boards featuring Diplomacy:",
+          "- **Aspasia**",
+          "- **Residence**",
+          "- **Consulate**",
+          "- **Embassy**",
+          "- **Great Wall**",
+          "- **Byzantium**"
         ]
       }
     ]
@@ -314,71 +321,62 @@ export const rulesData = [
         "id": "leaders-overview",
         "title": "Overview of Leaders",
         "content": [
-          "“Politics is the art of ruling free men.” (Aristotle)",
-          "This expansion to 7 Wonders lets you put great figures at the helm of your civilization: **Leaders**.",
-          "Represented by **55 new cards**, they will each influence the development of your City in their own way. This expansion slightly changes the base rules to 7 Wonders, but the victory conditions remain the same.",
+          "The Leaders expansion introduces historical personality cards that provide strategic abilities, resource advantages, and end-game scoring opportunities.",
           "• **Contents**:",
-          "- 2 Wonder boards (Roma and Abu Simbel)",
-          "- 55 Leader cards separated into 3 decks: Standard (34 cards), Expert (15 cards), and Cities Bonus (6 cards)",
-          "- 18 Coins worth 6",
-          "- 1 score pad",
-          "- 3 Description of New Effects sheets",
-          "- Rulebook"
+          "- 2 Wonder boards: **Roma** and **Abu Simbel**",
+          "- 55 Leader cards: 34 Standard, 15 Expert, and 6 Cities bonus cards",
+          "- 18 Coins (value 6)",
+          "- 1 Leaders scoring pad"
         ]
       },
       {
         "id": "leaders-elements",
         "title": "Elements of the Expansion",
         "content": [
-          "• **Wonder Boards**: Roma and Abu Simbel are only used if playing with this expansion.",
-          "• **Leader Cards**: Each Leader card represents a unique leader. They are different than Age cards and show a new design on the back. Their cost must always be paid in Coins.",
-          "Note: The 6 Bonus Cities cards can only be used if playing with both the Leaders and Cities expansions.",
-          "• **Coins**: New Coins worth 6 are added to the reserve.",
-          "Note: In these rules, when you see “x Coins,” the “x” corresponds to the total value of your Coins. In other words, “Take x Coins” means you take coins worth a total of x.",
-          "• **Score Pad**: This score pad assists you in counting victory points gained through the Leaders, Cities, and Armada expansions."
+          "• **Wonder Boards**: **Roma** (recruits extra Leaders at reduced cost) and **Abu Simbel** (mummifies Leaders for end-game points).",
+          "• **Leader Cards**: Distinct cards featuring white marble backs. Leader recruitment costs are **always paid in Coins** (never resources).",
+          "Note: The 6 Cities bonus Leaders require both the Leaders and Cities expansions.",
+          "• **Coins**: 6-value coins added to the central supply.",
+          "• **Score Pad**: Includes a dedicated row for Leader victory points."
         ]
       },
       {
         "id": "leaders-setup",
         "title": "Setup & Selection Phase",
         "content": [
-          "Setup follows the normal 7 Wonders rules with the single exception of players receiving **6 Coins** at the beginning of the game (instead of 3 as in the base game).",
-          "Gameplay follows the normal 7 Wonders rules with the exception of two new phases:",
-          "1. **Selection Phase** (at the beginning of the game)",
-          "2. **Recruitment Phase** (at the beginning of each Age)",
-          "• **A. Selection Phase**:",
-          "1. Randomly and secretly deal **4 Leader cards** to each player. Remaining Leaders are put back in the box.",
-          "Note: For your first few games with the Leaders expansion, we recommend only using the Standard Leader cards. When you are familiar with this expansion, shuffle the Expert cards with the other Leaders.",
-          "2. Simultaneously and secretly choose 1 Leader card from those in your hand and place it face down in front of you.",
-          "3. When all players have chosen their card, pass your hand of cards to the neighbor on your right, still keeping them face down.",
-          "4. Repeat the previous two steps until you receive and keep a single card from your neighbor. At the end of this phase, all players will have a hand of 4 Leaders. Age I can now begin."
+          "Follow standard setup with two modifications:",
+          "1. **Starting Treasury**: Each player begins with **6 Coins** instead of 3.",
+          "2. **Selection Phase (Pre-Game Draft)**:",
+          "• Deal **4 Leader cards** face down to each player. Return unused Leaders to the box.",
+          "• Each player secretly selects 1 Leader and places it face down.",
+          "• Pass the remaining 3 cards to the neighbor on your **right** (counterclockwise).",
+          "• Repeat drafting and passing to the right until each player holds exactly 4 drafted Leaders.",
+          "Note: For beginner games, use only the 34 Standard Leader cards. Add the 15 Expert cards once players are familiar with the expansion."
         ]
       },
       {
         "id": "leaders-recruitment",
         "title": "Recruitment Phase (Each Age)",
         "content": [
-          "At the beginning of each Age, during this phase, simultaneously choose 1 of your Leaders and place them face down in front of you.",
-          "Leader cards can be played in **3 ways**:",
-          "• **A. Recruit this Leader**: To recruit this Leader, reveal your card and pay its cost in Coins (which are returned to the reserve). Place your recruited Leader face up next to your Wonder board. From now on, you can benefit from its effect.",
-          "Clarification: The cost of certain Leaders depends on the current Age (indicated by the 'A Coins' symbol). Therefore you will pay 1 Coin in Age I, 2 Coins in Age II, and 3 Coins in Age III.",
-          "Note: To make things easier, we recommend putting Hannibal and Caesar with your Red cards (military buildings), and Euclid, Ptolemy, and Pythagoras with your Green cards (science buildings) with the corresponding symbol.",
-          "• **B. Construct a stage of your Wonder**: You can use your Leader to construct a stage of your Wonder following the normal 7 Wonders rules.",
-          "• **C. Sell this Leader**: You can sell your Leader to take 3 Coins from the reserve and add them to your Treasure following the normal 7 Wonders rules.",
-          "Once Recruitment is finished, the Age can begin following the normal 7 Wonders rules. Keep your remaining Leaders face down in front of you; you will use them during the next Recruitment phases.",
-          "• **Recruitment in Age III**:",
-          "During Recruitment at the beginning of Age III, each player will have 2 Leader cards. Choose 1 that you will play normally and return the unchosen Leader back in the box.",
-          "Note: If you are playing with the Night side of the Roma Wonder, keep all of your Leaders in front of you, even the unchosen Leader in Age III."
+          "At the beginning of each Age, before Age cards are dealt, players perform a **Recruitment Phase**.",
+          "Simultaneously choose 1 Leader card from your hand face down, then reveal and execute **one** of three actions:",
+          "• **A. Recruit the Leader**: Pay the cost in Coins to the reserve. Place the Leader face up beside your Wonder board; its effect is immediately active.",
+          "• **B. Construct a Wonder Stage**: Pay the Wonder stage cost and tuck the Leader face down beneath that stage following base Wonder rules.",
+          "• **C. Discard for 3 Coins**: Discard the Leader face down to the box/discard and take **3 Coins** from the reserve.",
+          "Clarification: Abilities granting free building construction (such as Olympia's Wonder ability) cannot be used to recruit Leaders. Leaders are not Buildings.",
+          "Clarification: When a Leader card is used face down to construct a Wonder stage, it functions strictly as a construction marker; its name, card type, and abilities are completely nullified and do not trigger Leader-related effects.",
+          "Clarification: Leaders marked with an **'A Coins'** cost require coins equal to the current Age number: **1 Coin in Age I**, **2 Coins in Age II**, and **3 Coins in Age III**.",
+          "• **Age III Recruitment**: During Age III Recruitment, players hold 2 Leaders. Select 1 to play as normal, and return the unchosen 4th Leader to the box.",
+          "Note: If playing **Roma (Night side)**, retain the unchosen 4th Leader in front of you to recruit later using Roma's Wonder ability."
         ]
       },
       {
         "id": "leaders-endgame",
         "title": "End of Game & Science Calculation",
         "content": [
-          "The game ends at the close of Age III, after the Resolution of Military Conflicts. Proceed to scoring victory points following the normal base game rules.",
-          "On the Leaders line of the score pad, note the total victory points provided by your Leaders.",
-          "• **Clarification on Green Cards (Science)**:",
-          "In this expansion, it is possible to have more identical science symbols than in the base game. Check how many identical symbols you have for each type of symbol and calculate your victory points as follows:",
+          "Scoring follows base rules, recording victory points scored by recruited Leaders onto the Leaders line of the score pad.",
+          "• **Extended Science Scoring Table**:",
+          "Because Leaders can grant additional scientific symbols, identical symbol scores scale up to 9 symbols (n²):",
           "- 1 symbol = 1 VP",
           "- 2 symbols = 4 VP",
           "- 3 symbols = 9 VP",
@@ -387,10 +385,10 @@ export const rulesData = [
           "- 6 symbols = 36 VP",
           "- 7 symbols = 49 VP",
           "- 8 symbols = 64 VP",
-          "- 9 symbols = 81 VP"
+          "- 9 symbols = 81 VP",
+          "Note: Complete sets of 3 unique science symbols still award **7 VP per set**."
         ]
       }
     ]
   }
 ];
-
