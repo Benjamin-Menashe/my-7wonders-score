@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Wonders - Visual Effects Matcher</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-light: #fef3c7;
+      --emerald: #10b981;
+      --emerald-border: #a7f3d0;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+    
+    /* Header */
+    header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; z-index: 20; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .header-title h1 { font-size: 1.15rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .header-title p { font-size: 0.75rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; text-decoration: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--emerald); color: white; }
+    .btn-success:hover { background: #059669; }
+    .btn-outline { background: white; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: white; border-color: #fecaca; color: #dc2626; }
+    .btn-danger:hover { background: #fef2f2; }
+    .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 5px; }
+    .btn-xs { padding: 3px 8px; font-size: 0.7rem; border-radius: 5px; }
+    
+    /* Main Layout */
+    .app-container { display: flex; flex: 1; height: calc(100vh - 58px); overflow: hidden; }
+    
+    /* Left Sidebar: Cards Pool */
+    .sidebar { width: 340px; min-width: 300px; background: white; border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; z-index: 10; box-shadow: 2px 0 6px rgba(0,0,0,0.02); }
+    .sidebar-header { padding: 12px 14px; border-bottom: 1px solid var(--border); background: #fafafa; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-title { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; color: #1e293b; }
+    
+    /* Add Custom Card Box */
+    .add-card-box { display: flex; gap: 4px; background: white; padding: 4px; border-radius: 6px; border: 1px dashed #cbd5e1; }
+    .add-card-input { flex: 1; border: none; font-size: 0.78rem; padding: 4px 6px; outline: none; }
+    .add-card-select { border: 1px solid var(--border); border-radius: 4px; font-size: 0.7rem; padding: 2px 4px; background: #f8fafc; color: #475569; outline: none; }
+    .add-card-btn { background: #0f172a; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .add-card-btn:hover { background: #334155; }
+    
+    .search-input { width: 100%; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.8rem; outline: none; background: white; }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+    
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .pill { padding: 3px 7px; border-radius: 14px; font-size: 0.68rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #f8fafc; color: var(--text-muted); transition: all 0.1s; }
+    .pill.active { background: #0f172a; color: white; border-color: #0f172a; }
+    
+    .auto-hide-bar { display: flex; align-items: center; justify-content: space-between; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-size: 0.72rem; color: #334155; }
+    .auto-hide-bar label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+    
+    /* Active Card Banner */
+    .selected-card-banner { background: #ecfdf5; border: 1.5px solid var(--emerald-border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .selected-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .selected-card-name { font-weight: 800; font-size: 0.88rem; color: #065f46; display: flex; align-items: center; gap: 6px; }
+    .selected-card-matches { font-size: 0.72rem; font-weight: 800; background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 12px; }
+    .selected-card-actions { display: flex; gap: 6px; }
+    
+    .cards-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .card-chip { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border); background: white; user-select: none; transition: all 0.12s; font-size: 0.78rem; position: relative; }
+    .card-chip:hover { border-color: #94a3b8; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .card-chip.selected { border-color: var(--emerald); background: #ecfdf5; box-shadow: 0 0 0 2px #a7f3d0; font-weight: 700; }
+    .card-chip.dragging { opacity: 0.35; }
+    
+    .card-main-area { display: flex; align-items: center; gap: 6px; flex: 1; cursor: grab; padding: 2px 0; }
+    .card-main-area:active { cursor: grabbing; }
+    
+    .card-chip-actions { display: flex; align-items: center; gap: 5px; }
+    .badge-count { font-size: 0.65rem; font-weight: 700; padding: 1px 5px; border-radius: 10px; background: #e2e8f0; color: #475569; }
+    .badge-count.active { background: #dcfce7; color: #166534; }
+    
+    .delete-card-btn { background: none; border: none; color: #94a3b8; cursor: pointer; padding: 2px 4px; border-radius: 4px; font-size: 0.75rem; transition: all 0.1s; }
+    .delete-card-btn:hover { color: #dc2626; background: #fee2e2; }
+    
+    /* Right Pane: Grid Layout */
+    .main-pane { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #f8fafc; }
+    .effects-toolbar { padding: 10px 20px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .effects-tabs { display: flex; gap: 5px; align-items: center; }
+    .effects-tab { padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: white; color: var(--text-muted); }
+    .effects-tab.active { background: #0f172a; color: white; border-color: #0f172a; }
+    
+    .filter-matched-btn { padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1.5px solid var(--emerald); background: #ecfdf5; color: #047857; display: flex; align-items: center; gap: 5px; transition: all 0.15s; }
+    .filter-matched-btn.active { background: #059669; color: white; border-color: #059669; }
+    
+    /* PURE ICON GRID (~8 per line on desktop) */
+    .effects-grid { flex: 1; overflow-y: auto; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; align-content: start; }
+    
+    /* Pure Icon Grid Tile */
+    .grid-card { background: white; border-radius: 10px; border: 1.5px solid var(--border); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.03); transition: all 0.15s ease; position: relative; min-height: 160px; }
+    .grid-card:hover { border-color: #94a3b8; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .grid-card.drag-over { border-color: var(--primary); background: #fffbeb; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.3); transform: scale(1.02); }
+    
+    /* Highlight if matched to active card */
+    .grid-card.is-matched-to-active { border: 2.5px solid var(--emerald); background: #f0fdf4; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+    
+    /* Central Icon Area */
+    .grid-icon-area { flex: 1; min-height: 105px; padding: 10px 6px; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; background: #ffffff; cursor: pointer; }
+    .grid-card.is-matched-to-active .grid-icon-area { background: #f0fdf4; }
+    .grid-icon { max-height: 75px; max-width: 75px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); transition: transform 0.18s ease; }
+    .grid-card:hover .grid-icon { transform: scale(1.08); }
+    
+    /* Quick Action Button When Card Selected */
+    .grid-action-bar { padding: 4px 6px; background: #fafafa; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .grid-card.is-matched-to-active .grid-action-bar { background: #d1fae5; border-color: #a7f3d0; }
+    
+    .quick-assign-btn { width: 100%; background: #fffbeb; border: 1px solid #d97706; border-radius: 5px; padding: 4px 6px; font-size: 0.68rem; font-weight: 700; color: #92400e; cursor: pointer; text-align: center; transition: all 0.12s; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; display: block; }
+    .quick-assign-btn:hover { background: #d97706; color: white; }
+    
+    .quick-unassign-btn { width: 100%; background: #ffffff; border: 1px solid var(--emerald); border-radius: 5px; padding: 4px 6px; font-size: 0.68rem; font-weight: 800; color: #065f46; cursor: pointer; text-align: center; transition: all 0.12s; display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+    .quick-unassign-btn:hover { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    
+    /* Assigned Chips */
+    .grid-tags-area { padding: 4px 6px; background: #f8fafc; border-top: 1px solid #f1f5f9; min-height: 32px; display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+    .grid-card.is-matched-to-active .grid-tags-area { background: #ecfdf5; border-color: #a7f3d0; }
+    .drop-hint { font-size: 0.6rem; color: #94a3b8; font-style: italic; width: 100%; text-align: center; }
+    
+    .assigned-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; font-size: 0.64rem; font-weight: 700; color: #92400e; box-shadow: 0 1px 2px rgba(0,0,0,0.03); max-width: 100%; }
+    .assigned-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 82px; }
+    .assigned-chip.is-active-card { background: #d1fae5; border-color: #6ee7b7; color: #065f46; font-weight: 800; }
+    .assigned-chip button { background: none; border: none; color: #b45309; cursor: pointer; font-size: 0.7rem; line-height: 1; border-radius: 50%; padding: 0 1px; }
+    .assigned-chip button:hover { color: #dc2626; }
+    
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-blur: 2px; }
+    .modal-backdrop.active { display: flex; }
+    .modal { background: white; width: 680px; max-width: 90vw; max-height: 85vh; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 18px; flex: 1; overflow-y: auto; }
+    .modal-footer { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: #fafafa; }
+    textarea.code-export { width: 100%; height: 350px; font-family: monospace; font-size: 0.78rem; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; outline: none; }
+    
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: white; padding: 10px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; z-index: 200; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-title">
+      <h1>🏛️ 7 Wonders - Visual Effects Matcher</h1>
+      <p>Clean visual icon matcher: drag cards or click to link. Add or delete cards freely on the left.</p>
+    </div>
+    <div class="header-actions">
+      <span id="coverage-stat" style="font-size: 0.82rem; font-weight: 700; color: #475569; margin-right: 6px;">0 / 104 effects matched</span>
+      <button class="btn btn-danger btn-sm" onclick="resetToCleanSlate()" title="Clear all matches and start completely fresh">🗑️ Reset All</button>
+      <button class="btn btn-primary btn-sm" onclick="openExportModal('json')">💾 Export Database (JSON)</button>
+      <button class="btn btn-success btn-sm" onclick="openExportModal('ts')">📄 Export effects.ts</button>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    
+    <!-- Left Sidebar: Cards & Boards -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>Cards & Wonder Boards</span>
+          <span id="unmatched-count" style="font-size: 0.72rem; color: #d97706; font-weight: 700;"></span>
+        </div>
+        
+        <!-- Add Custom Card Box -->
+        <div class="add-card-box">
+          <input type="text" id="new-card-name" class="add-card-input" placeholder="+ Type new card name..." onkeydown="if(event.key==='Enter') addCustomCard()" />
+          <select id="new-card-category" class="add-card-select">
+            <option value="Age Card">Age Card</option>
+            <option value="City Card">City</option>
+            <option value="Leader">Leader</option>
+            <option value="Wonder Board">Board</option>
+            <option value="Guild">Guild</option>
+          </select>
+          <button class="add-card-btn" onclick="addCustomCard()">Add</button>
+        </div>
+
+        <input type="text" id="card-search" class="search-input" placeholder="Type to search/reveal any card..." oninput="filterEntities()" />
+        
+        <div class="filter-pills">
+          <button class="pill active" onclick="setEntityCategoryFilter('all', this)">All</button>
+          <button class="pill" onclick="setEntityCategoryFilter('Age Card', this)">🃏 Age Cards (67)</button>
+          <button class="pill" onclick="setEntityCategoryFilter('City Card', this)">🏰 Cities (42)</button>
+          <button class="pill" onclick="setEntityCategoryFilter('Wonder Board', this)">🏛️ Boards (15)</button>
+          <button class="pill" onclick="setEntityCategoryFilter('Leader', this)">👑 Leaders (55)</button>
+          <button class="pill" onclick="setEntityCategoryFilter('Guild', this)">📜 Guilds (15)</button>
+        </div>
+
+        <div class="auto-hide-bar">
+          <label>
+            <input type="checkbox" id="toggle-hide-matched" checked onchange="toggleHideMatched(this.checked)" />
+            <span>Remove card once matched</span>
+          </label>
+          <span style="font-size: 0.65rem; color: #64748b;">(Search brings it back)</span>
+        </div>
+
+        <!-- ACTIVE CARD BANNER & MATCH INSPECTOR -->
+        <div id="selected-card-banner" class="selected-card-banner" style="display: none;">
+          <div class="selected-card-top">
+            <div class="selected-card-name">
+              <span id="selected-card-icon">🃏</span>
+              <span id="selected-card-name"></span>
+            </div>
+            <span id="selected-card-matches" class="selected-card-matches">0 matches</span>
+          </div>
+
+          <div class="selected-card-actions">
+            <button id="btn-toggle-show-only-card" class="btn btn-xs btn-outline" style="flex: 1; font-weight: 700; color: #047857;" onclick="toggleFilterByActiveCard()">
+              👁️ Show Matched Only
+            </button>
+            <button class="btn btn-xs btn-outline" onclick="clearActiveCard()">Deselect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draggable Card Chips List -->
+      <div class="cards-list" id="cards-container"></div>
+    </div>
+
+    <!-- Right Pane: Grid Layout for Effects -->
+    <div class="main-pane">
+      <div class="effects-toolbar">
+        <div class="effects-tabs">
+          <button class="effects-tab active" onclick="setEffectTab('all', this)">All Effects (104)</button>
+          <button class="effects-tab" onclick="setEffectTab('Age Cards', this)">Age Cards (46)</button>
+          <button class="effects-tab" onclick="setEffectTab('Leader Cards', this)">Leader Cards (36)</button>
+          <button class="effects-tab" onclick="setEffectTab('Wonder Stages', this)">Wonder Stages (22)</button>
+          
+          <!-- Quick Filter to show only active card matches -->
+          <button id="toolbar-matched-btn" class="filter-matched-btn" style="display: none;" onclick="toggleFilterByActiveCard()">
+            👁️ Viewing <span id="toolbar-card-name">Card</span> Matches (<span id="toolbar-card-count">0</span>)
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <select id="status-filter" class="search-input" style="width: auto; padding: 4px 8px; font-size: 0.75rem;" onchange="renderEffects()">
+            <option value="all">All Effects</option>
+            <option value="unmapped">Unmapped Only</option>
+            <option value="mapped">Mapped Only</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PURE ICON GRID (NO TEXT DESCRIPTIONS, NO TITLES) -->
+      <div class="effects-grid" id="effects-container"></div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="export-modal" onclick="closeExportModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-title">Export Database</h3>
+        <button onclick="closeExportModal()" style="border:none; background:none; font-size:1.2rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;" id="modal-desc"></p>
+        <textarea id="export-code" class="code-export" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeExportModal()">Close</button>
+        <button class="btn btn-outline" onclick="copyExportCode()">📋 Copy to Clipboard</button>
+        <button class="btn btn-primary" id="modal-download-btn">⬇️ Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Embedded Base Entities
+    const defaultWikiEntities = [{"name":"Alexandria","category":"Wonder Board"},{"name":"Babylon","category":"Wonder Board"},{"name":"Ephesos","category":"Wonder Board"},{"name":"Gizah","category":"Wonder Board"},{"name":"Halikarnassos","category":"Wonder Board"},{"name":"Olympia","category":"Wonder Board"},{"name":"Rhodos","category":"Wonder Board"},{"name":"Byzantium","category":"Wonder Board"},{"name":"Petra","category":"Wonder Board"},{"name":"Great Wall","category":"Wonder Board"},{"name":"Carthage","category":"Wonder Board"},{"name":"Ur","category":"Wonder Board"},{"name":"Roma","category":"Wonder Board"},{"name":"Abu Simbel","category":"Wonder Board"},{"name":"Manneken Pis","category":"Wonder Board"},{"name":"Alexander","category":"Leader"},{"name":"Amytis","category":"Leader"},{"name":"Archimedes","category":"Leader"},{"name":"Aristotle","category":"Leader"},{"name":"Bilkis","category":"Leader"},{"name":"Caesar","category":"Leader"},{"name":"Cleopatra","category":"Leader"},{"name":"Croesus","category":"Leader"},{"name":"Darius","category":"Leader"},{"name":"Democritus","category":"Leader"},{"name":"Diocletian","category":"Leader"},{"name":"Enheduanna","category":"Leader"},{"name":"Euclid","category":"Leader"},{"name":"Hammurabi","category":"Leader"},{"name":"Hannibal","category":"Leader"},{"name":"Hatshepsut","category":"Leader"},{"name":"Hero","category":"Leader"},{"name":"Hypatia","category":"Leader"},{"name":"Imhotep","category":"Leader"},{"name":"Justinian","category":"Leader"},{"name":"Leonidas","category":"Leader"},{"name":"Maecenas","category":"Leader"},{"name":"Midas","category":"Leader"},{"name":"Nebuchadnezzar","category":"Leader"},{"name":"Nefertiti","category":"Leader"},{"name":"Nero","category":"Leader"},{"name":"Pericles","category":"Leader"},{"name":"Phidias","category":"Leader"},{"name":"Plato","category":"Leader"},{"name":"Praxiteles","category":"Leader"},{"name":"Ptolemy","category":"Leader"},{"name":"Ramses","category":"Leader"},{"name":"Sappho","category":"Leader"},{"name":"Solomon","category":"Leader"},{"name":"Strabo","category":"Leader"},{"name":"Thales","category":"Leader"},{"name":"Theano","category":"Leader"},{"name":"Varro","category":"Leader"},{"name":"Vitruvius","category":"Leader"},{"name":"Xenophon","category":"Leader"},{"name":"Zenobia","category":"Leader"},{"name":"Agrippina","category":"Leader"},{"name":"Caligula","category":"Leader"},{"name":"Octavia","category":"Leader"},{"name":"Telesilla","category":"Leader"},{"name":"Aspasia","category":"Leader"},{"name":"Arsinoe","category":"Leader"},{"name":"Gorgo","category":"Leader"},{"name":"Berenice","category":"Leader"},{"name":"Phryne","category":"Leader"},{"name":"Cornelia","category":"Leader"},{"name":"Cynisca","category":"Leader"},{"name":"Tomyris","category":"Leader"},{"name":"Makeda","category":"Leader"},{"name":"Euryptyle","category":"Leader"},{"name":"Lumber Yard","category":"Age Card"},{"name":"Ore Vein","category":"Age Card"},{"name":"Stone Pit","category":"Age Card"},{"name":"Clay Pool","category":"Age Card"},{"name":"Timber Yard","category":"Age Card"},{"name":"Clay Pit","category":"Age Card"},{"name":"Excavation","category":"Age Card"},{"name":"Forest Cave","category":"Age Card"},{"name":"Tree Farm","category":"Age Card"},{"name":"Mine","category":"Age Card"},{"name":"Sawmill","category":"Age Card"},{"name":"Foundry","category":"Age Card"},{"name":"Quarry","category":"Age Card"},{"name":"Brickyard","category":"Age Card"},{"name":"Glassworks","category":"Age Card"},{"name":"Press","category":"Age Card"},{"name":"Loom","category":"Age Card"},{"name":"Altar","category":"Age Card"},{"name":"Theater","category":"Age Card"},{"name":"Well","category":"Age Card"},{"name":"Baths","category":"Age Card"},{"name":"Courthouse","category":"Age Card"},{"name":"Temple","category":"Age Card"},{"name":"Statue","category":"Age Card"},{"name":"Aqueduct","category":"Age Card"},{"name":"Gardens","category":"Age Card"},{"name":"Senate","category":"Age Card"},{"name":"Town Hall","category":"Age Card"},{"name":"Pantheon","category":"Age Card"},{"name":"Palace","category":"Age Card"},{"name":"Tavern","category":"Age Card"},{"name":"West Trading Post","category":"Age Card"},{"name":"East Trading Post","category":"Age Card"},{"name":"Marketplace","category":"Age Card"},{"name":"Caravansery","category":"Age Card"},{"name":"Forum","category":"Age Card"},{"name":"Vineyard","category":"Age Card"},{"name":"Bazaar","category":"Age Card"},{"name":"Lighthouse","category":"Age Card"},{"name":"Haven","category":"Age Card"},{"name":"Chamber of Commerce","category":"Age Card"},{"name":"Ludus","category":"Age Card"},{"name":"Arena","category":"Age Card"},{"name":"Guard Tower","category":"Age Card"},{"name":"Barracks","category":"Age Card"},{"name":"Stockade","category":"Age Card"},{"name":"Stables","category":"Age Card"},{"name":"Archery Range","category":"Age Card"},{"name":"Walls","category":"Age Card"},{"name":"Training Ground","category":"Age Card"},{"name":"Arsenal","category":"Age Card"},{"name":"Siege Workshop","category":"Age Card"},{"name":"Fortifications","category":"Age Card"},{"name":"Circus","category":"Age Card"},{"name":"Castrum","category":"Age Card"},{"name":"Scriptorium","category":"Age Card"},{"name":"Apothecary","category":"Age Card"},{"name":"Workshop","category":"Age Card"},{"name":"Dispensary","category":"Age Card"},{"name":"Laboratory","category":"Age Card"},{"name":"Library","category":"Age Card"},{"name":"School","category":"Age Card"},{"name":"University","category":"Age Card"},{"name":"Study","category":"Age Card"},{"name":"Lodge","category":"Age Card"},{"name":"Academy","category":"Age Card"},{"name":"Observatory","category":"Age Card"},{"name":"Smuggler's Cache","category":"City Card"},{"name":"West Clandestine Wharf","category":"City Card"},{"name":"East Clandestine Wharf","category":"City Card"},{"name":"Secret Warehouse","category":"City Card"},{"name":"City Gates","category":"City Card"},{"name":"Customs","category":"City Card"},{"name":"Dive","category":"City Card"},{"name":"Opium Stash","category":"City Card"},{"name":"Hideout","category":"City Card"},{"name":"Raider Camp","category":"City Card"},{"name":"Cells","category":"City Card"},{"name":"Militia","category":"City Card"},{"name":"Residence","category":"City Card"},{"name":"Pigeonhole","category":"City Card"},{"name":"Black Market","category":"City Card"},{"name":"Architect Firm","category":"City Card"},{"name":"Tabularium","category":"City Card"},{"name":"Trade Center","category":"City Card"},{"name":"Gambling Den","category":"City Card"},{"name":"Opium Den","category":"City Card"},{"name":"Lair","category":"City Card"},{"name":"Sepulcher","category":"City Card"},{"name":"Raider Fort","category":"City Card"},{"name":"Guardhouse","category":"City Card"},{"name":"Mercenaries","category":"City Card"},{"name":"Consulate","category":"City Card"},{"name":"Band of Spies","category":"City Card"},{"name":"Forging Agency","category":"City Card"},{"name":"Capitol","category":"City Card"},{"name":"Mint","category":"City Card"},{"name":"Opium Distillery","category":"City Card"},{"name":"Brotherhood","category":"City Card"},{"name":"Chamber of Builders","category":"City Card"},{"name":"Cenotaph","category":"City Card"},{"name":"Secret Network","category":"City Card"},{"name":"Slave Market","category":"City Card"},{"name":"Raider Garrison","category":"City Card"},{"name":"Prison","category":"City Card"},{"name":"Contingent","category":"City Card"},{"name":"Embassy","category":"City Card"},{"name":"Memorial","category":"City Card"},{"name":"Torture Chamber","category":"City Card"},{"name":"Workers Guild","category":"Guild"},{"name":"Craftsmens Guild","category":"Guild"},{"name":"Traders Guild","category":"Guild"},{"name":"Philosophers Guild","category":"Guild"},{"name":"Spies Guild","category":"Guild"},{"name":"Strategists Guild","category":"Guild"},{"name":"Shipowners Guild","category":"Guild"},{"name":"Scientists Guild","category":"Guild"},{"name":"Magistrates Guild","category":"Guild"},{"name":"Builders Guild","category":"Guild"},{"name":"Architects Guild","category":"Guild"},{"name":"Mourners Guild","category":"Guild"},{"name":"Gamers Guild","category":"Guild"},{"name":"Courtesans Guild","category":"Guild"},{"name":"Diplomats Guild","category":"Guild"}];
+    const initialEffects = [{"description":"At the end of the game, gain the number of indicated victory points.","images":["/effects-help-images/46.jpeg"],"sources":["Forgers Guild","Altar","Well","Baths","Theater","Statue","Aqueduct","Courthouse","Temple","Gardens","Palace","Pantheon","Senate","Town Hall","Customs","City Gates","Hideout","Residence","Tabularium","Trade Center","Architect Firm","Lair","Sepulcher","Consulate","Cenotaph","Chamber of Builders","Capitol","Mint","Brotherhood","Embassy"],"id":"age-0","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, produce the indicated common resource for each resource symbol in your City.","images":["/effects-help-images/916.jpeg"],"sources":["Clay Pool","Stone Pit","Lumber Yard","Ore Vein","Foundry","Quarry","Sawmill","Brickyard"],"id":"age-1","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, produce the indicated rare resource for each resource symbol in your City.","images":["/effects-help-images/920.jpg"],"sources":["Glassworks","Press","Loom"],"id":"age-2","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, produce your choice of one of the indicated resources.","images":["/effects-help-images/928.jpg"],"sources":["Mine","Excavation","Tree Farm","Forest Cave","Timber Yard","Clay Pit","Caravansery","Forum"],"id":"age-3","category":"Age Cards"},{"description":"Once this symbol enters play, you can buy common resources (Wood, Stone, Ore, and Clay) from your neighbor (on the left or right according to the arrow) for 1 Coin instead of 2.","images":["/effects-help-images/923.jpg"],"sources":["West Trading Post","East Trading Post"],"id":"age-4","category":"Age Cards"},{"description":"Once this symbol enters play, you can buy rare resources (Glass, Cloth, and Papyrus) from your neighbors for 1 Coin instead of 2.","images":["/effects-help-images/25.jpeg"],"sources":["Marketplace"],"id":"age-5","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, pay 1 Coin less for a resource you buy from the neighbor on your right or left (according to the arrow). Clarification: This discount stacks with the Marketplace and Trading Posts: the first resource you buy can therefore be free.","images":["/effects-help-images/9150.jpg"],"sources":["West Clandestine Wharf","East Clandestine Wharf"],"id":"age-6","category":"Age Cards"},{"description":"Once this symbol enters play, pay 1 Coin less each time you buy the starting resource from your neighbors’ Wonder boards.","images":["/effects-help-images/147.jpeg"],"sources":["Smuggler's Cache"],"id":"age-7","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, produce one extra resource (of your choice) among those you already produce with your Brown cards, Grey cards, or starting resource. Clarification: Resources produced by Yellow or Black cards or Wonder stages do not apply.","images":["/effects-help-images/141.jpeg"],"sources":["Secret Warehouse"],"id":"age-8","category":"Age Cards"},{"description":"Once this symbol enters play, once per turn, produce one resource (of your choice) that you do not produce with your Brown cards, Grey cards, or starting resource. Clarification: Resources produced by Yellow or Black cards or Wonder stages do not apply.","images":["/effects-help-images/144.jpeg"],"sources":["Black Market"],"id":"age-9","category":"Age Cards"},{"description":"At the end of the game, gain the indicated science symbol and add it to your collection of Green cards.","images":["/effects-help-images/918.jpg"],"sources":["Apothecary","Scriptorium","Workshop","Dispensary","School","Library","Laboratory","Academy","Lodge","Observatory","Study","University"],"id":"age-10","category":"Age Cards"},{"description":"At the end of the game, gain your choice of 1 science symbol and add it to your collection of Green cards.","images":["/effects-help-images/21.jpeg"],"sources":["Scientists Guild"],"id":"age-11","category":"Age Cards"},{"description":"At the end of the game, gain 1 science symbol that is shown on a Green card in one of your neighbors’ Cities. Clarification: You can only apply this effect once per neighbor.","images":["/effects-help-images/128.jpeg"],"sources":["Pigeonhole","Band of Spies","Torture Chamber"],"id":"age-12","category":"Age Cards"},{"description":"Once this symbol enters play, immediately take the number of Coins indicated (from the reserve) and add them to your Treasure.","images":["/effects-help-images/22.jpeg"],"sources":["Tavern","Opium Stash","Opium Den","Opium Distillery"],"id":"age-13","category":"Age Cards"},{"description":"Once this symbol enters play, immediately gain the number of Coins (from the reserve) shown in the center. Your neighbors each immediately gain the number of Coins shown to the left and right respectively.","images":["/effects-help-images/997.jpg"],"sources":["Dive","Gambling Den"],"id":"age-14","category":"Age Cards"},{"description":"Once this symbol enters play, all players except you immediately gain the number of Coins shown (from the reserve).","images":["/effects-help-images/68.jpeg"],"sources":["Customs","Trade Center","Mint"],"id":"age-15","category":"Age Cards"},{"description":"Once this symbol enters play, all players except you lose the number of Coins shown. Coins are put back in the reserve.","images":["/effects-help-images/80.png"],"sources":["Forgers Guild","Hideout","Opium Stash","Opium Den","Opium Distillery","Lair","Brotherhood"],"id":"age-16","category":"Age Cards"},{"description":"Once this symbol enters play, lose the indicated number of Coins. Return the Coins to the reserve.","images":["/effects-help-images/204.png"],"sources":[],"id":"age-17","category":"Age Cards"},{"description":"Once this symbol enters play, immediately take the number of indicated Coins (from the reserve) for each card of this color in your and your neighbors’ Cities. Cards of this color that your neighbors constructed that same turn are counted too.","images":["/effects-help-images/926.jpg"],"sources":["Vineyard","Bazaar"],"id":"age-18","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for every 3 Coins in your neighbors’ Treasure. (Limited to a maximum of 10 victory points)","images":["/effects-help-images/62.png"],"sources":["Gamers Guild"],"id":"age-19","category":"Age Cards"},{"description":"Once this symbol enters play, increase your military strength by the number of indicated military symbols.","images":["/effects-help-images/47.jpeg"],"sources":["Stockade","Guard Tower","Barracks","Walls","Training Ground","Archery Range","Stables","Siege Workshop","Fortifications","Circus","Arsenal","Castrum","Militia","Mercenaries","Contingent"],"id":"age-20","category":"Age Cards"},{"description":"Once this symbol enters play, immediately take a Diplomacy token (from the reserve) and place it on your Wonder board.","images":["/effects-help-images/106.jpeg"],"sources":["Residence","Consulate","Embassy"],"id":"age-21","category":"Age Cards"},{"description":"Once this symbol enters play, take the corresponding Military Victory token (from the reserve) and place it in your City.","images":["/effects-help-images/9200.jpg"],"sources":[],"id":"age-22","category":"Age Cards"},{"description":"Once this symbol enters play, immediately gain the Military Victory token worth the shown amount. Your neighbors each immediately take a Debt worth -1.","images":["/effects-help-images/94.jpeg"],"sources":["Raider Camp","Raider Fort","Raider Garrison"],"id":"age-23","category":"Age Cards"},{"description":"Once this symbol enters play, take this Military Victory token (from the reserve) and place it in your City. Then, discard all your Military Defeat tokens.","images":["/effects-help-images/9198.jpg"],"sources":[],"id":"age-24","category":"Age Cards"},{"description":"Once this symbol enters play, immediately gain 2 Coins (from the reserve) for each Military Defeat token you have. Then discard all your Military Defeat tokens.","images":["/effects-help-images/103.jpeg"],"sources":["Memorial"],"id":"age-25","category":"Age Cards"},{"description":"Once this symbol enters play, immediately gain 1 Coin (from the reserve) for each Military Victory token (regardless of value) that you have in your City. Additionally, at the end of the game, gain 1 victory point for each Military Victory token (regardless of value) that you have in your City.","images":["/effects-help-images/159.jpeg"],"sources":["Slave Market"],"id":"age-26","category":"Age Cards"},{"description":"Once this symbol enters play, all players except you lose 1 Coin for each Military Victory token they have (regardless of value). Coins are put back in the reserve.","images":["/effects-help-images/85.jpeg"],"sources":["Sepulcher","Cenotaph"],"id":"age-27","category":"Age Cards"},{"description":"Once this symbol enters play, lose any 2 Military Victory tokens. Return the tokens to the reserve.","images":["/effects-help-images/192.png"],"sources":[],"id":"age-28","category":"Age Cards"},{"description":"At the end of the game, gain the number of victory points shown for each Military Victory token of this value.","images":["/effects-help-images/9135.jpg"],"sources":["Cells","Guardhouse","Prison"],"id":"age-29","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each Military Victory token in your neighbors’ Cities.","images":["/effects-help-images/63.png"],"sources":["Mourners Guild"],"id":"age-30","category":"Age Cards"},{"description":"At the end of the game, gain the number of indicated victory points for each card of this color in your neighbors’ Cities.","images":["/effects-help-images/929.jpg"],"sources":["Magistrates Guild","Architects Guild","Traders Guild","Spies Guild","Philosophers Guild","Workers Guild","Craftsmens Guild","Shadow Guild"],"id":"age-31","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each Brown, Grey, and Purple card (including this one) in your City.","images":["/effects-help-images/52.jpeg"],"sources":["Shipowners Guild"],"id":"age-32","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each Blue card in your City.","images":["/effects-help-images/202.png"],"sources":[],"id":"age-33","category":"Age Cards"},{"description":"At the end of the game, gain 2 victory points for each complete set of Brown and Grey cards in your City.","images":["/effects-help-images/205.png"],"sources":[],"id":"age-34","category":"Age Cards"},{"description":"Once this symbol enters play, immediately take the number of indicated Coins (from the reserve) for each card of this color in your City. Additionally, at the end of the game, gain the number of victory points indicated for each card of this color in your City.","images":["/effects-help-images/954.jpg"],"sources":["Chamber of Commerce","Haven","Lighthouse","Ludus","Secret Network"],"id":"age-35","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each different color of Age cards in your City.","images":["/effects-help-images/195.png"],"sources":[],"id":"age-36","category":"Age Cards"},{"description":"At the end of the game, you may apply the effect of one Purple card in your City a second time.","images":["/effects-help-images/196.png"],"sources":[],"id":"age-37","category":"Age Cards"},{"description":"At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.","images":["/effects-help-images/60.jpeg"],"sources":["Forging Agency"],"id":"age-38","category":"Age Cards"},{"description":"Once this symbol enters play, remove any card of the corresponding color from your City. Put the card in the discard.","images":["/effects-help-images/9194.jpg"],"sources":[],"id":"age-39","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each Wonder stage constructed in your and your neighbors’ Cities.","images":["/effects-help-images/50.jpeg"],"sources":["Builders Guild"],"id":"age-40","category":"Age Cards"},{"description":"Once this symbol enters play, immediately take 3 Coins (from the reserve) for each Wonder stage you have constructed. Additionally, at the end of the game, gain 1 victory point for each stage of your Wonder you have constructed.","images":["/effects-help-images/49.jpeg"],"sources":["Arena"],"id":"age-41","category":"Age Cards"},{"description":"At the end of the game, gain 1 victory point for each Wonder stage constructed in your City.","images":["/effects-help-images/197.png"],"sources":[],"id":"age-42","category":"Age Cards"},{"description":"At the end of the game, gain 7 victory points only if all stages of your Wonder are constructed.","images":["/effects-help-images/57.jpeg"],"sources":["Decorators Guild"],"id":"age-43","category":"Age Cards"},{"description":"Once this symbol enters play, all players except you lose 1 Coin for each Wonder stage they have constructed. Coins are put back in the reserve.","images":["/effects-help-images/82.jpeg"],"sources":["Chamber of Builders"],"id":"age-44","category":"Age Cards"},{"description":"Once this symbol enters play, you no longer pay resources to construct the stages of your Wonder. You must still pay any Coin costs shown.","images":["/effects-help-images/162.jpeg"],"sources":["Architect Firm"],"id":"age-45","category":"Age Cards"},{"description":"At the end of the game, gain the number of indicated victory points.","images":["/leaders-effects-images/46.jpeg"],"sources":["Nefertiti","Cleopatra","Sappho","Zenobia","Aspasia"],"id":"leader-0","category":"Leader Cards"},{"description":"Once this symbol enters play, once per turn, you can buy any resource from the reserve by paying 1 Coin.","images":["/leaders-effects-images/std_buy_reserve.jpeg"],"sources":["Bilkis"],"id":"leader-1","category":"Leader Cards"},{"description":"Once this symbol enters play, pay 1 fewer resource (your choice) to construct cards of this color.","images":["/leaders-effects-images/std_discount_cards.png"],"sources":["Hammurabi","Leonidas"],"id":"leader-2","category":"Leader Cards"},{"description":"Once this symbol enters play, pay 1 fewer resource (your choice) to construct the stages of your Wonder.","images":["/leaders-effects-images/std_wonder_discount.jpeg"],"sources":["Imhotep"],"id":"leader-3","category":"Leader Cards"},{"description":"Once this symbol enters play, you may construct all Purple cards for free.","images":["/leaders-effects-images/std_purple_free.jpeg"],"sources":["Ramses"],"id":"leader-4","category":"Leader Cards"},{"description":"Once this symbol enters play, recruit all your next Leaders for free.","images":["/leaders-effects-images/std_leaders_free.jpeg"],"sources":["Maecenas"],"id":"leader-5","category":"Leader Cards"},{"description":"Once this symbol enters play, once per Age, you can construct a Black card for free.","images":["/leaders-effects-images/cit_black_card_free.jpeg"],"sources":["Caligula"],"id":"leader-6","category":"Leader Cards"},{"description":"At the end of the game, gain the indicated science symbol and add it to your collection of Green cards.","images":["/leaders-effects-images/918.jpg"],"sources":["Euclid","Ptolemy","Pythagoras"],"id":"leader-7","category":"Leader Cards"},{"description":"At the end of the game, you can replace 1 science symbol in your City or on your Leaders with the science symbol of your choice.","images":["/leaders-effects-images/exp_replace_science.png"],"sources":["Aganice"],"id":"leader-8","category":"Leader Cards"},{"description":"At the end of the game, gain 1 extra science symbol: whichever one you have the most of. In case of tie between multiple science symbols, choose one of the tied symbols.","images":["/leaders-effects-images/exp_extra_science_most.png"],"sources":["Enheduanna"],"id":"leader-9","category":"Leader Cards"},{"description":"At the end of the game, gain 3 extra victory points for each complete set of 3 different science symbols you have in your City.","images":["/leaders-effects-images/std_science_set_vp.jpeg"],"sources":["Aristotle"],"id":"leader-10","category":"Leader Cards"},{"description":"Once this symbol enters play, immediately take the number of Coins indicated (from the reserve) and add them to your Treasure.","images":["/leaders-effects-images/22.jpeg"],"sources":["Croesus"],"id":"leader-11","category":"Leader Cards"},{"description":"As soon as this symbol enters play, immediately take 4 Coins (from the reserve). All other players lose as many Coins as the current Age (1, 2, or 3).","images":["/leaders-effects-images/cit_take4_others_lose.jpeg"],"sources":["Arsinoe"],"id":"leader-12","category":"Leader Cards"},{"description":"At the end of the game, gain 1 extra victory point for each complete set of 3 Coins you have in your City.","images":["/leaders-effects-images/std_coins_vp.jpeg"],"sources":["Midas"],"id":"leader-13","category":"Leader Cards"},{"description":"At the end of the game, gain 5 victory points only if you have more Coins in your Treasure than each of your neighbors, counted separately.","images":["/leaders-effects-images/exp_more_coins_vp.jpeg"],"sources":["Makeda"],"id":"leader-14","category":"Leader Cards"},{"description":"Once this symbol enters play, once per turn, when you gain Coins from the reserve, you take 1 extra Coin.","images":["/leaders-effects-images/exp_extra_coin_reserve.jpeg"],"sources":["Berenice"],"id":"leader-15","category":"Leader Cards"},{"description":"Once this symbol enters play, once per turn and per neighbor, gain 1 Coin (from the reserve) after buying a resource from them.","images":["/leaders-effects-images/exp_coin_after_buy.png"],"sources":["Hatshepsut"],"id":"leader-16","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you construct a card for free through chains, immediately gain 2 Coins (from the reserve).","images":["/leaders-effects-images/std_chain_coins.jpeg"],"sources":["Vitruvius"],"id":"leader-17","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you construct a Yellow card, immediately gain 2 Coins (from the reserve).","images":["/leaders-effects-images/std_yellow_coins.jpeg"],"sources":["Xenophon"],"id":"leader-18","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you construct a Black card, immediately gain 2 Coins (from the reserve).","images":["/leaders-effects-images/cit_black_card_coins.jpeg"],"sources":["Diocletian"],"id":"leader-19","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you construct a stage of your Wonder, immediately gain 2 Coins (from the reserve). All other players lose 1 Coin.","images":["/leaders-effects-images/cit_stage_coins_loss.jpeg"],"sources":["Octavia"],"id":"leader-20","category":"Leader Cards"},{"description":"Once this symbol enters play, increase your military strength by the number of indicated military symbols.","images":["/leaders-effects-images/47.jpeg"],"sources":["Hannibal","Caesar"],"id":"leader-21","category":"Leader Cards"},{"description":"At the end of the game, gain 1 extra victory point for each Military Victory token you have in your City.","images":["/leaders-effects-images/std_mil_token_vp.jpeg"],"sources":["Alexander"],"id":"leader-22","category":"Leader Cards"},{"description":"At the end of the game, for each pair of identical Military Victory tokens you have, gain victory points equal to the value of these tokens (1, 3, or 5).","images":["/leaders-effects-images/exp_mil_pairs_vp.jpeg"],"sources":["Gorgo"],"id":"leader-23","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you gain a Military Victory token, immediately gain 2 Coins (from the reserve).","images":["/leaders-effects-images/std_mil_victory_coins.jpeg"],"sources":["Nero"],"id":"leader-24","category":"Leader Cards"},{"description":"As soon as this symbol enters play, immediately gain a Military Victory token for the current Age (1, 3, or 5).","images":["/leaders-effects-images/exp_mil_token_age.jpeg"],"sources":["Nitocris"],"id":"leader-25","category":"Leader Cards"},{"description":"As soon as this symbol enters play, immediately discard all your Military Defeat tokens. All other players discard 1 of their Military Victory tokens (their choice), if they have any.","images":["/leaders-effects-images/exp_discard_mil.png"],"sources":["Telesilla"],"id":"leader-26","category":"Leader Cards"},{"description":"At the end of the game, gain 6 victory points if you have no Military Defeat tokens in your City.","images":["/leaders-effects-images/exp_no_defeat_vp.jpeg"],"sources":["Cynisca"],"id":"leader-27","category":"Leader Cards"},{"description":"Once this symbol enters play, each time you take a Military Defeat token during the Resolution of Military Conflicts, give the Defeat token to your winning neighbor.","images":["/leaders-effects-images/exp_defeat_to_neighbor.jpeg"],"sources":["Tomyris"],"id":"leader-28","category":"Leader Cards"},{"description":"Once this symbol enters play, take 1 Diplomacy token (from the reserve) and place it on your Wonder board.","images":["/leaders-effects-images/cit_diplomacy_token.jpeg"],"sources":["Aspasia"],"id":"leader-29","category":"Leader Cards"},{"description":"At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.","images":["/leaders-effects-images/60.jpeg"],"sources":["Solomon"],"id":"leader-30","category":"Leader Cards"},{"description":"At the end of the game, gain the number of victory points indicated for each card of this color in your City (1 VP for Brown, Green, Yellow, Blue, or Black; 2 VP for Red, Grey, or Purple).","images":["/leaders-effects-images/std_color_cards_vp.png"],"sources":["Darius","Phidias","Nebuchadnezzar","Archimedes","Pericles","Praxiteles","Varro","Hypatia","Hiram"],"id":"leader-31","category":"Leader Cards"},{"description":"At the end of the game, gain 5 victory points only if you have more cards of this color in your City than each of your neighbors, counted separately.","images":["/leaders-effects-images/exp_more_cards_vp.png"],"sources":["Phryne","Cornelia","Euryptyle","Theano"],"id":"leader-32","category":"Leader Cards"},{"description":"At the end of the game, gain the number of victory points indicated for each complete set of Age cards in these colors in your City (3 VP for each Blue-Red-Green set; 7 VP for each full set of all colors).","images":["/leaders-effects-images/std_sets_cards_vp.png"],"sources":["Justinian","Plato"],"id":"leader-33","category":"Leader Cards"},{"description":"At the end of the game, gain 2 victory points for each Wonder stage constructed in your City.","images":["/leaders-effects-images/std_wonder_stages_vp.jpeg"],"sources":["Amytis"],"id":"leader-34","category":"Leader Cards"},{"description":"At the end of the game, gain 7 victory points if this Leader is the only Leader face up in your City.","images":["/leaders-effects-images/exp_only_leader_vp.jpeg"],"sources":["Agrippina"],"id":"leader-35","category":"Leader Cards"},{"description":"At the end of the game, gain the number of indicated victory points.","images":["/wonders-effects-images/46.jpeg"],"sources":["Olympia","Byzantium","Carthage","Ur","Halikarnassos","Rhodos","Gizah","Ephesos","Babylon","Petra","Alexandria","Abu Simbel","Roma"],"id":"wonder-0","category":"Wonder Stages"},{"description":"Once this symbol enters play, once per turn, produce your choice of one of the indicated resources.","images":["/wonders-effects-images/928.jpg"],"sources":["Alexandria"],"id":"wonder-1","category":"Wonder Stages"},{"description":"Once this symbol enters play, once per turn, produce one resource (of your choice) that you do not produce with your Brown cards, Grey cards, or starting resource. Clarification: Resources produced by Yellow or Black cards or Wonder stages do not apply.","images":["/wonders-effects-images/144.jpeg"],"sources":["Great Wall"],"id":"wonder-2","category":"Wonder Stages"},{"description":"Once this symbol enters play, immediately take the number of Coins indicated (from the reserve) and add them to your Treasure.","images":["/wonders-effects-images/22.jpeg"],"sources":["Carthage","Rhodos","Ephesos","Great Wall"],"id":"wonder-3","category":"Wonder Stages"},{"description":"Once this symbol enters play, immediately gain the number of Coins (from the reserve) shown in the center. Your neighbors each immediately gain the number of Coins shown to the left and right respectively.","images":["/wonders-effects-images/997.jpg"],"sources":["Great Wall"],"id":"wonder-4","category":"Wonder Stages"},{"description":"Once this symbol enters play, all players except you lose the number of Coins shown. Coins are put back in the reserve.","images":["/wonders-effects-images/80.png"],"sources":["Petra","Great Wall"],"id":"wonder-5","category":"Wonder Stages"},{"description":"At the end of the game, gain your choice of 1 science symbol and add it to your collection of Green cards.","images":["/wonders-effects-images/21.jpeg"],"sources":["Carthage","Babylon","Great Wall"],"id":"wonder-6","category":"Wonder Stages"},{"description":"At the end of the game, gain 1 science symbol that is shown on a Green card in one of your neighbors’ Cities. Clarification: You can only apply this effect once per neighbor.","images":["/wonders-effects-images/128.jpeg"],"sources":["Great Wall"],"id":"wonder-7","category":"Wonder Stages"},{"description":"Once this symbol enters play, increase your military strength by the number of indicated military symbols.","images":["/wonders-effects-images/47.jpeg"],"sources":["Carthage","Rhodos","Great Wall"],"id":"wonder-8","category":"Wonder Stages"},{"description":"Once this symbol enters play, immediately take a Diplomacy token (from the reserve) and place it on your Wonder board.","images":["/wonders-effects-images/106.jpeg"],"sources":["Byzantium","Great Wall"],"id":"wonder-9","category":"Wonder Stages"},{"description":"At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.","images":["/wonders-effects-images/60.jpeg"],"sources":["Carthage","Halikarnassos","Great Wall"],"id":"wonder-10","category":"Wonder Stages"},{"description":"Once this symbol enters play, you can play the card that is normally discarded at the end of each Age, following the normal rules. This card is considered a new turn and is played after all other players have played their last card.","images":["/wonders-effects-images/59.jpeg"],"sources":["Babylon"],"id":"wonder-11","category":"Wonder Stages"},{"description":"Once this symbol enters play, you can construct the first Age card in each Age for free.","images":["/wonders-effects-images/61.png"],"sources":["Olympia"],"id":"wonder-12","category":"Wonder Stages"},{"description":"Once this symbol enters play, you can construct the last Age card in each Age for free.","images":["/wonders-effects-images/51.png"],"sources":["Olympia"],"id":"wonder-13","category":"Wonder Stages"},{"description":"Once this symbol enters play, you can construct the first Age card in each color for free.","images":["/wonders-effects-images/58.jpeg"],"sources":["Olympia"],"id":"wonder-14","category":"Wonder Stages"},{"description":"You do not produce a starting resource, but you recruit all of your Leaders for free.","images":["/wonders-effects-images/won_leaders_free.jpeg"],"sources":["Roma"],"id":"wonder-15","category":"Wonder Stages"},{"description":"You do not produce a starting resource, but you recruit all of your Leaders for 2 Coins less than their initial cost. Your neighbors recruit all of their Leaders for 1 Coin less.","images":["/wonders-effects-images/won_leaders_discount.jpeg"],"sources":["Roma"],"id":"wonder-16","category":"Wonder Stages"},{"description":"As soon as this symbol enters play, immediately and randomly draw 4 Leader cards from those in the box and add them to your hand of Leaders.","images":["/wonders-effects-images/won_draw4_leaders.png"],"sources":["Roma"],"id":"wonder-17","category":"Wonder Stages"},{"description":"As soon as this symbol enters play, you may immediately recruit an extra Leader and pay its cost. Clarification: This Leader cannot be sold for Coins and cannot be used to construct a wonder stage.","images":["/wonders-effects-images/won_recruit_extra.png"],"sources":["Roma"],"id":"wonder-18","category":"Wonder Stages"},{"description":"As soon as this symbol enters play, choose one of your recruited Leaders and place it on the board's reserved space. You no longer benefit from this Leader's effect. At the end of the game, gain victory points equal to double the Leader's cost. (Note: If cost depends on the Age, gain 6 VP).","images":["/wonders-effects-images/won_bury_leader.jpeg"],"sources":["Abu Simbel"],"id":"wonder-19","category":"Wonder Stages"},{"description":"Once this symbol enters play, take the corresponding Participation pawn from the box, and place it on your Wonder board.","images":["/wonders-effects-images/9189.jpg"],"sources":["Ur"],"id":"wonder-20","category":"Wonder Stages"},{"description":"Once this symbol enters play, take any Participation pawn from the box and place it on your Wonder board.","images":["/wonders-effects-images/9190.jpg"],"sources":["Ur"],"id":"wonder-21","category":"Wonder Stages"}];
+
+    // State loaded from localStorage or clean slate (v12 - 100% complete database)
+    const CARDS_STORAGE_KEY = '7wonders_cards_list_v7';
+    const EFFECTS_STORAGE_KEY = '7wonders_effects_pure_icons_v12';
+
+    let currentCards = [];
+    const savedCards = localStorage.getItem(CARDS_STORAGE_KEY);
+    if (savedCards) {
+      try {
+        currentCards = JSON.parse(savedCards);
+      } catch (e) {
+        currentCards = JSON.parse(JSON.stringify(defaultWikiEntities));
+      }
+    } else {
+      currentCards = JSON.parse(JSON.stringify(defaultWikiEntities));
+    }
+
+    let effectsState = [];
+    const savedEffects = localStorage.getItem(EFFECTS_STORAGE_KEY);
+    if (savedEffects) {
+      try {
+        effectsState = JSON.parse(savedEffects);
+      } catch (e) {
+        effectsState = JSON.parse(JSON.stringify(initialEffects));
+      }
+    } else {
+      effectsState = JSON.parse(JSON.stringify(initialEffects));
+    }
+
+    let activeEntityCategory = 'all';
+    let entitySearchTerm = '';
+    let activeCardSelection = null;
+    let filterOnlyActiveCardMatches = false;
+    let activeEffectTab = 'all';
+    let hideMatched = true;
+
+    function saveEffectsState() {
+      localStorage.setItem(EFFECTS_STORAGE_KEY, JSON.stringify(effectsState));
+      updateStats();
+    }
+
+    function saveCardsState() {
+      localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(currentCards));
+      updateStats();
+    }
+
+    // Add Custom Card
+    function addCustomCard() {
+      const input = document.getElementById('new-card-name');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const category = document.getElementById('new-card-category').value;
+      if (currentCards.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        showToast(`"${name}" is already in the list!`);
+        selectCard(name);
+        input.value = '';
+        return;
+      }
+
+      currentCards.unshift({ name, category });
+      saveCardsState();
+      selectCard(name);
+      input.value = '';
+      showToast(`Added "${name}" (${category})`);
+    }
+
+    // Delete Card from List
+    function deleteCard(name, e) {
+      if (e) e.stopPropagation();
+      if (!confirm(`Remove "${name}" from the card list?`)) return;
+
+      currentCards = currentCards.filter(c => c.name !== name);
+      // Remove from any assigned effects
+      effectsState.forEach(eff => {
+        if (eff.sources) {
+          eff.sources = eff.sources.filter(s => s !== name);
+        }
+      });
+      saveCardsState();
+      saveEffectsState();
+
+      if (activeCardSelection === name) {
+        clearActiveCard();
+      }
+      renderEffects();
+      showToast(`Deleted "${name}"`);
+    }
+
+    function resetToCleanSlate() {
+      if (confirm("Reset all matched data back to clean slate (0 matches)?")) {
+        effectsState = JSON.parse(JSON.stringify(initialEffects));
+        saveEffectsState();
+        clearActiveCard();
+        renderEffects();
+        showToast("Reset to clean slate!");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function updateStats() {
+      const total = effectsState.length;
+      const mapped = effectsState.filter(e => (e.sources || []).length > 0).length;
+      document.getElementById('coverage-stat').innerText = `${mapped} / ${total} effects matched (${Math.round((mapped/total)*100)}%)`;
+      
+      const unmatchedCards = currentCards.filter(ent => {
+        return !effectsState.some(e => (e.sources || []).includes(ent.name));
+      }).length;
+      document.getElementById('unmatched-count').innerText = `${unmatchedCards} unlinked cards`;
+      
+      if (activeCardSelection) {
+        updateActiveCardBanner(activeCardSelection);
+      }
+      renderEntities();
+    }
+
+    function toggleHideMatched(val) {
+      hideMatched = val;
+      renderEntities();
+    }
+
+    // Resolve Image Source with fallback
+    function resolveImgPath(relPath) {
+      return './wonderscore/public' + relPath;
+    }
+
+    function onImgError(img, orig) {
+      if (!img.dataset.failedOnce) {
+        img.dataset.failedOnce = "1";
+        img.src = './public' + orig;
+      } else if (!img.dataset.failedTwice) {
+        img.dataset.failedTwice = "1";
+        img.src = '.' + orig;
+      } else {
+        img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+      }
+    }
+
+    // Render Cards in Sidebar
+    function renderEntities() {
+      const container = document.getElementById('cards-container');
+      const searchTerm = entitySearchTerm.toLowerCase();
+
+      const filtered = currentCards.filter(ent => {
+        if (activeEntityCategory !== 'all' && ent.category !== activeEntityCategory) return false;
+        
+        const mappedCount = effectsState.filter(e => (e.sources || []).includes(ent.name)).length;
+        
+        // Hide cards once matched UNLESS user is searching
+        if (hideMatched && !searchTerm && mappedCount > 0) {
+          return false;
+        }
+
+        if (searchTerm && !ent.name.toLowerCase().includes(searchTerm)) {
+          return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 24px 10px; color: #94a3b8; font-size: 0.78rem;">
+            ${searchTerm ? 'No cards match "' + searchTerm + '"' : 'All cards in this category are matched! Uncheck "Remove card once matched" or search above to re-view.'}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ent => {
+        const mappedCount = effectsState.filter(e => (e.sources || []).includes(ent.name)).length;
+        const isSelected = activeCardSelection === ent.name;
+
+        let icon = '🃏';
+        if (ent.category === 'Wonder Board') icon = '🏛️';
+        else if (ent.category === 'Leader') icon = '👑';
+        else if (ent.category === 'Guild') icon = '📜';
+        else if (ent.category === 'City Card') icon = '🏰';
+
+        return `
+          <div class="card-chip ${isSelected ? 'selected' : ''}" 
+               draggable="true" 
+               ondragstart="onDragStart(event, '${ent.name}')" 
+               ondragend="onDragEnd(event)">
+            <div class="card-main-area" onclick="selectCard('${ent.name}')" title="${ent.name}">
+              <span>${icon}</span>
+              <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ent.name}</span>
+            </div>
+            
+            <div class="card-chip-actions">
+              ${mappedCount > 0 ? `<span class="badge-count active" title="${mappedCount} effects mapped">${mappedCount}</span>` : ''}
+              <button class="delete-card-btn" onclick="deleteCard('${ent.name}', event)" title="Delete '${ent.name}'">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCard(name) {
+      if (activeCardSelection === name) {
+        clearActiveCard();
+      } else {
+        activeCardSelection = name;
+        filterOnlyActiveCardMatches = false;
+        updateActiveCardBanner(name);
+        renderEntities();
+        renderEffects();
+      }
+    }
+
+    function updateActiveCardBanner(name) {
+      const banner = document.getElementById('selected-card-banner');
+      banner.style.display = 'flex';
+      document.getElementById('selected-card-name').innerText = name;
+      
+      const ent = currentCards.find(e => e.name === name);
+      let icon = '🃏';
+      if (ent) {
+        if (ent.category === 'Wonder Board') icon = '🏛️';
+        else if (ent.category === 'Leader') icon = '👑';
+        else if (ent.category === 'Guild') icon = '📜';
+        else if (ent.category === 'City Card') icon = '🏰';
+      }
+      document.getElementById('selected-card-icon').innerText = icon;
+
+      const matchesCount = effectsState.filter(e => (e.sources || []).includes(name)).length;
+      document.getElementById('selected-card-matches').innerText = `${matchesCount} ${matchesCount === 1 ? 'match' : 'matches'}`;
+
+      // Update toolbar filter button
+      const toolbarBtn = document.getElementById('toolbar-matched-btn');
+      toolbarBtn.style.display = 'flex';
+      document.getElementById('toolbar-card-name').innerText = name;
+      document.getElementById('toolbar-card-count').innerText = matchesCount;
+      if (filterOnlyActiveCardMatches) {
+        toolbarBtn.classList.add('active');
+        document.getElementById('btn-toggle-show-only-card').innerText = '👁️ Show All Icons';
+      } else {
+        toolbarBtn.classList.remove('active');
+        document.getElementById('btn-toggle-show-only-card').innerText = '👁️ Show Matched Only';
+      }
+    }
+
+    function toggleFilterByActiveCard() {
+      filterOnlyActiveCardMatches = !filterOnlyActiveCardMatches;
+      if (activeCardSelection) {
+        updateActiveCardBanner(activeCardSelection);
+      }
+      renderEffects();
+    }
+
+    function clearActiveCard() {
+      activeCardSelection = null;
+      filterOnlyActiveCardMatches = false;
+      document.getElementById('selected-card-banner').style.display = 'none';
+      document.getElementById('toolbar-matched-btn').style.display = 'none';
+      renderEntities();
+      renderEffects();
+    }
+
+    function setEntityCategoryFilter(cat, btn) {
+      activeEntityCategory = cat;
+      document.querySelectorAll('.filter-pills .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEntities();
+    }
+
+    function filterEntities() {
+      entitySearchTerm = document.getElementById('card-search').value.trim();
+      renderEntities();
+    }
+
+    // Drag and Drop
+    let draggedCard = null;
+
+    function onDragStart(e, cardName) {
+      draggedCard = cardName;
+      e.dataTransfer.setData('text/plain', cardName);
+      e.target.classList.add('dragging');
+    }
+
+    function onDragEnd(e) {
+      draggedCard = null;
+      document.querySelectorAll('.card-chip').forEach(c => c.classList.remove('dragging'));
+      document.querySelectorAll('.grid-card').forEach(c => c.classList.remove('drag-over'));
+    }
+
+    function onEffectDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function onEffectDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function onEffectDrop(e, effectId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const cardName = e.dataTransfer.getData('text/plain') || draggedCard;
+      if (cardName) {
+        addCardToEffect(effectId, cardName);
+      }
+    }
+
+    function addCardToEffect(effectId, cardName) {
+      const eff = effectsState.find(e => e.id === effectId);
+      if (eff) {
+        if (!eff.sources) eff.sources = [];
+        if (!eff.sources.includes(cardName)) {
+          eff.sources.push(cardName);
+          saveEffectsState();
+          renderEffects();
+          showToast(`Linked "${cardName}"`);
+        }
+      }
+    }
+
+    function removeCardFromEffect(effectId, cardName) {
+      const eff = effectsState.find(e => e.id === effectId);
+      if (eff && eff.sources) {
+        eff.sources = eff.sources.filter(s => s !== cardName);
+        saveEffectsState();
+        renderEffects();
+        showToast(`Unlinked "${cardName}"`);
+      }
+    }
+
+    // RENDER PURE VISUAL ICON GRID
+    function renderEffects() {
+      const container = document.getElementById('effects-container');
+      const statusFilter = document.getElementById('status-filter').value;
+
+      const filtered = effectsState.filter(eff => {
+        // If filtering only to active card's matches
+        if (filterOnlyActiveCardMatches && activeCardSelection) {
+          if (!(eff.sources || []).includes(activeCardSelection)) return false;
+        }
+
+        if (activeEffectTab !== 'all' && eff.category !== activeEffectTab) return false;
+        if (statusFilter === 'mapped' && (!eff.sources || eff.sources.length === 0)) return false;
+        if (statusFilter === 'unmapped' && eff.sources && eff.sources.length > 0) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #94a3b8;">
+            ${filterOnlyActiveCardMatches && activeCardSelection 
+              ? `<h3>No effects matched to "${activeCardSelection}" yet.</h3><p style="font-size:0.8rem; margin-top:6px;">Click any icon tile to link it!</p>`
+              : '<h3>No effects found in this tab</h3>'}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(eff => {
+        const assigned = eff.sources || [];
+        const isMatchedToActive = activeCardSelection && assigned.includes(activeCardSelection);
+        
+        let cardClass = 'grid-card';
+        if (activeCardSelection && isMatchedToActive) {
+          cardClass += ' is-matched-to-active';
+        }
+
+        return `
+          <div class="${cardClass}" 
+               id="card-${eff.id}" 
+               ondragover="onEffectDragOver(event)" 
+               ondragleave="onEffectDragLeave(event)" 
+               ondrop="onEffectDrop(event, '${eff.id}')">
+            
+            <!-- LARGE PROMINENT ICONS (PURE ICON VIEW, TOOLTIP ON HOVER) -->
+            <div class="grid-icon-area" 
+                 onclick="${activeCardSelection ? (isMatchedToActive ? `removeCardFromEffect('${eff.id}', '${activeCardSelection}')` : `addCardToEffect('${eff.id}', '${activeCardSelection}')`) : ''}"
+                 title="${eff.description}">
+              ${eff.images.map(img => `
+                <img src="${resolveImgPath(img)}" class="grid-icon" onerror="onImgError(this, '${img}')" alt="Effect icon" />
+              `).join('')}
+            </div>
+
+            <!-- ACTION BAR FOR ACTIVE CARD: LINK OR UNLINK -->
+            ${activeCardSelection ? `
+              <div class="grid-action-bar">
+                ${isMatchedToActive ? `
+                  <button class="quick-unassign-btn" onclick="removeCardFromEffect('${eff.id}', '${activeCardSelection}')" title="Click to remove link">
+                    ✓ Linked (Click to Unlink)
+                  </button>
+                ` : `
+                  <button class="quick-assign-btn" onclick="addCardToEffect('${eff.id}', '${activeCardSelection}')">
+                    + Match "${activeCardSelection}"
+                  </button>
+                `}
+              </div>
+            ` : ''}
+
+            <!-- ASSIGNED CHIPS -->
+            <div class="grid-tags-area">
+              ${assigned.length === 0 ? '<span class="drop-hint">Drop card here</span>' : ''}
+              ${assigned.map(src => {
+                const isChipActive = activeCardSelection === src;
+                return `
+                  <span class="assigned-chip ${isChipActive ? 'is-active-card' : ''}">
+                    <span>${src}</span>
+                    <button onclick="removeCardFromEffect('${eff.id}', '${src}')" title="Remove ${src}">✕</button>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setEffectTab(tab, btn) {
+      activeEffectTab = tab;
+      document.querySelectorAll('.effects-tabs .effects-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEffects();
+    }
+
+    // Modal & Export
+    function openExportModal(type) {
+      const modal = document.getElementById('export-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const textarea = document.getElementById('export-code');
+      const downloadBtn = document.getElementById('modal-download-btn');
+
+      if (type === 'json') {
+        title.innerText = 'Export Database (JSON)';
+        desc.innerText = 'Export of all effects mapped to their triggering cards and wonder boards:';
+        
+        const exportData = effectsState.map(e => ({
+          description: e.description,
+          images: e.images,
+          sources: e.sources || []
+        }));
+        const jsonStr = JSON.stringify(exportData, null, 2);
+        textarea.value = jsonStr;
+
+        downloadBtn.onclick = () => downloadFile('7wonders_effects_database.json', jsonStr, 'application/json');
+      } else {
+        title.innerText = 'Export effects.ts';
+        desc.innerText = 'This TypeScript file is ready to replace src/data/effects.ts:';
+
+        const ageCards = effectsState.filter(e => e.category === 'Age Cards').map(e => ({ description: e.description, images: e.images, sources: e.sources || [] }));
+        const leaderCards = effectsState.filter(e => e.category === 'Leader Cards').map(e => ({ description: e.description, images: e.images, sources: e.sources || [] }));
+        const wonderCards = effectsState.filter(e => e.category === 'Wonder Stages').map(e => ({ description: e.description, images: e.images, sources: e.sources || [] }));
+
+        const tsContent = `export interface EffectData {
+  description: string;
+  images: string[];
+  sources?: string[];
+}
+
+export const effectsData: EffectData[] = ${JSON.stringify(ageCards, null, 2)};
+
+export const ageCardsEffects = effectsData;
+
+export const leaderCardsEffects: EffectData[] = ${JSON.stringify(leaderCards, null, 2)};
+
+export const wonderStagesEffects: EffectData[] = ${JSON.stringify(wonderCards, null, 2)};
+
+export interface LeaderEffectData extends EffectData {
+  section?: string;
+}
+
+export const leadersEffectsData: LeaderEffectData[] = [
+  ...leaderCardsEffects,
+  ...wonderStagesEffects,
+];
+`;
+        textarea.value = tsContent;
+        downloadBtn.onclick = () => downloadFile('effects.ts', tsContent, 'text/typescript');
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeExportModal(e) {
+      if (!e || e.target.classList.contains('modal-backdrop') || e.target.tagName === 'BUTTON') {
+        document.getElementById('export-modal').classList.remove('active');
+      }
+    }
+
+    function copyExportCode() {
+      const textarea = document.getElementById('export-code');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      showToast('📋 Copied to clipboard!');
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Download started!');
+    }
+
+    // Initialize
+    renderEntities();
+    renderEffects();
+    updateStats();
+  </script>
+</body>
+</html>

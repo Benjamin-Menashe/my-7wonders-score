@@ -11,7 +11,7 @@ export const cardImagesData: Record<string, string> = {
   "Tree Farm": "Wood / Clay",
   "Glassworks": "Glass",
   "Loom": "Cloth",
-  "Press": "Scroll",
+  "Press": "Papyrus",
   "Barracks": "Shield",
   "Guard Tower": "Shield",
   "Stockade": "Shield",

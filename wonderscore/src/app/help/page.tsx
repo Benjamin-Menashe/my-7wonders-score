@@ -12,14 +12,14 @@ import {
 import Header from "@/components/layout/Header";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { rulesData } from "@/data/rules";
-import { ageCardsEffects, leaderCardsEffects, wonderStagesEffects } from "@/data/effects";
+import { ageCardsEffects, leaderCardsEffects, wonderStagesEffects, edificesEffects } from "@/data/effects";
 import { baseCards } from "@/data/cards";
 import { chainsData } from "@/data/chains";
 import { cardImagesData } from "@/data/cardImages";
 
 const getImageExt = (name: string) => {
   const normalized = name.toUpperCase();
-  const webps = ["3VP", "4VP", "5VP", "6VP", "7VP", "8VP", "CLAY", "CLOTH", "COMPASS", "GEAR", "GLASS", "ORE", "SCROLL", "SHIELD", "STONE", "TABLET", "WOOD"];
+  const webps = ["3VP", "4VP", "5VP", "6VP", "7VP", "8VP", "CLAY", "CLOTH", "COMPASS", "GEAR", "GLASS", "ORE", "PAPYRUS", "SHIELD", "STONE", "TABLET", "WOOD"];
   return webps.includes(normalized) ? "webp" : "png";
 };
 
@@ -150,19 +150,25 @@ export default function HelpPage() {
   const filteredAgeCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return ageCardsEffects;
-    return ageCardsEffects.filter(e => e.description.toLowerCase().includes(q));
+    return ageCardsEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
   }, [effectsSearchQuery]);
 
   const filteredLeaderCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return leaderCardsEffects;
-    return leaderCardsEffects.filter(e => e.description.toLowerCase().includes(q));
+    return leaderCardsEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
   }, [effectsSearchQuery]);
 
   const filteredWonderStages = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return wonderStagesEffects;
-    return wonderStagesEffects.filter(e => e.description.toLowerCase().includes(q));
+    return wonderStagesEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
+  }, [effectsSearchQuery]);
+
+  const filteredEdifices = useMemo(() => {
+    const q = effectsSearchQuery.trim().toLowerCase();
+    if (!q) return edificesEffects;
+    return edificesEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)) || "edifices".includes(q) || "projects".includes(q));
   }, [effectsSearchQuery]);
 
   if (!mounted) return null;
@@ -421,7 +427,7 @@ export default function HelpPage() {
             </TabsTrigger>
             <TabsTrigger value="distributions" className="flex items-center gap-2 py-3 data-[state=active]:bg-[#5D4037] data-[state=active]:text-white font-medium">
               <LayoutGrid className="w-4 h-4" />
-              <span>Card Distribution</span>
+              <span>Cards</span>
             </TabsTrigger>
           </TabsList>
 
@@ -591,7 +597,7 @@ export default function HelpPage() {
 
                 {/* Edifices Rules Box */}
                 {filterSubsections(edificesRules.subsections).length > 0 && (
-                  <Card className="border-stone-200 shadow-lg bg-white/90 backdrop-blur-sm overflow-hidden" id="edifices">
+                  <Card className="border-stone-200 shadow-lg bg-white/90 backdrop-blur-sm overflow-hidden" id="rules-edifices">
                     <div className="h-2 bg-teal-600" />
                     <CardHeader className="bg-teal-50 border-b border-teal-100">
                       <CardTitle className="text-2xl font-black text-teal-900 uppercase tracking-tight">{edificesRules.title}</CardTitle>
@@ -653,7 +659,7 @@ export default function HelpPage() {
                   <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
-                    placeholder="Search effect descriptions... (e.g. coins, military, free, purple, leaders)"
+                    placeholder="Search by card / board name"
                     value={effectsSearchQuery}
                     onChange={(e) => setEffectsSearchQuery(e.target.value)}
                     className="w-full bg-white border border-stone-200 rounded-xl py-2 pl-9 pr-8 text-sm text-stone-850 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 shadow-sm transition-all"
@@ -689,21 +695,31 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("wonder-stages")}
+                    onClick={() => scrollToSection("board-stages")}
                     className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
                   >
-                    Wonder stages ↓
+                    Board stages ↓
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => scrollToSection("projects")}
+                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                  >
+                    Projects ↓
                   </Button>
                 </div>
               </div>
             </div>
 
             {/* No Results Empty State */}
-            {filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0 && (
+            {filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0 && filteredEdifices.length === 0 && (
               <Card className="border-stone-200 shadow-md bg-white p-8 text-center max-w-md mx-auto my-6">
                 <HelpCircle className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-stone-850 mb-1">No matching effects found</h3>
-                <p className="text-xs text-stone-500 mb-3">Try searching for other terms like "coins", "science", "purple", or "defeat".</p>
+                <p className="text-xs text-stone-500 mb-3">
+                  No effects found matching "{effectsSearchQuery}".
+                </p>
                 <Button variant="outline" size="sm" onClick={() => setEffectsSearchQuery("")}>
                   Clear Search
                 </Button>
@@ -791,12 +807,12 @@ export default function HelpPage() {
               </section>
             )}
 
-            {/* 3. WONDER STAGES SECTION */}
+            {/* 3. BOARD STAGES SECTION */}
             {filteredWonderStages.length > 0 && (
-              <section id="wonder-stages" className="scroll-mt-32 space-y-3 pt-6">
+              <section id="board-stages" className="scroll-mt-32 space-y-3 pt-6">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-bold text-stone-900">Wonder stages</h2>
+                    <h2 className="text-xl font-bold text-stone-900">Board stages</h2>
                   </div>
                 </div>
 
@@ -807,7 +823,44 @@ export default function HelpPage() {
                         <div className="relative w-full aspect-square sm:w-20 sm:h-20 m-0 p-0">
                           <Image
                             src={effect.images[0]}
-                            alt="Wonder Stage Effect"
+                            alt="Board Stage Effect"
+                            fill
+                            className="object-contain p-1"
+                            unoptimized
+                            onError={(e) => {
+                               (e.target as HTMLImageElement).src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="p-2.5 sm:p-4 flex items-center flex-1">
+                        <p className="text-xs sm:text-base text-stone-800 leading-snug">
+                          {effect.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 4. PROJECTS SECTION */}
+            {filteredEdifices.length > 0 && (
+              <section id="projects" className="scroll-mt-32 space-y-3 pt-6">
+                <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-stone-900">Projects</h2>
+                  </div>
+                </div>
+
+                <div className="flex flex-col space-y-1.5">
+                  {filteredEdifices.map((effect, idx) => (
+                    <div key={idx} className="bg-white border border-stone-200 shadow-sm rounded-lg flex flex-row items-stretch overflow-hidden hover:border-stone-300 transition-colors">
+                      <div className="bg-white p-0 border-r border-stone-100 flex items-center justify-center w-[30%] sm:w-auto sm:max-w-[45%] shrink-0 m-0">
+                        <div className="relative w-full aspect-square sm:w-20 sm:h-20 m-0 p-0">
+                          <Image
+                            src={effect.images[0]}
+                            alt="Project Effect"
                             fill
                             className="object-contain p-1"
                             unoptimized
@@ -834,7 +887,7 @@ export default function HelpPage() {
             {/* Top Control Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-sm p-4 rounded-xl border border-stone-200 shadow-md">
               <div>
-                <h2 className="text-xl font-bold text-stone-850">Card Distribution List</h2>
+                <h2 className="text-xl font-bold text-stone-850">Cards List</h2>
                 <p className="text-sm text-stone-500">Exact number of copies of each card currently in the deck.</p>
               </div>
               <div className="flex items-center gap-2 bg-stone-50 p-1 rounded-lg border border-stone-200 shadow-sm shrink-0">
