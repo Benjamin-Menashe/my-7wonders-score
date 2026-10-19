@@ -121,14 +121,14 @@ export const LeadersDetails: React.FC<LeadersDetailsProps> = ({
   );
 
   return (
-    <div className="p-3 bg-white border-t">
+    <div className="p-3 bg-[#FAF8F2] border-t border-stone-200/50">
       <div className="flex flex-col items-center space-y-3">
         <div className="flex items-center gap-2">
           <Button
             onClick={addManual}
             variant="outline"
             size="sm"
-            className="border-gray-300 text-black"
+            className="border-gray-300 text-black bg-white"
           >
             Add Manually
           </Button>
@@ -138,7 +138,7 @@ export const LeadersDetails: React.FC<LeadersDetailsProps> = ({
                 variant="outline"
                 size="sm"
                 disabled={availableCards.length === 0}
-                className="justify-between border-gray-300 text-black"
+                className="justify-between border-gray-300 text-black bg-white"
               >
                 Select Specific Card
                 <ChevronDown className="ml-2 h-4 w-4" />
@@ -163,72 +163,117 @@ export const LeadersDetails: React.FC<LeadersDetailsProps> = ({
 
         {leadersCards.length > 0 && (
           <div className="space-y-3 w-full">
-            {leadersCards.map((card) => (
-              <div key={card.id}>
-                {card.isVariable ? (
-                  <div className="border rounded-lg p-3 bg-gray-50">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <div className="font-medium text-sm">{card.name}</div>
-                      <div className="flex items-center gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => adjustScore(card.id, -(card.step || 1))}
-                          className="p-1 h-6 w-6 hover:bg-gray-200"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </Button>
-                        <Input
-                          type="number"
-                          value={card.score || ""}
-                          onChange={(e) =>
-                            updateScore(card.id, parseInt(e.target.value) || 0)
-                          }
-                          className="w-16 h-6 text-center text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                          min="0"
-                        />
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => adjustScore(card.id, card.step || 1)}
-                          className="p-1 h-6 w-6 hover:bg-gray-200"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </Button>
+            {leadersCards.map((card) => {
+              const isManualCard = card.isManual || card.id.startsWith("manual-");
+              if (isManualCard) {
+                return (
+                  <div key={card.id} className="flex items-center justify-center gap-2">
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => adjustScore(card.id, -1)}
+                        className="p-1 h-6 w-6 hover:bg-stone-200"
+                      >
+                        <Minus className="w-3 h-3" />
+                      </Button>
+                      <Input
+                        type="number"
+                        value={card.score || ""}
+                        onChange={(e) =>
+                          updateScore(card.id, parseInt(e.target.value) || 0)
+                        }
+                        className="w-20 h-6 text-center text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-white"
+                        min="0"
+                      />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => adjustScore(card.id, 1)}
+                        className="p-1 h-6 w-6 hover:bg-stone-200"
+                      >
+                        <Plus className="w-3 h-3" />
+                      </Button>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeLeader(card.id)}
+                      className="p-1 h-6 w-6 hover:bg-red-200"
+                    >
+                      <X className="w-3 h-3" />
+                    </Button>
+                  </div>
+                );
+              }
+
+              return (
+                <div key={card.id}>
+                  {card.isVariable ? (
+                    <div className="border rounded-lg p-3 bg-white shadow-sm">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <div className="font-medium text-sm">{card.name}</div>
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => adjustScore(card.id, -(card.step || 1))}
+                            className="p-1 h-6 w-6 hover:bg-gray-200"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </Button>
+                          <Input
+                            type="number"
+                            value={card.score || ""}
+                            onChange={(e) =>
+                              updateScore(card.id, parseInt(e.target.value) || 0)
+                            }
+                            className="w-16 h-6 text-center text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            min="0"
+                          />
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => adjustScore(card.id, card.step || 1)}
+                            className="p-1 h-6 w-6 hover:bg-gray-200"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeLeader(card.id)}
+                            className="p-1 h-6 w-6 hover:bg-red-200 ml-1"
+                          >
+                            <X className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      </div>
+                      {card.description && (
+                        <div className="text-xs text-gray-600">{card.description}</div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between w-full">
+                      <span className="text-sm font-medium">{card.name}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm bg-stone-100 px-2 py-1 rounded">
+                          {card.score} pts
+                        </span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => removeLeader(card.id)}
-                          className="p-1 h-6 w-6 hover:bg-red-200 ml-1"
+                          className="p-1 h-6 w-6 hover:bg-red-200"
                         >
                           <X className="w-3 h-3" />
                         </Button>
                       </div>
                     </div>
-                    {card.description && (
-                      <div className="text-xs text-gray-600">{card.description}</div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between w-full">
-                    <span className="text-sm font-medium">{card.name}</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm bg-gray-100 px-2 py-1 rounded">
-                        {card.score} pts
-                      </span>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeLeader(card.id)}
-                        className="p-1 h-6 w-6 hover:bg-red-200"
-                      >
-                        <X className="w-3 h-3" />
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

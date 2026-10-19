@@ -40,13 +40,15 @@ export default function Header() {
         {/* Right - Actions */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 justify-end">
           <Link href="/help">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white h-8 w-8 sm:h-9 sm:w-9" title="Help & Rules">
-              <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+            <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white h-8 px-2 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm" title="Help & Rules">
+              <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Rules</span>
             </Button>
           </Link>
           <Link href="/profile">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white h-8 w-8 sm:h-9 sm:w-9" title="My Profile">
-              <BarChart2 className="w-4 h-4 sm:w-5 sm:h-5" />
+            <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white h-8 px-2 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm" title="My Profile & Stats">
+              <BarChart2 className="w-4 h-4 text-amber-200/90 shrink-0" />
+              <span>Stats</span>
             </Button>
           </Link>
           {isGuest ? (

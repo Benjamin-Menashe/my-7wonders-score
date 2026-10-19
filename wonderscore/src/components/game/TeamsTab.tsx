@@ -94,20 +94,16 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
     }));
   };
 
-  const toggleMember1Winner = () => {
+  const toggleTeamWinner = () => {
     setSaved(false);
-    setState((prev) => ({
-      ...prev,
-      member1: { ...prev.member1, isWinner: !prev.member1.isWinner },
-    }));
-  };
-
-  const toggleMember2Winner = () => {
-    setSaved(false);
-    setState((prev) => ({
-      ...prev,
-      member2: { ...prev.member2, isWinner: !prev.member2.isWinner },
-    }));
+    setState((prev) => {
+      const nextWinner = !(prev.member1.isWinner && prev.member2.isWinner);
+      return {
+        ...prev,
+        member1: { ...prev.member1, isWinner: nextWinner },
+        member2: { ...prev.member2, isWinner: nextWinner },
+      };
+    });
   };
 
   const saveGame = async () => {
@@ -313,7 +309,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
           }));
         }}
         onRemove={() => {}}
-        onToggleWinner={toggleMember1Winner}
+        onToggleWinner={toggleTeamWinner}
         isWinner={state.member1.isWinner}
         resetKey={resetKey}
         hideSideToggle={false}
@@ -350,7 +346,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
           }));
         }}
         onRemove={() => {}}
-        onToggleWinner={toggleMember2Winner}
+        onToggleWinner={toggleTeamWinner}
         isWinner={state.member2.isWinner}
         resetKey={resetKey}
         hideSideToggle={false}

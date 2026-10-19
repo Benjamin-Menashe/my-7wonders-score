@@ -179,8 +179,9 @@ export const rulesData = [
           "• Certain Black cards, as well as the Byzantium Wonder, grant a Diplomacy token.",
           "• With this token, during the Resolution of Military Conflicts, **you do not participate in Conflicts**. You do not take any Conflict tokens (neither Defeat nor Victory).",
           "• Your neighbors are therefore considered to be adjacent to each other and their militaries will enter conflict following the normal 7 Wonders rules.",
-          "• You are **not required** to use the Diplomacy token during the Military Conflict of the same round you acquired it, even if your military strength is higher than your neighbors'. You may choose to go to war or not. Regardless of your choice, you must discard the Diplomacy token after the Resolution of Military Conflicts of that Age.",
-          "Clarification: You can accumulate multiple Diplomacy tokens, but you are required to discard 1 Diplomacy token at the end of each Resolution of Military Conflicts. If there are ever only 2 players participating in the Resolution of Military Conflicts, they only face each other once and only take a single Military Conflict token each."
+          "• At the end of the Resolution of Military Conflicts, discard 1 Diplomacy token back to the reserve.",
+          "Clarification: If there are ever only 2 players participating in the Resolution of Military Conflicts, they only face each other once and only take a single Military Conflict token each.",
+          "House Rule: Players holding a Diplomacy token may choose whether or not to activate it during the Resolution of Military Conflicts. If activated, the player sits out of the conflict as normal; if not activated, they enter war against their neighbors as usual. In either case, the Diplomacy token must be discarded at the end of the Age (tokens cannot be saved for future Ages)."
         ]
       },
       {

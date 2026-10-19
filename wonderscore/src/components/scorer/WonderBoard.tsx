@@ -177,14 +177,21 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
                     className={`bg-transparent shadow-none border-0 h-7 text-sm font-bold text-right w-24 sm:w-32 px-1 focus-visible:ring-0 ${playerNameTextColor}`}
                     autoFocus onBlur={() => setIsEditingName(false)}
                     onFocus={(e) => {
-                      if (playerName.toLowerCase() === "guest") {
+                      const lower = playerName.trim().toLowerCase();
+                      if (lower === "guest" || lower === "player 2") {
                         onNameChange("");
                       }
                     }}
                     onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
                 </form>
               ) : (
-                <div onClick={() => setIsEditingName(true)}
+                <div onClick={() => {
+                  const lower = playerName.trim().toLowerCase();
+                  if (lower === "guest" || lower === "player 2") {
+                    onNameChange("");
+                  }
+                  setIsEditingName(true);
+                }}
                   className={`bg-transparent border-0 rounded px-1 py-1 text-sm font-bold cursor-pointer transition-colors min-h-[28px] flex items-center w-24 sm:w-32 justify-end ${playerNameTextColor} ${wonderSide === "day" ? "hover:bg-black/5" : "hover:bg-white/10"}`}>
                   <span className="truncate text-right w-full">{playerName || "Add name"}</span>
                 </div>

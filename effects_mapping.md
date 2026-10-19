@@ -47,7 +47,7 @@
 |195 | At the end of the game, gain 1 victory point for each different color of Age cards in your City. |
 |196 | At the end of the game, you may apply the effect of one Purple card in your City a second time. |
 # card building
-|60 | At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If there are conflicts, resolve Halikarnassus, then the Forging Agency. |
+|60 | At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency. |
 |59 | Once this symbol enters play, you can play the card that is normally discarded at the end of each Age, following the normal rules. This card is considered a new turn and is played after all other players have played their last card. |
 |58 | Once this symbol enters play, you can construct the first Age card in each color for free. |
 |61 | Once this symbol enters play, you can construct the first Age card in each Age for free. |

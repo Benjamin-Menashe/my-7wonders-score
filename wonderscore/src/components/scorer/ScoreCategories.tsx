@@ -19,6 +19,6 @@ export const scoreCategories: ScoreCategoryConfig[] = [
   { key: "guilds", name: "Guilds", bgColor: "bg-purple-200", icon: "👥" },
   { key: "debt", name: "Debt", bgColor: "bg-gray-600", icon: "⬛" },
   { key: "city", name: "City", bgColor: "bg-gray-900", icon: "🏰" },
-  { key: "leaders", name: "Leaders", bgColor: "bg-white border border-black rounded-lg", icon: "👑" },
+  { key: "leaders", name: "Leaders", bgColor: "bg-[#F7F5EE]", icon: "👑" },
   { key: "projects", name: "Projects", bgColor: "bg-cyan-200", icon: "🏗️" },
 ];

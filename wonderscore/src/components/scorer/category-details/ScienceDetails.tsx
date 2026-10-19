@@ -150,28 +150,24 @@ export const ScienceDetails: React.FC<ScienceDetailsProps> = ({ scienceSymbols, 
         ))}
 
         {/* Optimal Wild Assignment Banner */}
-        {current.wild > 0 && (
-          <div className="bg-emerald-50/80 border border-emerald-300 rounded-xl p-3 text-center text-xs text-emerald-950 font-medium max-w-sm shadow-sm mt-1">
-            <div className="font-extrabold flex items-center justify-center gap-1.5 mb-1.5 text-emerald-900">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Optimal Wild Count ({current.wild} {current.wild === 1 ? "symbol" : "symbols"}):</span>
+        {current.wild > 0 && (() => {
+          const additions: string[] = [];
+          if (bestResult.addedGear > 0) {
+            additions.push(`+${bestResult.addedGear} ${bestResult.addedGear === 1 ? "Gear" : "Gears"}`);
+          }
+          if (bestResult.addedTablet > 0) {
+            additions.push(`+${bestResult.addedTablet} ${bestResult.addedTablet === 1 ? "Tablet" : "Tablets"}`);
+          }
+          if (bestResult.addedCompass > 0) {
+            additions.push(`+${bestResult.addedCompass} ${bestResult.addedCompass === 1 ? "Compass" : "Compasses"}`);
+          }
+          if (additions.length === 0) return null;
+          return (
+            <div className="bg-emerald-50 border border-emerald-300 rounded-lg py-1.5 px-4 text-center text-xs text-emerald-950 font-bold shadow-sm mt-1">
+              {additions.join(" • ")}
             </div>
-            <div className="flex items-center justify-center gap-2.5 text-xs font-black flex-wrap">
-              <span className={`px-2 py-0.5 rounded ${bestResult.addedGear > 0 ? "bg-emerald-200/70 text-emerald-950 border border-emerald-300" : "text-stone-700"}`}>
-                ⚙️ {bestResult.bestGear} Gears {bestResult.addedGear > 0 && <span className="text-[10px] text-emerald-700">(+{bestResult.addedGear})</span>}
-              </span>
-              <span className={`px-2 py-0.5 rounded ${bestResult.addedTablet > 0 ? "bg-emerald-200/70 text-emerald-950 border border-emerald-300" : "text-stone-700"}`}>
-                📜 {bestResult.bestTablet} Tablets {bestResult.addedTablet > 0 && <span className="text-[10px] text-emerald-700">(+{bestResult.addedTablet})</span>}
-              </span>
-              <span className={`px-2 py-0.5 rounded ${bestResult.addedCompass > 0 ? "bg-emerald-200/70 text-emerald-950 border border-emerald-300" : "text-stone-700"}`}>
-                🧭 {bestResult.bestCompass} Compasses {bestResult.addedCompass > 0 && <span className="text-[10px] text-emerald-700">(+{bestResult.addedCompass})</span>}
-              </span>
-            </div>
-            <div className="text-[11px] text-emerald-800 mt-1.5 pt-1 border-t border-emerald-200/60 font-bold">
-              {bestResult.bestGear * bestResult.bestGear + bestResult.bestTablet * bestResult.bestTablet + bestResult.bestCompass * bestResult.bestCompass} (squares) + {Math.min(bestResult.bestGear, bestResult.bestTablet, bestResult.bestCompass) * 7} (sets) = <span className="text-emerald-950 font-black">{bestResult.maxScore} pts</span>
-            </div>
-          </div>
-        )}
+          );
+        })()}
 
         <div className="text-xs text-gray-500 mt-2 text-center max-w-[320px] leading-relaxed">
           The total score is the sum of the square of each symbol&apos;s count, plus 7 points for each complete set of all three symbols. &ldquo;Any Symbol&rdquo; cards are automatically assigned to maximize your victory points.

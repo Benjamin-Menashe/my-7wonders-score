@@ -75,7 +75,6 @@ export default function HelpPage() {
   const [expandedSection, setExpandedSection] = useState<string | null>("base-overview");
   const [searchQuery, setSearchQuery] = useState("");
   const [effectsSearchQuery, setEffectsSearchQuery] = useState("");
-  const [effectsCategoryFilter, setEffectsCategoryFilter] = useState<"all" | "age" | "leaders" | "wonders">("all");
   const [openSubsections, setOpenSubsections] = useState<Record<string, boolean>>({
     "base-overview": true,
     "leaders-overview": true,
@@ -647,7 +646,7 @@ export default function HelpPage() {
           {/* Effects Dictionary Tab */}
           <TabsContent value="effects" className="space-y-6">
             {/* Sticky Navigation & Quick Jump Controls */}
-            <div className="sticky top-16 z-30 bg-[#FDF5F0]/95 backdrop-blur-md pt-2 pb-3 border-b border-amber-900/10 space-y-3">
+            <div className="sticky top-16 z-30 bg-[#FDF5F0]/95 backdrop-blur-md py-2.5 border-b border-amber-900/10">
               {/* Search Bar & Primary Jump Buttons */}
               <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
                 <div className="relative flex-1">
@@ -697,60 +696,10 @@ export default function HelpPage() {
                   </Button>
                 </div>
               </div>
-
-              {/* Filter Tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/60">
-                {/* Scope selector */}
-                <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-stone-200 shadow-sm text-xs">
-                  <button
-                    onClick={() => setEffectsCategoryFilter("all")}
-                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                      effectsCategoryFilter === "all"
-                        ? "bg-[#5D4037] text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    All ({filteredAgeCards.length + filteredLeaderCards.length + filteredWonderStages.length})
-                  </button>
-                  <button
-                    onClick={() => setEffectsCategoryFilter("age")}
-                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                      effectsCategoryFilter === "age"
-                        ? "bg-[#5D4037] text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    Age cards ({filteredAgeCards.length})
-                  </button>
-                  <button
-                    onClick={() => setEffectsCategoryFilter("leaders")}
-                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                      effectsCategoryFilter === "leaders"
-                        ? "bg-[#5D4037] text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    Leader cards ({filteredLeaderCards.length})
-                  </button>
-                  <button
-                    onClick={() => setEffectsCategoryFilter("wonders")}
-                    className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                      effectsCategoryFilter === "wonders"
-                        ? "bg-[#5D4037] text-white shadow-sm"
-                        : "text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    Wonder stages ({filteredWonderStages.length})
-                  </button>
-                </div>
-              </div>
             </div>
 
             {/* No Results Empty State */}
-            {((effectsCategoryFilter === "all" && filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0) ||
-              (effectsCategoryFilter === "age" && filteredAgeCards.length === 0) ||
-              (effectsCategoryFilter === "leaders" && filteredLeaderCards.length === 0) ||
-              (effectsCategoryFilter === "wonders" && filteredWonderStages.length === 0)) && (
+            {filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0 && (
               <Card className="border-stone-200 shadow-md bg-white p-8 text-center max-w-md mx-auto my-6">
                 <HelpCircle className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-stone-850 mb-1">No matching effects found</h3>
@@ -762,14 +711,11 @@ export default function HelpPage() {
             )}
 
             {/* 1. AGE CARDS SECTION (INCLUDES CITIES) */}
-            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "age") && filteredAgeCards.length > 0 && (
-              <section id="age-cards" className="scroll-mt-36 space-y-3">
+            {filteredAgeCards.length > 0 && (
+              <section id="age-cards" className="scroll-mt-32 space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold text-stone-900">Age cards</h2>
-                    <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
-                      {filteredAgeCards.length}
-                    </span>
                     <span className="text-xs text-stone-500 font-medium">
                       (Includes Cities)
                     </span>
@@ -809,14 +755,11 @@ export default function HelpPage() {
             )}
 
             {/* 2. LEADER CARDS SECTION (NO SUBSECTIONS) */}
-            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "leaders") && filteredLeaderCards.length > 0 && (
-              <section id="leader-cards" className="scroll-mt-36 space-y-3 pt-6">
+            {filteredLeaderCards.length > 0 && (
+              <section id="leader-cards" className="scroll-mt-32 space-y-3 pt-6">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold text-stone-900">Leader cards</h2>
-                    <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
-                      {filteredLeaderCards.length}
-                    </span>
                   </div>
                 </div>
 
@@ -849,14 +792,11 @@ export default function HelpPage() {
             )}
 
             {/* 3. WONDER STAGES SECTION */}
-            {(effectsCategoryFilter === "all" || effectsCategoryFilter === "wonders") && filteredWonderStages.length > 0 && (
-              <section id="wonder-stages" className="scroll-mt-36 space-y-3 pt-6">
+            {filteredWonderStages.length > 0 && (
+              <section id="wonder-stages" className="scroll-mt-32 space-y-3 pt-6">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-300/60">
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold text-stone-900">Wonder stages</h2>
-                    <span className="text-xs bg-stone-200 text-stone-700 px-2 py-0.5 rounded-full font-bold">
-                      {filteredWonderStages.length}
-                    </span>
                   </div>
                 </div>
 
