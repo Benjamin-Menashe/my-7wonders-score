@@ -124,10 +124,7 @@ export const rulesData = [
           "• **Identical Symbols (Squared Sets)**: For each distinct symbol type, score the count squared: 1 symbol = 1 VP, 2 = 4 VP, 3 = 9 VP, 4 = 16 VP, 5 = 25 VP, 6 = 36 VP (n²).",
           "• **Complete Sets of 3 Unique Symbols**: Earn **7 VP** for each set containing 1 Tablet, 1 Compass, and 1 Gear.",
           "Clarification: **Science Wildcards & Copying**: Scientific wildcards (e.g., Babylon Wonder stage 2, Scientists Guild) and copied science symbols are not declared during the game. At the end of the game, each wildcard is automatically assigned to whichever symbol maximizes your total science score.",
-          "Example: A player with 3 Tablets, 1 Compass, and 1 Gear scores:",
-          "• Identical symbols: 3² (Tablets) + 1² (Compass) + 1² (Gear) = 9 + 1 + 1 = 11 VP.",
-          "• Complete sets: 1 set of 3 distinct symbols = 7 VP.",
-          "• Total scientific score: 11 + 7 = **18 VP**."
+          "Example: A player with 3 Tablets, 1 Compass, and 1 Gear scores:\n• Identical symbols: 3² (Tablets) + 1² (Compass) + 1² (Gear) = 9 + 1 + 1 = 11 VP.\n• Complete sets: 1 set of 3 distinct symbols = 7 VP.\n• Total scientific score: 11 + 7 = **18 VP**."
         ]
       }
     ]
@@ -259,7 +256,7 @@ export const rulesData = [
           "Designed for **4, 6, or 8 players** (requiring the Cities expansion). Players form 2-person teams and sit side-by-side.",
           "• **Communication**: Teammates may freely discuss strategy and view each other's hands and Leader cards at any time.",
           "Restrictions: Teammates may **never** exchange or swap cards directly.",
-          "Important: The card **Gamers Guild** must be removed from the Age III deck. If playing with the Leaders expansion, **Midas**, **Makeda**, and **Hatshepsut** must also be removed from the Leader deck."
+          "Important: The card **Gamers Guild** must be removed from the Age III deck. If playing with the Leaders expansion, **Midas**, **Makeda**, **Hatshepsut**, and **Archimedes** must also be removed from the Leader deck."
         ]
       },
       {
@@ -292,23 +289,10 @@ export const rulesData = [
         ]
       },
       {
-        "id": "team-houserules",
-        "title": "Card Removals & Optional House Rules",
+        "id": "team-removals",
+        "title": "Mandatory Card Removals",
         "content": [
-          "Important: **Mandatory Removals for Team Play**: The card **Gamers Guild** (Age III Guild) must be removed from the deck. When playing with Leaders, **Midas**, **Makeda**, and **Hatshepsut** must also be removed from the Leader deck.",
-          "House Rule: **Optional Excluded Cards**: The following cards may optionally be removed from the deck during setup:",
-          "- **Smuggler's Cache**",
-          "- **Pigeonhole**",
-          "- **Band of Spies**",
-          "- **Torture Chamber**",
-          "- **Aganis**",
-          "House Rule: **Diplomacy-Free Variant**: For a game without the Diplomacy mechanic, remove all cards and Wonder boards featuring Diplomacy:",
-          "- **Aspasia**",
-          "- **Residence**",
-          "- **Consulate**",
-          "- **Embassy**",
-          "- **Great Wall**",
-          "- **Byzantium**"
+          "Important: **Mandatory Removals for Team Play**: The card **Gamers Guild** (Age III Guild) must be removed from the deck. When playing with Leaders, **Midas**, **Makeda**, **Hatshepsut**, and **Archimedes** must also be removed from the Leader deck."
         ]
       }
     ]
@@ -351,7 +335,8 @@ export const rulesData = [
           "• Each player secretly selects 1 Leader and places it face down.",
           "• Pass the remaining 3 cards to the neighbor on your **right** (counterclockwise).",
           "• Repeat drafting and passing to the right until each player holds exactly 4 drafted Leaders.",
-          "Note: For beginner games, use only the 34 Standard Leader cards. Add the 15 Expert cards once players are familiar with the expansion."
+          "Note: For beginner games, use only the 34 Standard Leader cards. Add the 15 Expert cards once players are familiar with the expansion.",
+          "House Rule: **5-Card Leader Draft**: Deal **5 Leader cards** to each player instead of 4. The pre-game draft proceeds as normal until 2 cards remain: each player secretly drafts 1 Leader and discards the remaining unchosen Leader face down to the box (leaving each player with 4 drafted Leaders)."
         ]
       },
       {
@@ -372,21 +357,40 @@ export const rulesData = [
       },
       {
         "id": "leaders-endgame",
-        "title": "End of Game & Science Calculation",
+        "title": "End of Game",
         "content": [
-          "Scoring follows base rules, recording victory points scored by recruited Leaders onto the Leaders line of the score pad.",
-          "• **Extended Science Scoring Table**:",
-          "Because Leaders can grant additional scientific symbols, identical symbol scores scale up to 9 symbols (n²):",
-          "- 1 symbol = 1 VP",
-          "- 2 symbols = 4 VP",
-          "- 3 symbols = 9 VP",
-          "- 4 symbols = 16 VP",
-          "- 5 symbols = 25 VP",
-          "- 6 symbols = 36 VP",
-          "- 7 symbols = 49 VP",
-          "- 8 symbols = 64 VP",
-          "- 9 symbols = 81 VP",
-          "Note: Complete sets of 3 unique science symbols still award **7 VP per set**."
+          "Scoring follows base rules, recording victory points scored by recruited Leaders onto the Leaders line of the score pad."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "house-rules",
+    "title": "House Rules & Variants",
+    "subsections": [
+      {
+        "id": "optional-excluded-cards",
+        "title": "Optional Excluded Cards",
+        "content": [
+          "House Rule: **Optional Excluded Cards**: The following cards may optionally be removed from the deck during setup in any game:",
+          "- **Smuggler's Cache**",
+          "- **Pigeonhole**",
+          "- **Band of Spies**",
+          "- **Torture Chamber**",
+          "- **Aganis**"
+        ]
+      },
+      {
+        "id": "diplomacy-free-variant",
+        "title": "Diplomacy-Free Variant",
+        "content": [
+          "House Rule: **Diplomacy-Free Variant**: For a game without the Diplomacy mechanic, remove all cards and Wonder boards featuring Diplomacy:",
+          "- **Aspasia**",
+          "- **Residence**",
+          "- **Consulate**",
+          "- **Embassy**",
+          "- **Great Wall**",
+          "- **Byzantium**"
         ]
       }
     ]

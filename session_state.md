@@ -1,65 +1,77 @@
 # 7 Wonders Score App (wonderscore) - Session State & Context
 
 ## 1. Core Objective
-Maintain and enhance the companion scoring and rules web application for the board game **7 Wonders** (`wonderscore`), supporting all official expansions (Cities, Edifices, Leaders, Team play), automated real-time score calculation, board persistence, user authentication, and a complete rules & effects dictionary.
+Maintain and enhance the companion scoring and rules web application for the board game **7 Wonders** (`wonderscore`), supporting all official expansions (Cities, Edifices, Leaders, Team play), automated real-time score calculation, board persistence, user authentication, and a complete interactive rules, effects dictionary, symbol chains, and card cost reference.
+
+---
 
 ## 2. Current Functional State & Verification
 
 ### Status: Fully Functional (0 Broken States)
+- **Cards Reference & Cost Functionality (`/help` -> "Cards" tab)**:
+  - Tab renamed from "Card Distributions" to **Cards**.
+  - Retains full player-count distribution matrix (3–8 players) across Ages I, II, and III.
+  - Interactive connected cost bars: clicking any regular Age card smoothly expands a connected bar directly below it showing its construction cost (`/costs-help-images/` icons for Wood, Stone, Clay, Ore, Glass, Papyrus, Cloth, Coins 1–6) or a green `FREE` badge. Clicking again collapses the bar.
+  - Multi-age cards (*Glassworks*, *Loom*, *Press*) maintain independent expand/collapse states via `${card.name}-${age}` keys.
+  - Non-card distribution placeholders (*Black City Card* and *Purple Guild card*) remain non-clickable count rows.
+  - All 71 regular Age cards verified in-browser across Ages I, II, and III via browser subagent.
+  - Standalone card costs reviewer/editor tool maintained at [`cards_cost_editor.html`](file:///c:/Users/user/Documents/7Wonders/cards_cost_editor.html) and [`wonderscore/public/cards_cost_editor.html`](file:///c:/Users/user/Documents/7Wonders/wonderscore/public/cards_cost_editor.html).
+- **Rules Reference & Formatting (`/help` -> "Rules" tab)**:
+  - All rules sections and subsections default to **closed/collapsed** on page load.
+  - Science scoring calculation callout box formatted with multiline support (`\n`) to prevent text overflowing the container.
+  - Leaders endgame rules streamlined by removing the self-evident extended science squared list.
+  - Leaders setup includes the **5-Card Leader Draft** house rule (start with 5 cards, last draft between 2 leaders: one drafted, one discarded).
+  - Team play mandatory removals updated to include **Archimedes** (alongside *Gamers Guild*, *Midas*, *Makeda*, *Hatshepsut*).
+  - Dedicated **House Rules & Variants** section added at the end of the rules (covering general game rules: *Optional Excluded Cards* and *Diplomacy-Free Variant*) with custom rose-amber styling and integrated search/sidebar nav.
 - **Scoring Engine**:
-  - Supports all standard boards and expansions: Base wonders, Cities wonders (Byzantium, Petra), and Leaders wonders:
-    - **Roma**: Day [4, 6] VP & Night [0, 3, 3] VP.
-    - **Abu Simbel**: Day [3, 5, Custom VP] & Night [Custom VP, Custom VP] with inline interactive input boxes for custom player-entered values (for buried leader calculations).
-  - All categories operational: Wonder Stages, Coins, Military (victory/defeat/debt tokens), Culture (blue), Commerce (yellow), Guilds (purple), Cities (black), Edifices (pawns), and Leaders (👑 27 score-affecting cards + custom burial support).
-  - Automatic science calculation supports full exponents up to 9 identical symbols (81 VP) and sets of 3 different symbols (7 VP each).
-  - Fourth science shape added: "Any Symbol" (compass / gear / tablet wild card) with automatic global score maximization algorithm that partitions wild symbols across gears, tablets, and compasses to yield the highest possible VP, complete with an optimal assignment breakdown display.
-- **Game Modes**:
-  - `Freeplay`: Score multiple independent boards with custom player counts.
-  - `Day & Night`: Score Day and Night variants side-by-side with locked board matching.
-  - `Teams`: 2-board mode with cumulative team scoring, optional team name input window next to the total score, independent wonder board choices, and independent Day / Night side toggles.
-- **Bug Fixes**:
-  - `WonderBoard.tsx` category sub-counters and card selections now reliably reset when scores or boards are reset via `resetKey` and board switch listeners.
-- **Help & Rules Reference**:
-  - Interactive searchable rulebook for Base Game, Leaders, Cities, Edifices, and Team rules.
-  - Distant trading house rule added (4 Coins for neighbor's neighbor, 6 Coins for neighbor's neighbor's neighbor, no market discounts) with styled callout box rendering.
-  - Team play military rules updated to resolve wars against opposing neighbor and equidistant opponent directly across, with diplomacy transferring conflict between opponents.
-  - Effects Dictionary organized into 3 clear groups: "Age cards" (including Cities), "Leader cards" (unified without subsections), and "Wonder stages", with search, jump-to navigation, and zero emojis.
-  - Symbol chains and card distribution charts by player count (3–8).
-- **Backend & Database**:
-  - PostgreSQL (Neon serverless) with Prisma ORM.
-  - `scoreLeaders` integrated into Prisma schema and game API endpoints (`/api/games`, `/api/games/[id]`).
+  - Full support for Base game, Cities (Byzantium, Petra), Leaders (Roma, Abu Simbel with custom buried leader VP inputs), Edifices, and Team Play (2-board cumulative scoring).
+  - Automatic science calculation with wild card / "Any Symbol" optimal partitioning algorithm.
 - **Recent Build Logs**:
   ```
   > wonderscore@0.1.0 build
   > next build
   ▲ Next.js 16.2.6 (Turbopack)
-  ✓ Compiled successfully in 6.2s
-  ✓ Finished TypeScript in 4.0s
-  ✓ Generating static pages (12/12) in 346ms
-  ○ / (Static)
-  ○ /help (Static)
-  ○ /profile (Static)
-  ƒ /api/games (Dynamic)
+  ✓ Compiled successfully in 18.2s
+    Running TypeScript ...
+    Finished TypeScript in 6.5s ...
+  ✓ Generating static pages using 11 workers (12/12) in 389ms
+    Finalizing page optimization ...
+
+  Route (app)
+  ┌ ○ /
+  ├ ○ /_not-found
+  ├ ƒ /api/auth/[...nextauth]
+  ├ ƒ /api/auth/register
+  ├ ƒ /api/games
+  ├ ƒ /api/games/[id]
+  ├ ƒ /api/guest
+  ├ ƒ /api/user
+  ├ ○ /auth/login
+  ├ ○ /auth/register
+  ├ ○ /help
+  └ ○ /profile
+
+  ○  (Static)   prerendered as static content
+  ƒ  (Dynamic)  server-rendered on demand
   ```
 
+---
+
 ## 3. Finalized Architectural Decisions
-1. **Leaders Expansion Implementation**:
-   - **Board Stage VP**:
-     - Roma Day: `[4, 6]`, Roma Night: `[0, 3, 3]`.
-     - Abu Simbel Day: Stage 1 = `3`, Stage 2 = `5`, Stage 3 = `"custom"` (inline number input).
-     - Abu Simbel Night: Stage 1 = `"custom"`, Stage 2 = `"custom"` (inline number inputs).
-   - **Card Naming & Scoring**: Standardized to 7 Wonders Wiki conventions; 27 score-affecting leaders modeled in `src/components/scorer/category-details/LeadersDetails.tsx` with fixed and variable/step VP.
-   - **Sub-menu Bar Styling & Ordering**: Leaders is placed after City and before Projects (`... -> Debt -> City -> Leaders -> Projects`), styled in white with a black outline (`bg-white border border-black rounded-lg`).
-   - **Sub-menu Controls**: Mimics `CityDetails.tsx` with `Add Manually` and `Select Specific Card` (no emojis/crowns), a unified alphabetical dropdown (no separation of City leaders), showing points only for fixed cards, and full interactive step adjustment and explanations once selected.
-   - **Effects Organization**: 37 high-res cropped symbols in `/public/leaders-effects-images/` mapped across Standard Leaders, Expert Leaders, Bonus Cities Leaders, and Wonder Effects in `src/data/effects.ts`.
-2. **Sub-counter Reset Architecture**:
-   - Reset propagation utilizes a numeric `resetKey` prop passed from parent tabs (`FreeplayTab`, `DayNightTab`) to `WonderBoard.tsx` to force local state re-initialization.
-   - Wonder stages state (`boardStages`) automatically clears upon switching wonder board or side (`[board, wonderSide]`).
-3. **Storage & Persistence**:
-   - Board states and scores persist across reloads via `useLocalStorage`.
-   - Dual-tier auth: Google OAuth + Credentials + Guest cookies (`7w_guest_token`).
+1. **Card Costs Schema & Integration**:
+   - Costs centralized in [`src/data/cardCosts.ts`](file:///c:/Users/user/Documents/7Wonders/wonderscore/src/data/cardCosts.ts) typing `CardCost` with individual counts (`coins`, `wood`, `stone`, `clay`, `ore`, `glass`, `papyrus`, `cloth`), `free` boolean, and `images` array referencing `/costs-help-images/*`.
+   - Connected collapsible bar pattern: card element uses `rounded-t-lg rounded-b-none border-b-0` when open, seamlessly locking into the `rounded-b-lg border-x border-b -mt-[1px]` cost bar underneath.
+   - Guilds, Cities, and Leaders cards intentionally omitted from cost bars in the Cards tab per design decision.
+2. **Rules Organization & House Rules Isolation**:
+   - Rules data in [`src/data/rules.ts`](file:///c:/Users/user/Documents/7Wonders/wonderscore/src/data/rules.ts) structured into modular sections (`base`, `leaders`, `cities`, `edifices`, `team`, `house-rules`).
+   - General game house rules (*Optional Excluded Cards* and *Diplomacy-Free Variant*) are isolated from team-specific rules and housed in their own section at the bottom of the page.
+   - Default collapse state: all sections and subsections initialized closed to avoid visual clutter and permit easy search exploration.
+3. **Storage & Verification**:
+   - `wonderscore` builds must be executed via `cmd /c "npm run build"` due to Windows PowerShell script execution policy constraints.
+
+---
 
 ## 4. Next 1-3 Immediate Subtasks
-1. **End-to-End Game Flow Verification**: Run a full scoring flow with Roma wonder and leaders in the browser to confirm score tallying and history save to PostgreSQL.
-2. **Production Deployment**: Follow `DEPLOY_INSTRUCTIONS.md` to deploy the app to Vercel and verify Neon database connection pooling in production.
-3. **Armada Expansion Readiness**: If desired in the future, follow the modular pattern established by Cities and Leaders to add naval scoring and shipyard tracks.
+1. **Commit & Push**: Stage and commit the validated changes (`cardCosts.ts`, `rules.ts`, `page.tsx`, and editor tools) to Git.
+2. **Mobile Viewport Polish**: Test the Cards tab cost bar wrap behavior on narrow mobile viewports (360px–420px) to ensure icons and badges maintain neat alignment.
+3. **Optional Deck Filters**: If desired, add quick category filters (Raw Materials, Manufactured Goods, Civilian, Scientific, Commercial, Military) to the Cards tab.

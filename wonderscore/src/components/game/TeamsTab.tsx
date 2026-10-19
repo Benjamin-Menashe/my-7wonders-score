@@ -237,6 +237,11 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
                 setSaved(false);
                 setState((p) => ({ ...p, teamName: e.target.value }));
               }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.currentTarget.blur();
+                }
+              }}
               placeholder="Enter team name"
               className="text-xs font-bold text-slate-900 bg-transparent border-0 focus:outline-none w-full placeholder:text-stone-400 placeholder:font-normal"
             />

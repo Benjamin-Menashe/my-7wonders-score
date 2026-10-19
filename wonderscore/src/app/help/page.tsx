@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -16,6 +16,7 @@ import { ageCardsEffects, leaderCardsEffects, wonderStagesEffects, edificesEffec
 import { baseCards } from "@/data/cards";
 import { chainsData } from "@/data/chains";
 import { cardImagesData } from "@/data/cardImages";
+import { cardCostsData } from "@/data/cardCosts";
 
 const getImageExt = (name: string) => {
   const normalized = name.toUpperCase();
@@ -69,21 +70,59 @@ const renderCardImages = (cardName: string, imgClass = "h-4 sm:h-5 w-auto object
   }
 };
 
+const getCategoryBadgeStyle = (category: string) => {
+  switch (category) {
+    case "Age Card":
+      return "bg-blue-50 text-blue-700 border-blue-200";
+    case "Leader":
+      return "bg-amber-50 text-amber-800 border-amber-200";
+    case "Board":
+      return "bg-stone-100 text-stone-700 border-stone-200";
+    case "Project":
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    default:
+      return "bg-stone-100 text-stone-600 border-stone-200";
+  }
+};
+
+const renderHighlightedName = (name: string, query: string) => {
+  const q = query.trim().toLowerCase();
+  if (!q) return name;
+  const lowerName = name.toLowerCase();
+  const index = lowerName.indexOf(q);
+  if (index === -1) return name;
+  const before = name.slice(0, index);
+  const match = name.slice(index, index + q.length);
+  const after = name.slice(index + q.length);
+  return (
+    <span>
+      {before}
+      <span className="font-bold text-amber-700 underline decoration-amber-500/40">{match}</span>
+      {after}
+    </span>
+  );
+};
+
 export default function HelpPage() {
   const [activeTab, setActiveTab] = useState("effects");
   const [playerCount, setPlayerCount] = useState(3);
-  const [expandedSection, setExpandedSection] = useState<string | null>("base-overview");
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [effectsSearchQuery, setEffectsSearchQuery] = useState("");
-  const [openSubsections, setOpenSubsections] = useState<Record<string, boolean>>({
-    "base-overview": true,
-    "leaders-overview": true,
-    "cities-elements": true,
-    "edifices-elements": true,
-    "team-overview": true,
-  });
+  const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const effectsInputRef = useRef<HTMLInputElement>(null);
+  const [openSubsections, setOpenSubsections] = useState<Record<string, boolean>>({});
   const [openAges, setOpenAges] = useState<Record<number, boolean>>({ 1: true, 2: true, 3: true });
+  const [openCardCosts, setOpenCardCosts] = useState<Record<string, boolean>>({});
   const [mounted, setMounted] = useState(false);
+
+  const toggleCardCost = (cardKey: string) => {
+    setOpenCardCosts(prev => ({
+      ...prev,
+      [cardKey]: !prev[cardKey]
+    }));
+  };
 
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -129,12 +168,14 @@ export default function HelpPage() {
   const citiesRules = rulesData.find(r => r.id === "cities")!;
   const edificesRules = rulesData.find(r => r.id === "edifices")!;
   const teamRules = rulesData.find(r => r.id === "team")!;
+  const houseRules = rulesData.find(r => r.id === "house-rules");
+  const allRuleSections = useMemo(() => [baseRules, leadersRules, citiesRules, edificesRules, teamRules, houseRules].filter(Boolean) as typeof rulesData, [baseRules, leadersRules, citiesRules, edificesRules, teamRules, houseRules]);
 
   useEffect(() => {
     const query = searchQuery.trim().toLowerCase();
     if (query) {
       const autoOpen: Record<string, boolean> = {};
-      [baseRules, leadersRules, citiesRules, edificesRules, teamRules].forEach(section => {
+      allRuleSections.forEach(section => {
         section.subsections.forEach(sub => {
           const inTitle = sub.title.toLowerCase().includes(query);
           const inContent = sub.content.some(para => para.toLowerCase().includes(query));
@@ -145,7 +186,7 @@ export default function HelpPage() {
       });
       setOpenSubsections(prev => ({ ...prev, ...autoOpen }));
     }
-  }, [searchQuery]);
+  }, [searchQuery, allRuleSections]);
 
   const filteredAgeCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
@@ -170,6 +211,86 @@ export default function HelpPage() {
     if (!q) return edificesEffects;
     return edificesEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)) || "edifices".includes(q) || "projects".includes(q));
   }, [effectsSearchQuery]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsAutocompleteOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const allEffectSources = useMemo(() => {
+    const map = new Map<string, string>();
+
+    ageCardsEffects.forEach(e => {
+      e.sources?.forEach(s => {
+        if (!map.has(s)) map.set(s, "Age Card");
+      });
+    });
+    leaderCardsEffects.forEach(e => {
+      e.sources?.forEach(s => {
+        if (!map.has(s)) map.set(s, "Leader");
+      });
+    });
+    wonderStagesEffects.forEach(e => {
+      e.sources?.forEach(s => {
+        if (!map.has(s)) map.set(s, "Board");
+      });
+    });
+    edificesEffects.forEach(e => {
+      e.sources?.forEach(s => {
+        if (!map.has(s)) map.set(s, "Project");
+      });
+    });
+
+    return Array.from(map.entries()).map(([name, category]) => ({ name, category }));
+  }, []);
+
+  const autocompleteSuggestions = useMemo(() => {
+    const q = effectsSearchQuery.trim().toLowerCase();
+    if (!q) return [];
+
+    const exact = allEffectSources.find(s => s.name.toLowerCase() === q);
+    if (exact && effectsSearchQuery === exact.name) {
+      return [];
+    }
+
+    const matches = allEffectSources.filter(item => item.name.toLowerCase().includes(q));
+    matches.sort((a, b) => {
+      const aStarts = a.name.toLowerCase().startsWith(q);
+      const bStarts = b.name.toLowerCase().startsWith(q);
+      if (aStarts && !bStarts) return -1;
+      if (!aStarts && bStarts) return 1;
+      return a.name.localeCompare(b.name);
+    });
+
+    return matches.slice(0, 8);
+  }, [effectsSearchQuery, allEffectSources]);
+
+  const handleSelectSuggestion = (item: { name: string; category: string }) => {
+    setEffectsSearchQuery(item.name);
+    setIsAutocompleteOpen(false);
+    effectsInputRef.current?.blur();
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    const sectionIdMap: Record<string, string> = {
+      "Age Card": "age-cards",
+      "Leader": "leader-cards",
+      "Board": "board-stages",
+      "Project": "projects",
+    };
+    const targetId = sectionIdMap[item.category];
+    if (targetId) {
+      setTimeout(() => {
+        scrollToSection(targetId);
+      }, 50);
+    }
+  };
 
   if (!mounted) return null;
 
@@ -359,7 +480,7 @@ export default function HelpPage() {
     }
 
     // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City, House Rule
-    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules):\s+(.*)/i);
+    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules):\s+([\s\S]*)/i);
     if (noteMatch) {
       const type = noteMatch[1].toUpperCase();
       const rest = noteMatch[2];
@@ -387,12 +508,27 @@ export default function HelpPage() {
         icon = <Sparkles className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />;
       }
 
+      const lines = rest.split("\n");
+      const firstLine = lines[0];
+      const otherLines = lines.slice(1);
+
       return (
         <div key={idx} className={`p-4 rounded-xl border flex gap-3 my-3 ${bgColor} backdrop-blur-sm shadow-sm transition-all duration-300 hover:shadow-md`}>
           {icon}
           <div className="flex-1 text-[14px] leading-relaxed">
-            <strong className="font-extrabold capitalize mr-1">{noteMatch[1]}:</strong>
-            {formatText(rest)}
+            <div>
+              <strong className="font-extrabold capitalize mr-1">{noteMatch[1]}:</strong>
+              {formatText(firstLine)}
+            </div>
+            {otherLines.length > 0 && (
+              <div className="mt-2 space-y-1.5 pl-2 border-l-2 border-current/20">
+                {otherLines.map((line, lIdx) => (
+                  <div key={lIdx} className="leading-relaxed">
+                    {formatText(line)}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       );
@@ -466,7 +602,7 @@ export default function HelpPage() {
                   </CardHeader>
                   <CardContent className="p-2 overflow-y-auto max-h-[70vh] scrollbar-thin scrollbar-thumb-stone-200 scrollbar-track-transparent">
                     <nav className="space-y-2">
-                      {[baseRules, leadersRules, citiesRules, edificesRules, teamRules].map((section) => {
+                      {allRuleSections.map((section) => {
                         const hasMatches = filterSubsections(section.subsections).length > 0;
                         const isExpanded = searchQuery.trim() 
                           ? hasMatches 
@@ -509,7 +645,7 @@ export default function HelpPage() {
               <div className="flex-1 space-y-8">
                 
                 {/* No Matches Found State */}
-                {![baseRules, leadersRules, citiesRules, edificesRules, teamRules].some(s => filterSubsections(s.subsections).length > 0) && (
+                {!allRuleSections.some(s => filterSubsections(s.subsections).length > 0) && (
                   <Card className="border-stone-200 shadow-lg bg-white/95 backdrop-blur-sm p-12 text-center max-w-md mx-auto my-8">
                     <HelpCircle className="w-12 h-12 text-stone-300 mx-auto mb-4 animate-bounce" />
                     <h3 className="text-lg font-bold text-stone-850 mb-2">No matching rules found</h3>
@@ -645,6 +781,31 @@ export default function HelpPage() {
                   </Card>
                 )}
 
+                {/* House Rules & Variants Box */}
+                {houseRules && filterSubsections(houseRules.subsections).length > 0 && (
+                  <Card className="border-amber-200/80 shadow-lg bg-white/95 backdrop-blur-sm overflow-hidden" id="house-rules">
+                    <div className="h-2 bg-gradient-to-r from-amber-600 via-rose-500 to-amber-600" />
+                    <CardHeader className="bg-gradient-to-r from-amber-50 via-rose-50/40 to-amber-50 border-b border-amber-200/60">
+                      <CardTitle className="text-2xl font-black text-amber-950 uppercase tracking-tight">{houseRules.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6 space-y-6">
+                      {filterSubsections(houseRules.subsections).map((sub) => (
+                        <section key={sub.id} id={sub.id} className="scroll-mt-24 border-b border-stone-100 last:border-0 pb-6 last:pb-0">
+                          <Collapsible open={!!openSubsections[sub.id]} onOpenChange={(isOpen) => setOpenSubsections(prev => ({ ...prev, [sub.id]: isOpen }))}>
+                            <CollapsibleTrigger className="w-full flex items-center justify-between py-2 text-left group">
+                              <h3 className="text-xl font-bold text-stone-850 group-hover:text-amber-800 transition-colors">{sub.title}</h3>
+                              <ChevronDown className={`w-5 h-5 text-stone-400 group-hover:text-amber-700 transition-transform ${openSubsections[sub.id] ? "rotate-180" : ""}`} />
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="space-y-4 pt-2">
+                              {sub.content.map((paragraph: string, idx: number) => renderParagraph(paragraph, idx))}
+                            </CollapsibleContent>
+                          </Collapsible>
+                        </section>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
+
               </div>
             </div>
           </TabsContent>
@@ -655,58 +816,103 @@ export default function HelpPage() {
             <div className="sticky top-16 z-30 bg-[#FDF5F0]/95 backdrop-blur-md py-2.5 border-b border-amber-900/10">
               {/* Search Bar & Primary Jump Buttons */}
               <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <div ref={searchContainerRef} className="relative flex-1">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
+                    ref={effectsInputRef}
                     type="text"
                     placeholder="Search by card / board name"
                     value={effectsSearchQuery}
-                    onChange={(e) => setEffectsSearchQuery(e.target.value)}
+                    onFocus={() => setIsAutocompleteOpen(true)}
+                    onChange={(e) => {
+                      setEffectsSearchQuery(e.target.value);
+                      setIsAutocompleteOpen(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        setIsAutocompleteOpen(false);
+                        e.currentTarget.blur();
+                      } else if (e.key === "Escape") {
+                        setIsAutocompleteOpen(false);
+                        e.currentTarget.blur();
+                      }
+                    }}
                     className="w-full bg-white border border-stone-200 rounded-xl py-2 pl-9 pr-8 text-sm text-stone-850 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 shadow-sm transition-all"
                   />
                   {effectsSearchQuery && (
                     <button
-                      onClick={() => setEffectsSearchQuery("")}
+                      onClick={() => {
+                        setEffectsSearchQuery("");
+                        setIsAutocompleteOpen(false);
+                      }}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-400 hover:text-stone-600 bg-stone-100 hover:bg-stone-200 rounded-full w-4 h-4 flex items-center justify-center transition-colors"
                     >
                       ✕
                     </button>
                   )}
+
+                  {/* Autocomplete Suggestions Dropdown */}
+                  {isAutocompleteOpen && autocompleteSuggestions.length > 0 && (
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white/95 backdrop-blur-md border border-stone-200 rounded-xl shadow-xl overflow-hidden divide-y divide-stone-100 max-h-64 overflow-y-auto animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="px-3 py-1.5 bg-stone-50/80 text-[11px] font-bold uppercase tracking-wider text-stone-500 flex justify-between items-center select-none">
+                        <span>Suggested Cards & Boards</span>
+                        <span className="text-[10px] font-normal text-stone-400 lowercase">click to select</span>
+                      </div>
+                      {autocompleteSuggestions.map((item, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            handleSelectSuggestion(item);
+                          }}
+                          className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-amber-50/80 active:bg-amber-100/80 transition-colors cursor-pointer group"
+                        >
+                          <span className="text-sm font-semibold text-stone-850 group-hover:text-amber-950 transition-colors truncate">
+                            {renderHighlightedName(item.name, effectsSearchQuery)}
+                          </span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${getCategoryBadgeStyle(item.category)}`}>
+                            {item.category}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Jump-To Buttons */}
-                <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto pb-0.5 sm:pb-0">
+                <div className="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-1.5 w-full sm:w-auto shrink-0">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => scrollToSection("age-cards")}
-                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                    className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
-                    Age cards ↓
+                    Age cards
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => scrollToSection("leader-cards")}
-                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                    className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
-                    Leader cards ↓
+                    Leaders
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => scrollToSection("board-stages")}
-                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                    className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
-                    Board stages ↓
+                    Board
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => scrollToSection("projects")}
-                    className="text-xs h-9 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm shrink-0"
+                    className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
-                    Projects ↓
+                    Projects
                   </Button>
                 </div>
               </div>
@@ -888,7 +1094,7 @@ export default function HelpPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-sm p-4 rounded-xl border border-stone-200 shadow-md">
               <div>
                 <h2 className="text-xl font-bold text-stone-850">Cards List</h2>
-                <p className="text-sm text-stone-500">Exact number of copies of each card currently in the deck.</p>
+                <p className="text-sm text-stone-500">Card distribution by player count. Click any card to view its construction cost.</p>
               </div>
               <div className="flex items-center gap-2 bg-stone-50 p-1 rounded-lg border border-stone-200 shadow-sm shrink-0">
                 <Users className="w-4 h-4 text-stone-400 ml-2" />
@@ -930,17 +1136,65 @@ export default function HelpPage() {
                       {/* Body: Card list */}
                       <CardContent className="p-4">
                         <ul className="space-y-2">
-                          {cardsByAge[age as 1|2|3].map((card, idx) => (
-                            <li key={idx} className={`flex items-center px-4 py-1.5 rounded-lg border shadow-sm ${getTypeColor(card.type)}`}>
-                              <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{card.name}</span>
-                              <div className="flex flex-1 justify-center items-center">
-                                {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
-                              </div>
-                              <span className="flex items-center justify-center bg-white/50 border border-black/10 font-black rounded-full w-7 h-7 text-sm shadow-inner shrink-0 ml-2">
-                                x{card.copies}
-                              </span>
-                            </li>
-                          ))}
+                          {cardsByAge[age as 1|2|3].map((card, idx) => {
+                            const cardKey = `${card.name}-${age}`;
+                            const cost = cardCostsData[card.name];
+                            const isOpen = !!openCardCosts[cardKey];
+                            const isClickable = Boolean(cost);
+
+                            return (
+                              <li key={idx} className="flex flex-col">
+                                <div
+                                  onClick={() => isClickable && toggleCardCost(cardKey)}
+                                  className={`flex items-center px-4 py-2 border shadow-sm transition-all select-none ${
+                                    isClickable ? "cursor-pointer hover:brightness-95" : ""
+                                  } ${getTypeColor(card.type)} ${
+                                    isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
+                                  }`}
+                                >
+                                  <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{card.name}</span>
+                                  <div className="flex flex-1 justify-center items-center">
+                                    {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
+                                  </div>
+                                  <div className="shrink-0 ml-2">
+                                    <span className="flex items-center justify-center bg-white/50 border border-black/10 font-black rounded-full w-7 h-7 text-sm shadow-inner">
+                                      x{card.copies}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Connected Cost Bar */}
+                                {isOpen && cost && (
+                                  <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                    <div className="flex items-center gap-1.5 flex-wrap">
+                                      {cost.free ? (
+                                        <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                          FREE
+                                        </span>
+                                      ) : cost.images && cost.images.length > 0 ? (
+                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                          {cost.images.map((imgSrc, imgIdx) => (
+                                            <div key={imgIdx} className="relative w-6 h-6 shrink-0 drop-shadow-sm">
+                                              <Image
+                                                src={imgSrc}
+                                                alt="Cost icon"
+                                                fill
+                                                className="object-contain"
+                                                unoptimized
+                                              />
+                                            </div>
+                                          ))}
+                                        </div>
+                                      ) : (
+                                        <span className="text-[11px] text-stone-400 italic">Free</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+                              </li>
+                            );
+                          })}
                         </ul>
                       </CardContent>
                     </CollapsibleContent>
