@@ -373,11 +373,14 @@ export const rulesData = [
         "title": "Optional Excluded Cards",
         "content": [
           "House Rule: **Optional Excluded Cards**: The following cards may optionally be removed from the deck during setup in any game:",
+          "• **City**:",
           "- **Smuggler's Cache**",
           "- **Pigeonhole**",
           "- **Band of Spies**",
           "- **Torture Chamber**",
-          "- **Aganis**"
+          "• **Leaders**:",
+          "- **Aganis**",
+          "- **Telesilla**"
         ]
       },
       {
