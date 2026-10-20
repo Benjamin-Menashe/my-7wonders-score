@@ -276,7 +276,7 @@
 
     .table-header {
       display: grid;
-      grid-template-columns: 210px 190px 1fr 105px 230px 100px;
+      grid-template-columns: 200px 180px 1fr 100px 280px 95px;
       padding: 8px 16px;
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -292,7 +292,7 @@
       border-radius: 10px;
       padding: 14px 16px;
       display: grid;
-      grid-template-columns: 210px 190px 1fr 105px 230px 100px;
+      grid-template-columns: 200px 180px 1fr 100px 280px 95px;
       gap: 14px;
       align-items: center;
       transition: all 0.2s ease;
@@ -505,6 +505,76 @@
       gap: 6px;
       align-items: center;
       text-align: center;
+    }
+
+    
+    .effects-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .effect-slot-wrapper {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .btn-slot-delete {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.4);
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      z-index: 10;
+      transition: all 0.15s ease;
+    }
+    .btn-slot-delete:hover {
+      background: #dc2626;
+      transform: scale(1.15);
+    }
+    .effect-slot-wrapper:hover .btn-slot-delete {
+      display: flex;
+    }
+    .btn-add-effect-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-add-effect-slot:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      transform: scale(1.06);
+    }
+    .slot-badge-num {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 2px;
     }
 
     .icon-preview-box {
@@ -1050,20 +1120,24 @@
     "category": "Guild",
     "age": 3,
     "cost": {
-      "ore": 1,
-      "clay": 2,
-      "stone": 1,
+      "free": false,
+      "ageCoins": false,
       "wood": 1,
-      "coins": 0,
-      "free": false
+      "stone": 1,
+      "clay": 1,
+      "ore": 2,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "1 Ore, 2 Clay, 1 Stone, 1 Wood",
+    "costText": "1 Wood, 1 Stone, 1 Clay, 2 Ore",
     "costImages": [
-      "Ore.webp",
-      "Clay.webp",
-      "Clay.webp",
+      "Wood.webp",
       "Stone.webp",
-      "Wood.webp"
+      "Clay.webp",
+      "Ore.webp",
+      "Ore.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each Brown (raw material) card in both neighboring cities.",
     "colorTarget": "Brown",
@@ -1071,24 +1145,37 @@
     "smallIcon": "/cards-help-images/Brown.png",
     "smallIconName": "Brown.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Brown.png",
+        "name": "Brown.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Craftsmens Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "ore": 2,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
       "stone": 2,
-      "coins": 0,
-      "free": false
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "2 Ore, 2 Stone",
+    "costText": "2 Stone, 1 Ore",
     "costImages": [
-      "Ore.webp",
-      "Ore.webp",
       "Stone.webp",
-      "Stone.webp"
+      "Stone.webp",
+      "Ore.webp"
     ],
     "exactEffect": "At the end of the game, gain 2 VP for each Grey (manufactured good) card in both neighboring cities.",
     "colorTarget": "Grey",
@@ -1096,24 +1183,37 @@
     "smallIcon": "/cards-help-images/Gray.png",
     "smallIconName": "Gray.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Gray.png",
+        "name": "Gray.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Traders Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "cloth": 1,
-      "papyrus": 1,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
       "glass": 1,
-      "coins": 0,
-      "free": false
+      "papyrus": 1,
+      "cloth": 1,
+      "coins": 0
     },
-    "costText": "1 Cloth, 1 Papyrus, 1 Glass",
+    "costText": "1 Glass, 1 Papyrus, 1 Cloth",
     "costImages": [
-      "Cloth.webp",
+      "Glass.webp",
       "Papyrus.webp",
-      "Glass.webp"
+      "Cloth.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each Yellow (commercial) card in both neighboring cities.",
     "colorTarget": "Yellow",
@@ -1121,26 +1221,39 @@
     "smallIcon": "/cards-help-images/Yellow.png",
     "smallIconName": "Yellow.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Yellow.png",
+        "name": "Yellow.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Philosophers Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
       "clay": 3,
-      "cloth": 1,
+      "ore": 0,
+      "glass": 0,
       "papyrus": 1,
-      "coins": 0,
-      "free": false
+      "cloth": 1,
+      "coins": 0
     },
-    "costText": "3 Clay, 1 Cloth, 1 Papyrus",
+    "costText": "3 Clay, 1 Papyrus, 1 Cloth",
     "costImages": [
       "Clay.webp",
       "Clay.webp",
       "Clay.webp",
-      "Cloth.webp",
-      "Papyrus.webp"
+      "Papyrus.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each Green (scientific) card in both neighboring cities.",
     "colorTarget": "Green",
@@ -1148,21 +1261,34 @@
     "smallIcon": "/cards-help-images/Green.png",
     "smallIconName": "Green.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Green.png",
+        "name": "Green.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Spies Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "clay": 3,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 2,
+      "ore": 0,
       "glass": 1,
-      "coins": 0,
-      "free": false
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "3 Clay, 1 Glass",
+    "costText": "2 Clay, 1 Glass",
     "costImages": [
-      "Clay.webp",
       "Clay.webp",
       "Clay.webp",
       "Glass.webp"
@@ -1173,18 +1299,31 @@
     "smallIcon": "/cards-help-images/Red.png",
     "smallIconName": "Red.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Red.png",
+        "name": "Red.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Magistrates Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
+      "free": false,
+      "ageCoins": false,
       "wood": 3,
       "stone": 1,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
       "cloth": 1,
-      "coins": 0,
-      "free": false
+      "coins": 0
     },
     "costText": "3 Wood, 1 Stone, 1 Cloth",
     "costImages": [
@@ -1194,32 +1333,46 @@
       "Stone.webp",
       "Cloth.webp"
     ],
-    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in both neighboring cities.",
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (culture) card in both neighboring cities.",
     "colorTarget": "Blue",
     "rulebookImage": "/effects-help-images/929.jpg",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Blue.png",
+        "name": "Blue.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Architects Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "clay": 3,
-      "cloth": 1,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 1,
+      "ore": 3,
+      "glass": 0,
       "papyrus": 1,
-      "coins": 0,
-      "free": false
+      "cloth": 1,
+      "coins": 0
     },
-    "costText": "3 Clay, 1 Cloth, 1 Papyrus",
+    "costText": "1 Clay, 3 Ore, 1 Papyrus, 1 Cloth",
     "costImages": [
       "Clay.webp",
-      "Clay.webp",
-      "Clay.webp",
-      "Cloth.webp",
-      "Papyrus.webp"
+      "Ore.webp",
+      "Ore.webp",
+      "Ore.webp",
+      "Papyrus.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "At the end of the game, gain 3 VP for each Purple (Guild) card in both neighboring cities.",
     "colorTarget": "Purple",
@@ -1227,25 +1380,38 @@
     "smallIcon": "/cards-help-images/Purple.png",
     "smallIconName": "Purple.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Purple.png",
+        "name": "Purple.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Shadow Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "stone": 2,
+      "free": false,
+      "ageCoins": false,
       "wood": 1,
-      "cloth": 1,
-      "coins": 0,
-      "free": false
+      "stone": 2,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "2 Stone, 1 Wood, 1 Cloth",
+    "costText": "1 Wood, 2 Stone, 1 Papyrus",
     "costImages": [
-      "Stone.webp",
-      "Stone.webp",
       "Wood.webp",
-      "Cloth.webp"
+      "Stone.webp",
+      "Stone.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP (or 2 VP in some sets) for each Black (City) card in both neighboring cities.",
     "colorTarget": "Black",
@@ -1253,18 +1419,31 @@
     "smallIcon": "/cards-help-images/Black.png",
     "smallIconName": "Black.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Black.png",
+        "name": "Black.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Shipowners Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
+      "free": false,
+      "ageCoins": false,
       "wood": 3,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
       "glass": 1,
       "papyrus": 1,
-      "coins": 0,
-      "free": false
+      "cloth": 0,
+      "coins": 0
     },
     "costText": "3 Wood, 1 Glass, 1 Papyrus",
     "costImages": [
@@ -1280,18 +1459,31 @@
     "smallIcon": "/cards-help-images/Brown.png",
     "smallIconName": "Brown.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Brown.png",
+        "name": "Brown.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Scientists Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
+      "free": false,
+      "ageCoins": false,
       "wood": 2,
+      "stone": 0,
+      "clay": 0,
       "ore": 2,
+      "glass": 0,
       "papyrus": 1,
-      "coins": 0,
-      "free": false
+      "cloth": 0,
+      "coins": 0
     },
     "costText": "2 Wood, 2 Ore, 1 Papyrus",
     "costImages": [
@@ -1307,21 +1499,35 @@
     "smallIcon": "/cards-help-images/Any_Science.png",
     "smallIconName": "Any_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Any_Science.png",
+        "name": "Any_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Builders Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "stone": 2,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 3,
       "clay": 2,
+      "ore": 0,
       "glass": 1,
-      "coins": 0,
-      "free": false
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "2 Stone, 2 Clay, 1 Glass",
+    "costText": "3 Stone, 2 Clay, 1 Glass",
     "costImages": [
+      "Stone.webp",
       "Stone.webp",
       "Stone.webp",
       "Clay.webp",
@@ -1334,25 +1540,38 @@
     "smallIcon": "/cards-help-images/Wonder_Stage.png",
     "smallIconName": "Wonder_Stage.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Decorators Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "wood": 2,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
       "stone": 1,
-      "papyrus": 1,
-      "coins": 0,
-      "free": false
+      "clay": 0,
+      "ore": 2,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
     },
-    "costText": "2 Wood, 1 Stone, 1 Papyrus",
+    "costText": "1 Stone, 2 Ore, 1 Cloth",
     "costImages": [
-      "Wood.webp",
-      "Wood.webp",
       "Stone.webp",
-      "Papyrus.webp"
+      "Ore.webp",
+      "Ore.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "At the end of the game, gain 7 VP only if all stages of your Wonder are completed.",
     "colorTarget": "Completed Wonder",
@@ -1360,24 +1579,38 @@
     "smallIcon": "/cards-help-images/7VP.webp",
     "smallIconName": "7VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/7VP.webp",
+        "name": "7VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Forgers Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "ore": 2,
-      "clay": 1,
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 3,
+      "glass": 1,
+      "papyrus": 0,
       "cloth": 1,
-      "coins": 0,
-      "free": false
+      "coins": 0
     },
-    "costText": "2 Ore, 1 Clay, 1 Cloth",
+    "costText": "3 Ore, 1 Glass, 1 Cloth",
     "costImages": [
       "Ore.webp",
       "Ore.webp",
-      "Clay.webp",
+      "Ore.webp",
+      "Glass.webp",
       "Cloth.webp"
     ],
     "exactEffect": "Once constructed, all other players lose 3 Coins. At the end of the game, gain 3 VP.",
@@ -1386,26 +1619,38 @@
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Gamers Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "ore": 1,
+      "free": false,
+      "ageCoins": false,
       "wood": 1,
       "stone": 1,
       "clay": 1,
-      "coins": 0,
-      "free": false
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "1 Ore, 1 Wood, 1 Stone, 1 Clay",
+    "costText": "1 Wood, 1 Stone, 1 Clay, 1 Ore",
     "costImages": [
-      "Ore.webp",
       "Wood.webp",
       "Stone.webp",
-      "Clay.webp"
+      "Clay.webp",
+      "Ore.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for every 3 Coins in your neighbors' treasure (max 10 VP).",
     "colorTarget": "Neighbors' Coins",
@@ -1413,25 +1658,38 @@
     "smallIcon": "/cards-help-images/Coin-3.webp",
     "smallIconName": "Coin-3.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-3.webp",
+        "name": "Coin-3.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Mourners Guild",
     "category": "Guild",
     "age": 3,
     "cost": {
-      "clay": 2,
+      "free": false,
+      "ageCoins": false,
       "wood": 2,
+      "stone": 0,
+      "clay": 2,
+      "ore": 0,
       "glass": 1,
-      "coins": 0,
-      "free": false
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
     },
-    "costText": "2 Clay, 2 Wood, 1 Glass",
+    "costText": "2 Wood, 2 Clay, 1 Glass",
     "costImages": [
-      "Clay.webp",
-      "Clay.webp",
       "Wood.webp",
       "Wood.webp",
+      "Clay.webp",
+      "Clay.webp",
       "Glass.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each Military Defeat (or Victory) token in both neighboring cities.",
@@ -1440,51 +1698,122 @@
     "smallIcon": "/cards-help-images/Defeat_Token.png",
     "smallIconName": "Defeat_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "effects": [
+      {
+        "icon": "/cards-help-images/Defeat_Token.png",
+        "name": "Defeat_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Residence",
     "category": "City Card",
     "age": 1,
-    "costText": "Free",
-    "costImages": [],
+    "costText": "1 Clay",
+    "costImages": [
+      "Clay.webp"
+    ],
     "free": true,
     "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 1 VP.",
     "rulebookImage": "/effects-help-images/106.jpeg",
     "smallIcon": "/cards-help-images/Dove.png",
     "smallIconName": "Dove.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 1,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Dove.png",
+        "name": "Dove.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Pigeonhole",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
+    "costText": "1 Coin, 1 Ore",
     "costImages": [
-      "Coin-1.webp"
+      "Coin-1.webp",
+      "Ore.webp"
     ],
     "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
     "rulebookImage": "/effects-help-images/128.jpeg",
     "smallIcon": "/cards-help-images/Spy_Science.png",
     "smallIconName": "Spy_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Spy_Science.png",
+        "name": "Spy_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Militia",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
+    "costText": "3 Coins",
     "costImages": [
-      "Coin-1.webp"
+      "Coin-3.webp"
     ],
     "exactEffect": "Immediately gain 2 Military Shields.",
     "rulebookImage": "/effects-help-images/47.jpeg",
     "smallIcon": "/cards-help-images/Shield.webp",
     "smallIconName": "Shield.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Shield.webp",
+        "name": "Shield.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hideout",
@@ -1498,22 +1827,60 @@
     "smallIcon": "/cards-help-images/2VP.webp",
     "smallIconName": "2VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/2VP.webp",
+        "name": "2VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Opium Stash",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
-    "costImages": [
-      "Coin-1.webp"
-    ],
+    "costText": "Free",
+    "costImages": [],
     "exactEffect": "Immediately take 3 Coins from the reserve. All other players immediately lose 1 Coin.",
     "rulebookImage": "/effects-help-images/22.jpeg",
     "smallIcon": "/cards-help-images/Coin-3.webp",
     "smallIconName": "Coin-3.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-3.webp",
+        "name": "Coin-3.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Raider Camp",
@@ -1527,7 +1894,27 @@
     "smallIcon": "/cards-help-images/1VP.webp",
     "smallIconName": "1VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/1VP.webp",
+        "name": "1VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Cells",
@@ -1541,22 +1928,60 @@
     "smallIcon": "/cards-help-images/1VP.webp",
     "smallIconName": "1VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/1VP.webp",
+        "name": "1VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Smuggler's Cache",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
-    "costImages": [
-      "Coin-1.webp"
-    ],
+    "costText": "Free",
+    "costImages": [],
     "exactEffect": "Pay 1 Coin less each time you buy the starting resource from your neighbors' Wonder boards.",
     "rulebookImage": "/effects-help-images/147.jpeg",
     "smallIcon": "/cards-help-images/Market.png",
     "smallIconName": "Market.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Market.png",
+        "name": "Market.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "West Clandestine Wharf",
@@ -1571,7 +1996,27 @@
     "smallIcon": "/cards-help-images/West.png",
     "smallIconName": "West.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/West.png",
+        "name": "West.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "East Clandestine Wharf",
@@ -1586,37 +2031,98 @@
     "smallIcon": "/cards-help-images/East.png",
     "smallIconName": "East.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/East.png",
+        "name": "East.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Secret Warehouse",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
+    "costText": "2 Coins",
     "costImages": [
-      "Coin-1.webp"
+      "Coin-2.webp"
     ],
     "exactEffect": "Once per turn, produce one extra resource of a type you already produce (Brown/Grey/Board).",
     "rulebookImage": "/effects-help-images/141.jpeg",
     "smallIcon": "/cards-help-images/Car.png",
     "smallIconName": "Car.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Car.png",
+        "name": "Car.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "City Gates",
     "category": "City Card",
     "age": 1,
-    "costText": "1 Coin",
+    "costText": "1 Coin, 1 Wood",
     "costImages": [
-      "Coin-1.webp"
+      "Coin-1.webp",
+      "Wood.webp"
     ],
     "exactEffect": "At the end of the game, gain 4 VP (or 2 VP in 2nd ed).",
     "rulebookImage": "/effects-help-images/46.jpeg",
     "smallIcon": "/cards-help-images/4VP.webp",
     "smallIconName": "4VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/4VP.webp",
+        "name": "4VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Customs",
@@ -1630,7 +2136,27 @@
     "smallIcon": "/cards-help-images/Yellow.png",
     "smallIconName": "Yellow.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Yellow.png",
+        "name": "Yellow.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Dive",
@@ -1644,93 +2170,216 @@
     "smallIcon": "/cards-help-images/Black.png",
     "smallIconName": "Black.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": true,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Black.png",
+        "name": "Black.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Consulate",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Wood",
+    "costText": "1 Clay, 1 Papyrus",
     "costImages": [
-      "Wood.webp"
+      "Clay.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 2 VP.",
     "rulebookImage": "/effects-help-images/106.jpeg",
     "smallIcon": "/cards-help-images/Dove.png",
     "smallIconName": "Dove.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 1,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Dove.png",
+        "name": "Dove.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Band of Spies",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Clay, 1 Glass",
+    "costText": "2 Coins, 1 Stone, 1 Clay",
     "costImages": [
-      "Clay.webp",
-      "Glass.webp"
+      "Coin-2.webp",
+      "Stone.webp",
+      "Clay.webp"
     ],
     "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
     "rulebookImage": "/effects-help-images/128.jpeg",
     "smallIcon": "/cards-help-images/Spy_Science.png",
     "smallIconName": "Spy_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 1,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Spy_Science.png",
+        "name": "Spy_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Mercenaries",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Ore, 1 Wood",
+    "costText": "1 Coin, 1 Papyrus",
     "costImages": [
-      "Ore.webp",
-      "Wood.webp"
+      "Coin-1.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "Immediately gain 3 Military Shields.",
     "rulebookImage": "/effects-help-images/47.jpeg",
     "smallIcon": "/cards-help-images/Shield.webp",
     "smallIconName": "Shield.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Shield.webp",
+        "name": "Shield.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Lair",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Clay, 1 Wood",
+    "costText": "1 Wood, 1 Glass",
     "costImages": [
-      "Clay.webp",
-      "Wood.webp"
+      "Wood.webp",
+      "Glass.webp"
     ],
     "exactEffect": "All other players immediately lose 2 Coins. At the end of the game, gain 2 VP.",
     "rulebookImage": "/effects-help-images/80.png",
     "smallIcon": "/cards-help-images/Coin-2.webp",
     "smallIconName": "Coin-2.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-2.webp",
+        "name": "Coin-2.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Opium Den",
     "category": "City Card",
     "age": 2,
-    "costText": "2 Coins",
+    "costText": "1 Papyrus",
     "costImages": [
-      "Coin-2.webp"
+      "Papyrus.webp"
     ],
     "exactEffect": "Immediately take 6 Coins from the reserve. All other players immediately lose 2 Coins.",
     "rulebookImage": "/effects-help-images/22.jpeg",
     "smallIcon": "/cards-help-images/Coin-6.webp",
     "smallIconName": "Coin-6.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-6.webp",
+        "name": "Coin-6.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Raider Fort",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Stone, 1 Ore",
+    "costText": "1 Coin, 1 Clay, 1 Ore",
     "costImages": [
-      "Stone.webp",
+      "Coin-1.webp",
+      "Clay.webp",
       "Ore.webp"
     ],
     "exactEffect": "Immediately take a 3-strength Military Victory token. Each neighbor takes a -1 Debt token.",
@@ -1738,22 +2387,64 @@
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 1,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Guardhouse",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Stone",
+    "costText": "2 Coins, 1 Wood, 1 Ore",
     "costImages": [
-      "Stone.webp"
+      "Coin-2.webp",
+      "Wood.webp",
+      "Ore.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each 3-value Military Victory token you have.",
     "rulebookImage": "/effects-help-images/9135.jpg",
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Black Market",
@@ -1769,10 +2460,104 @@
     "smallIcon": "/cards-help-images/Forum.png",
     "smallIconName": "Forum.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Forum.png",
+        "name": "Forum.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Architect Firm",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Coin, 1 Papyrus",
+    "costImages": [
+      "Coin-1.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "You no longer pay resource costs for Wonder stages (still pay coins). Gain 2 VP.",
+    "rulebookImage": "/effects-help-images/162.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
+  },
+  {
+    "name": "Tabularium",
+    "category": "City Card",
+    "age": 2,
+    "costText": "2 Coins, 1 Wood, 1 Ore, 1 Cloth",
+    "costImages": [
+      "Coin-2.webp",
+      "Wood.webp",
+      "Ore.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 6 VP.",
+    "rulebookImage": "/effects-help-images/46.jpeg",
+    "smallIcon": "/cards-help-images/6VP.webp",
+    "smallIconName": "6VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/6VP.webp",
+        "name": "6VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
+  },
+  {
+    "name": "Trade Center",
     "category": "City Card",
     "age": 2,
     "costText": "1 Stone, 1 Clay, 1 Papyrus",
@@ -1781,115 +2566,187 @@
       "Clay.webp",
       "Papyrus.webp"
     ],
-    "exactEffect": "You no longer pay resource costs for Wonder stages (still pay coins). Gain 2 VP.",
-    "rulebookImage": "/effects-help-images/162.jpeg",
-    "smallIcon": "/cards-help-images/Wonder_Stage.png",
-    "smallIconName": "Wonder_Stage.png",
-    "status": "ready",
-    "statusNote": "Icon ready"
-  },
-  {
-    "name": "Tabularium",
-    "category": "City Card",
-    "age": 2,
-    "costText": "1 Wood, 1 Glass",
-    "costImages": [
-      "Wood.webp",
-      "Glass.webp"
-    ],
-    "exactEffect": "At the end of the game, gain 6 VP.",
-    "rulebookImage": "/effects-help-images/46.jpeg",
-    "smallIcon": "/cards-help-images/6VP.webp",
-    "smallIconName": "6VP.webp",
-    "status": "ready",
-    "statusNote": "Icon ready"
-  },
-  {
-    "name": "Trade Center",
-    "category": "City Card",
-    "age": 2,
-    "costText": "1 Cloth",
-    "costImages": [
-      "Cloth.webp"
-    ],
     "exactEffect": "Gain 7 Coins and 2 VP. All other players immediately gain 2 Coins from the reserve.",
     "rulebookImage": "/effects-help-images/68.jpeg",
     "smallIcon": "/cards-help-images/Yellow.png",
     "smallIconName": "Yellow.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 1,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Yellow.png",
+        "name": "Yellow.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Gambling Den",
     "category": "City Card",
     "age": 2,
-    "costText": "Free",
-    "costImages": [],
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
     "free": true,
     "exactEffect": "Immediately gain 4 Coins from the reserve. Both neighbors each gain 2 Coins from the reserve.",
     "rulebookImage": "/effects-help-images/997.jpg",
     "smallIcon": "/cards-help-images/Coin-4.webp",
     "smallIconName": "Coin-4.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-4.webp",
+        "name": "Coin-4.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Sepulcher",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Stone, 1 Papyrus",
+    "costText": "1 Stone, 1 Glass, 1 Cloth",
     "costImages": [
       "Stone.webp",
-      "Papyrus.webp"
+      "Glass.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "All other players lose 1 Coin per Military Victory token they have. Gain 2 VP.",
     "rulebookImage": "/effects-help-images/85.jpeg",
     "smallIcon": "/cards-help-images/4VP.webp",
     "smallIconName": "4VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 0,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/4VP.webp",
+        "name": "4VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Forging Agency",
     "category": "City Card",
     "age": 2,
-    "costText": "1 Ore, 1 Glass",
+    "costText": "2 Coins",
     "costImages": [
-      "Ore.webp",
-      "Glass.webp"
+      "Coin-2.webp"
     ],
     "exactEffect": "Immediately take all discarded Age cards, choose one, and construct it for free.",
     "rulebookImage": "/effects-help-images/60.jpeg",
     "smallIcon": "/cards-help-images/Discard_Free.png",
     "smallIconName": "Discard_Free.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Discard_Free.png",
+        "name": "Discard_Free.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Embassy",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Stone, 1 Papyrus",
+    "costText": "1 Stone, 1 Papyrus, 1 Cloth",
     "costImages": [
       "Stone.webp",
-      "Stone.webp",
-      "Papyrus.webp"
+      "Papyrus.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 3 VP.",
     "rulebookImage": "/effects-help-images/106.jpeg",
     "smallIcon": "/cards-help-images/Dove.png",
     "smallIconName": "Dove.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Dove.png",
+        "name": "Dove.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Torture Chamber",
     "category": "City Card",
     "age": 3,
-    "costText": "1 Ore, 1 Clay, 1 Glass",
+    "costText": "3 Coins, 2 Ore, 1 Glass",
     "costImages": [
+      "Coin-3.webp",
       "Ore.webp",
-      "Clay.webp",
+      "Ore.webp",
       "Glass.webp"
     ],
     "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
@@ -1897,17 +2754,35 @@
     "smallIcon": "/cards-help-images/Spy_Science.png",
     "smallIconName": "Spy_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 2,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Spy_Science.png",
+        "name": "Spy_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Contingent",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Ore, 1 Wood, 1 Cloth",
+    "costText": "1 Coin, 1 Cloth",
     "costImages": [
-      "Ore.webp",
-      "Ore.webp",
-      "Wood.webp",
+      "Coin-1.webp",
       "Cloth.webp"
     ],
     "exactEffect": "Immediately gain 5 Military Shields.",
@@ -1915,84 +2790,188 @@
     "smallIcon": "/cards-help-images/Shield.webp",
     "smallIconName": "Shield.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Shield.webp",
+        "name": "Shield.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Brotherhood",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Clay, 1 Wood, 1 Papyrus",
+    "costText": "2 Wood, 1 Ore, 1 Cloth",
     "costImages": [
-      "Clay.webp",
-      "Clay.webp",
       "Wood.webp",
-      "Papyrus.webp"
+      "Wood.webp",
+      "Ore.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "All other players immediately lose 3 Coins. At the end of the game, gain 3 VP.",
     "rulebookImage": "/effects-help-images/80.png",
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 2,
+      "stone": 0,
+      "clay": 0,
+      "ore": 1,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Opium Distillery",
     "category": "City Card",
     "age": 3,
-    "costText": "3 Coins",
+    "costText": "1 Wood, 1 Glass",
     "costImages": [
-      "Coin-3.webp"
+      "Wood.webp",
+      "Glass.webp"
     ],
     "exactEffect": "Immediately take 9 Coins from the reserve. All other players immediately lose 3 Coins.",
     "rulebookImage": "/effects-help-images/22.jpeg",
     "smallIcon": "/cards-help-images/Coin-6.webp",
     "smallIconName": "Coin-6.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-6.webp",
+        "name": "Coin-6.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Raider Garrison",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Stone, 1 Ore, 1 Glass",
+    "costText": "2 Coins, 2 Stone, 1 Cloth",
     "costImages": [
+      "Coin-2.webp",
       "Stone.webp",
       "Stone.webp",
-      "Ore.webp",
-      "Glass.webp"
+      "Cloth.webp"
     ],
     "exactEffect": "Immediately take a 5-strength Military Victory token. Each neighbor takes a -1 Debt token.",
     "rulebookImage": "/effects-help-images/94.jpeg",
     "smallIcon": "/cards-help-images/5VP.webp",
     "smallIconName": "5VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 2,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/5VP.webp",
+        "name": "5VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Prison",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Stone, 1 Clay",
+    "costText": "2 Coins, 1 Clay, 2 Ore, 1 Papyrus",
     "costImages": [
-      "Stone.webp",
-      "Stone.webp",
-      "Clay.webp"
+      "Coin-2.webp",
+      "Clay.webp",
+      "Ore.webp",
+      "Ore.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 VP for each 5-value Military Victory token you have.",
     "rulebookImage": "/effects-help-images/9135.jpg",
     "smallIcon": "/cards-help-images/5VP.webp",
     "smallIconName": "5VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 1,
+      "ore": 2,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/5VP.webp",
+        "name": "5VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Capitol",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Wood, 2 Clay, 1 Glass, 1 Papyrus",
+    "costText": "2 Coins, 2 Stone, 2 Clay, 1 Glass, 1 Papyrus",
     "costImages": [
-      "Wood.webp",
-      "Wood.webp",
+      "Coin-2.webp",
+      "Stone.webp",
+      "Stone.webp",
       "Clay.webp",
       "Clay.webp",
       "Glass.webp",
@@ -2003,16 +2982,37 @@
     "smallIcon": "/cards-help-images/8VP.webp",
     "smallIconName": "8VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 2,
+      "clay": 2,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/8VP.webp",
+        "name": "8VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Mint",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Ore, 1 Glass, 1 Cloth",
+    "costText": "2 Wood, 1 Clay, 1 Glass, 1 Cloth",
     "costImages": [
-      "Ore.webp",
-      "Ore.webp",
+      "Wood.webp",
+      "Wood.webp",
+      "Clay.webp",
       "Glass.webp",
       "Cloth.webp"
     ],
@@ -2021,95 +3021,215 @@
     "smallIcon": "/cards-help-images/Coin-A.webp",
     "smallIconName": "Coin-A.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 2,
+      "stone": 0,
+      "clay": 1,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-A.webp",
+        "name": "Coin-A.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Chamber of Builders",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Stone, 1 Clay, 1 Cloth",
+    "costText": "1 Wood, 1 Clay, 1 Glass, 1 Papyrus",
     "costImages": [
-      "Stone.webp",
-      "Stone.webp",
+      "Wood.webp",
       "Clay.webp",
-      "Cloth.webp"
+      "Glass.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "All other players lose 1 Coin for each Wonder stage they have constructed. Gain 3 VP.",
     "rulebookImage": "/effects-help-images/82.jpeg",
     "smallIcon": "/cards-help-images/Wonder_Stage.png",
     "smallIconName": "Wonder_Stage.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 0,
+      "clay": 1,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Cenotaph",
     "category": "City Card",
     "age": 3,
-    "costText": "2 Wood, 1 Stone, 1 Glass",
+    "costText": "1 Stone, 2 Clay, 1 Glass, 1 Cloth",
     "costImages": [
-      "Wood.webp",
-      "Wood.webp",
       "Stone.webp",
-      "Glass.webp"
+      "Clay.webp",
+      "Clay.webp",
+      "Glass.webp",
+      "Cloth.webp"
     ],
     "exactEffect": "All other players lose 1 Coin for each Military Victory token they have. Gain 4 VP.",
     "rulebookImage": "/effects-help-images/85.jpeg",
     "smallIcon": "/cards-help-images/4VP.webp",
     "smallIconName": "4VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 2,
+      "ore": 0,
+      "glass": 1,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/4VP.webp",
+        "name": "4VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Secret Network",
     "category": "City Card",
     "age": 3,
-    "costText": "1 Wood, 1 Ore, 1 Papyrus, 1 Cloth",
+    "costText": "1 Stone, 1 Papyrus",
     "costImages": [
-      "Wood.webp",
-      "Ore.webp",
-      "Papyrus.webp",
-      "Cloth.webp"
+      "Stone.webp",
+      "Papyrus.webp"
     ],
     "exactEffect": "Immediately gain 1 Coin and 1 VP for each Black card in your City.",
     "rulebookImage": "/effects-help-images/954.jpg",
     "smallIcon": "/cards-help-images/Black.png",
     "smallIconName": "Black.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 1,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 1,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Black.png",
+        "name": "Black.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Slave Market",
     "category": "City Card",
     "age": 3,
-    "costText": "1 Clay, 1 Ore, 1 Glass",
+    "costText": "2 Wood, 2 Ore",
     "costImages": [
-      "Clay.webp",
+      "Wood.webp",
+      "Wood.webp",
       "Ore.webp",
-      "Glass.webp"
+      "Ore.webp"
     ],
     "exactEffect": "Gain 1 Coin and 1 VP for each Military Victory token you have in your City.",
     "rulebookImage": "/effects-help-images/159.jpeg",
     "smallIcon": "/cards-help-images/Victory_Token.png",
     "smallIconName": "Victory_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 2,
+      "stone": 0,
+      "clay": 0,
+      "ore": 2,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Victory_Token.png",
+        "name": "Victory_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Memorial",
     "category": "City Card",
     "age": 3,
-    "costText": "1 Wood, 1 Stone, 1 Clay",
+    "costText": "1 Wood, 1 Stone, 1 Cloth",
     "costImages": [
       "Wood.webp",
       "Stone.webp",
-      "Clay.webp"
+      "Cloth.webp"
     ],
     "exactEffect": "Gain 2 Coins for each Military Defeat token you have, then discard all your Defeat tokens.",
     "rulebookImage": "/effects-help-images/103.jpeg",
     "smallIcon": "/cards-help-images/Coin-A.webp",
     "smallIconName": "Coin-A.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 1,
+      "stone": 1,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 1,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-A.webp",
+        "name": "Coin-A.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Alexander",
@@ -2123,7 +3243,27 @@
     "smallIcon": "/cards-help-images/Victory_Token.png",
     "smallIconName": "Victory_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Victory_Token.png",
+        "name": "Victory_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Amytis",
@@ -2137,7 +3277,27 @@
     "smallIcon": "/cards-help-images/Wonder_Stage.png",
     "smallIconName": "Wonder_Stage.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Archimedes",
@@ -2151,7 +3311,27 @@
     "smallIcon": "/cards-help-images/Green.png",
     "smallIconName": "Green.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Green.png",
+        "name": "Green.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Aristotle",
@@ -2165,7 +3345,27 @@
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Bilkis",
@@ -2179,7 +3379,27 @@
     "smallIcon": "/cards-help-images/Market.png",
     "smallIconName": "Market.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Market.png",
+        "name": "Market.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Caesar",
@@ -2193,7 +3413,27 @@
     "smallIcon": "/cards-help-images/Shield",
     "smallIconName": "Shield",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Shield",
+        "name": "Shield",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Cleopatra",
@@ -2207,7 +3447,27 @@
     "smallIcon": "/cards-help-images/5VP.webp",
     "smallIconName": "5VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/5VP.webp",
+        "name": "5VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Croesus",
@@ -2221,7 +3481,27 @@
     "smallIcon": "/cards-help-images/Coin-6.webp",
     "smallIconName": "Coin-6.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-6.webp",
+        "name": "Coin-6.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Darius",
@@ -2235,7 +3515,27 @@
     "smallIcon": "/cards-help-images/Brown.png",
     "smallIconName": "Brown.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Brown.png",
+        "name": "Brown.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Diocletian",
@@ -2249,21 +3549,61 @@
     "smallIcon": "/cards-help-images/Coin-2.webp",
     "smallIconName": "Coin-2.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-2.webp",
+        "name": "Coin-2.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Enheduanna",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "4 Coins",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-4.webp"
     ],
     "exactEffect": "At the end of the game, gain 1 extra science symbol of whichever one you have the most of.",
     "rulebookImage": "/leaders-effects-images/exp_extra_science_most.png",
     "smallIcon": "/cards-help-images/Any_Science.png",
     "smallIconName": "Any_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Any_Science.png",
+        "name": "Any_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Euclid",
@@ -2277,21 +3617,61 @@
     "smallIcon": "/cards-help-images/Compass.webp",
     "smallIconName": "Compass.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Compass.webp",
+        "name": "Compass.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Gorgo",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "5 Coins",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-5.webp"
     ],
     "exactEffect": "For each pair of identical Military Victory tokens you have, gain VP equal to the value of the pair.",
     "rulebookImage": "/leaders-effects-images/exp_mil_pairs_vp.jpeg",
     "smallIcon": "/cards-help-images/Victory_Token.png",
     "smallIconName": "Victory_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Victory_Token.png",
+        "name": "Victory_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hammurabi",
@@ -2300,12 +3680,32 @@
     "costImages": [
       "Coin-2.webp"
     ],
-    "exactEffect": "Pay 1 fewer resource (your choice) to construct Blue (civilian) cards.",
+    "exactEffect": "Pay 1 fewer resource (your choice) to construct Blue (culture) cards.",
     "rulebookImage": "/leaders-effects-images/std_discount_cards.png",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Blue.png",
+        "name": "Blue.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hannibal",
@@ -2319,7 +3719,27 @@
     "smallIcon": "/cards-help-images/Shield",
     "smallIconName": "Shield",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Shield",
+        "name": "Shield",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hatshepsut",
@@ -2333,7 +3753,27 @@
     "smallIcon": "/cards-help-images/Coin-1.webp",
     "smallIconName": "Coin-1.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-1.webp",
+        "name": "Coin-1.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hiram",
@@ -2347,7 +3787,27 @@
     "smallIcon": "/cards-help-images/Purple.png",
     "smallIconName": "Purple.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Purple.png",
+        "name": "Purple.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Hypatia",
@@ -2361,7 +3821,27 @@
     "smallIcon": "/cards-help-images/Green.png",
     "smallIconName": "Green.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Green.png",
+        "name": "Green.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Imhotep",
@@ -2375,7 +3855,27 @@
     "smallIcon": "/cards-help-images/Wonder_Stage.png",
     "smallIconName": "Wonder_Stage.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Justinian",
@@ -2389,7 +3889,27 @@
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Leonidas",
@@ -2403,7 +3923,27 @@
     "smallIcon": "/cards-help-images/Red.png",
     "smallIconName": "Red.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Red.png",
+        "name": "Red.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Maecenas",
@@ -2417,7 +3957,27 @@
     "smallIcon": "/cards-help-images/Discard_Free.png",
     "smallIconName": "Discard_Free.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Discard_Free.png",
+        "name": "Discard_Free.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Midas",
@@ -2431,7 +3991,27 @@
     "smallIcon": "/cards-help-images/Coin-3.webp",
     "smallIconName": "Coin-3.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-3.webp",
+        "name": "Coin-3.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Nebuchadnezzar",
@@ -2440,12 +4020,32 @@
     "costImages": [
       "Coin-4.webp"
     ],
-    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in your City.",
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (culture) card in your City.",
     "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Blue.png",
+        "name": "Blue.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Nefertiti",
@@ -2459,49 +4059,129 @@
     "smallIcon": "/cards-help-images/4VP.webp",
     "smallIconName": "4VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/4VP.webp",
+        "name": "4VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Nero",
     "category": "Leader",
-    "costText": "2 Coins",
+    "costText": "1 Coin",
     "costImages": [
-      "Coin-2.webp"
+      "Coin-1.webp"
     ],
     "exactEffect": "Each time you gain a Military Victory token, immediately gain 2 Coins from the reserve.",
     "rulebookImage": "/leaders-effects-images/std_mil_victory_coins.jpeg",
     "smallIcon": "/cards-help-images/Coin-2.webp",
     "smallIconName": "Coin-2.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-2.webp",
+        "name": "Coin-2.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Nitocris",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "Immediately gain a Military Victory token for the current Age (1, 3, or 5).",
     "rulebookImage": "/leaders-effects-images/exp_mil_token_age.jpeg",
     "smallIcon": "/cards-help-images/Victory_Token.png",
     "smallIconName": "Victory_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Victory_Token.png",
+        "name": "Victory_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Octavia",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 Coin",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-1.webp"
     ],
     "exactEffect": "Each time you construct a Wonder stage, gain 2 Coins; all other players lose 1 Coin.",
     "rulebookImage": "/leaders-effects-images/cit_stage_coins_loss.jpeg",
     "smallIcon": "/cards-help-images/Wonder_Stage.png",
     "smallIconName": "Wonder_Stage.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Wonder_Stage.png",
+        "name": "Wonder_Stage.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Pericles",
@@ -2515,7 +4195,27 @@
     "smallIcon": "/cards-help-images/Red.png",
     "smallIconName": "Red.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 6
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Red.png",
+        "name": "Red.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Phidias",
@@ -2529,35 +4229,95 @@
     "smallIcon": "/cards-help-images/Brown.png",
     "smallIconName": "Brown.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Brown.png",
+        "name": "Brown.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Phryne",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 5 VP if you have more Yellow cards than each neighbor.",
     "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
     "smallIcon": "/cards-help-images/Yellow.png",
     "smallIconName": "Yellow.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Yellow.png",
+        "name": "Yellow.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Plato",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "3 Coins",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-3.webp"
     ],
     "exactEffect": "At the end of the game, gain 7 VP for each complete set of 7 card colors in your City.",
     "rulebookImage": "/leaders-effects-images/std_sets_cards_vp.png",
     "smallIcon": "/cards-help-images/7VP.webp",
     "smallIconName": "7VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/7VP.webp",
+        "name": "7VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Praxiteles",
@@ -2571,7 +4331,27 @@
     "smallIcon": "/cards-help-images/Gray.png",
     "smallIconName": "Gray.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Gray.png",
+        "name": "Gray.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Ptolemy",
@@ -2585,7 +4365,27 @@
     "smallIcon": "/cards-help-images/Tablet.webp",
     "smallIconName": "Tablet.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Tablet.webp",
+        "name": "Tablet.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Pythagoras",
@@ -2599,7 +4399,27 @@
     "smallIcon": "/cards-help-images/Gear.webp",
     "smallIconName": "Gear.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Gear.webp",
+        "name": "Gear.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Ramses",
@@ -2613,7 +4433,27 @@
     "smallIcon": "/cards-help-images/Purple.png",
     "smallIconName": "Purple.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 5
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Purple.png",
+        "name": "Purple.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Sappho",
@@ -2627,7 +4467,27 @@
     "smallIcon": "/cards-help-images/2VP.webp",
     "smallIconName": "2VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/2VP.webp",
+        "name": "2VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Solomon",
@@ -2641,7 +4501,27 @@
     "smallIcon": "/cards-help-images/Discard_Free.png",
     "smallIconName": "Discard_Free.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Discard_Free.png",
+        "name": "Discard_Free.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Telesilla",
@@ -2655,21 +4535,61 @@
     "smallIcon": "/cards-help-images/Defeat_Token.png",
     "smallIconName": "Defeat_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Defeat_Token.png",
+        "name": "Defeat_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Theano",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 5 VP if you have more Blue cards than each neighbor.",
     "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Blue.png",
+        "name": "Blue.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Tomyris",
@@ -2683,7 +4603,27 @@
     "smallIcon": "/cards-help-images/Defeat_Token.png",
     "smallIconName": "Defeat_Token.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 4
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Defeat_Token.png",
+        "name": "Defeat_Token.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Varro",
@@ -2697,7 +4637,27 @@
     "smallIcon": "/cards-help-images/Yellow.png",
     "smallIconName": "Yellow.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Yellow.png",
+        "name": "Yellow.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Vitruvius",
@@ -2711,7 +4671,27 @@
     "smallIcon": "/cards-help-images/Coin-2.webp",
     "smallIconName": "Coin-2.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-2.webp",
+        "name": "Coin-2.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Xenophon",
@@ -2725,7 +4705,27 @@
     "smallIcon": "/cards-help-images/Coin-2.webp",
     "smallIconName": "Coin-2.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-2.webp",
+        "name": "Coin-2.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Zenobia",
@@ -2739,21 +4739,61 @@
     "smallIcon": "/cards-help-images/3VP.webp",
     "smallIconName": "3VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/3VP.webp",
+        "name": "3VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Agrippina",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "1 Coin",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-1.webp"
     ],
     "exactEffect": "At the end of the game, gain 7 VP if this Leader is the only face-up Leader in your City.",
     "rulebookImage": "/leaders-effects-images/exp_only_leader_vp.jpeg",
     "smallIcon": "/cards-help-images/7VP.webp",
     "smallIconName": "7VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 1
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/7VP.webp",
+        "name": "7VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Caligula",
@@ -2767,49 +4807,129 @@
     "smallIcon": "/cards-help-images/Black.png",
     "smallIconName": "Black.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Black.png",
+        "name": "Black.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Arsinoe",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "Take 4 Coins from the reserve. All other players lose as many Coins as the current Age (1, 2, or 3).",
     "rulebookImage": "/leaders-effects-images/cit_take4_others_lose.jpeg",
     "smallIcon": "/cards-help-images/Coin-4.webp",
     "smallIconName": "Coin-4.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-4.webp",
+        "name": "Coin-4.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Berenice",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "2 Coins",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-2.webp"
     ],
     "exactEffect": "Once per turn, when you gain Coins from the reserve, take 1 extra Coin.",
     "rulebookImage": "/leaders-effects-images/exp_extra_coin_reserve.jpeg",
     "smallIcon": "/cards-help-images/Coin-1.webp",
     "smallIconName": "Coin-1.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 2
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Coin-1.webp",
+        "name": "Coin-1.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Cynisca",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 6 VP if you have no Military Defeat tokens in your City.",
     "rulebookImage": "/leaders-effects-images/exp_no_defeat_vp.jpeg",
     "smallIcon": "/cards-help-images/6VP.webp",
     "smallIconName": "6VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/6VP.webp",
+        "name": "6VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Aspasia",
@@ -2823,63 +4943,163 @@
     "smallIcon": "/cards-help-images/Dove.png",
     "smallIconName": "Dove.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": false,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 3
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Dove.png",
+        "name": "Dove.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Cornelia",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 5 VP if you have more Red cards than each neighbor.",
     "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
     "smallIcon": "/cards-help-images/Red.png",
     "smallIconName": "Red.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Red.png",
+        "name": "Red.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Euryptyle",
     "category": "Leader",
-    "costText": "3 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-3.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 5 VP if you have more Green cards than each neighbor.",
     "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
     "smallIcon": "/cards-help-images/Green.png",
     "smallIconName": "Green.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Green.png",
+        "name": "Green.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Makeda",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, gain 5 VP if you have more Coins in your Treasure than each neighbor.",
     "rulebookImage": "/leaders-effects-images/exp_more_coins_vp.jpeg",
     "smallIcon": "/cards-help-images/5VP.webp",
     "smallIconName": "5VP.webp",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/5VP.webp",
+        "name": "5VP.webp",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   },
   {
     "name": "Aganice",
     "category": "Leader",
-    "costText": "4 Coins",
+    "costText": "1 / 2 / 3 Coins (Age)",
     "costImages": [
-      "Coin-4.webp"
+      "Coin-A.webp"
     ],
     "exactEffect": "At the end of the game, replace 1 science symbol in your City or Leaders with any science symbol.",
     "rulebookImage": "/leaders-effects-images/exp_replace_science.png",
     "smallIcon": "/cards-help-images/Any_Science.png",
     "smallIconName": "Any_Science.png",
     "status": "ready",
-    "statusNote": "Icon ready"
+    "statusNote": "Icon ready",
+    "cost": {
+      "free": false,
+      "ageCoins": true,
+      "wood": 0,
+      "stone": 0,
+      "clay": 0,
+      "ore": 0,
+      "glass": 0,
+      "papyrus": 0,
+      "cloth": 0,
+      "coins": 0
+    },
+    "effects": [
+      {
+        "icon": "/cards-help-images/Any_Science.png",
+        "name": "Any_Science.png",
+        "isWhiteBg": false,
+        "type": "ready"
+      }
+    ]
   }
 ];
     const AVAILABLE_SYMBOLS = [
@@ -3171,14 +5391,64 @@
     // Store original cards baseline for reset
     const DEFAULT_CARDS_MAP = {};
     CARDS.forEach(c => {
+      // Initialize base effects array
+      if (c.smallIcon && c.smallIconName && c.smallIconName !== 'None') {
+        c.effects = [{
+          icon: c.smallIcon,
+          name: c.smallIconName,
+          isWhiteBg: !!c.isWhiteBg,
+          type: c.status || 'ready'
+        }];
+      } else {
+        c.effects = [];
+      }
+
       DEFAULT_CARDS_MAP[c.name] = {
         cost: JSON.parse(JSON.stringify(c.cost || {})),
         costText: c.costText,
         costImages: [...(c.costImages || [])],
         smallIcon: c.smallIcon,
         smallIconName: c.smallIconName,
-        status: c.status
+        isWhiteBg: c.isWhiteBg,
+        status: c.status,
+        effects: JSON.parse(JSON.stringify(c.effects))
       };
+
+      if (costOverrides[c.name]) {
+        const ov = costOverrides[c.name];
+        c.cost = JSON.parse(JSON.stringify(ov.cost || {}));
+        c.costText = ov.costText;
+        c.costImages = ov.costImages;
+        c.hasCustomCost = true;
+      }
+
+      if (effectOverrides[c.name]) {
+        const ov = effectOverrides[c.name];
+        c.effectOverrideType = ov.type;
+        if (ov.effects && Array.isArray(ov.effects)) {
+          c.effects = ov.effects;
+        } else if (ov.images && Array.isArray(ov.images)) {
+          c.effects = ov.images.map(imgName => ({
+            icon: '/cards-help-images/' + imgName,
+            name: imgName,
+            isWhiteBg: imgName.startsWith('effect_'),
+            type: imgName.startsWith('effect_') ? 'tile' : 'custom_symbol'
+          }));
+        } else if (ov.type === 'no_image') {
+          c.effects = [];
+        } else if (ov.smallIcon || ov.smallIconName) {
+          c.effects = [{
+            icon: ov.smallIcon || ('/cards-help-images/' + (ov.smallIconName || '')),
+            name: ov.smallIconName || '',
+            isWhiteBg: !!ov.isWhiteBg,
+            type: ov.type || 'custom_symbol'
+          }];
+        }
+        c.smallIcon = c.effects[0] ? c.effects[0].icon : '';
+        c.smallIconName = c.effects[0] ? c.effects[0].name : '';
+        c.isWhiteBg = c.effects[0] ? !!c.effects[0].isWhiteBg : false;
+        c.status = c.effects.length > 0 ? 'ready' : 'needs_icon';
+      }
     });
 
     // Apply stored overrides on startup
@@ -3378,6 +5648,7 @@
 
       container.innerHTML = list.map((c, idx) => {
         const isVerified = verifiedSet.has(c.name);
+        const encodedName = encodeURIComponent(c.name);
 
         let badgeClass = 'badge-guild';
         if (c.category === 'City Card') badgeClass = 'badge-city';
@@ -3398,32 +5669,48 @@
           costIconsHtml = '<span class="cost-text">' + (c.costText || 'Free') + '</span>';
         }
 
-        // Effect Icon Preview
+        // Effect Icons Preview (Multi-effect side-by-side up to 5)
         let effectIconHtml = '';
-        let isWhiteBox = c.isWhiteBg || (c.effectOverrideType === 'tile');
+        const cardEffects = c.effects || [];
 
-        if (c.effectOverrideType === 'no_image') {
-          effectIconHtml = '<div class="icon-preview-box" title="Marked as No Image for now">' +
-            '<span style="font-size:18px; opacity:0.4;">🚫</span>' +
+        if (c.effectOverrideType === 'no_image' || cardEffects.length === 0) {
+          effectIconHtml = '<div class="effects-row">' +
+            '<div class="icon-preview-box" title="Marked as No Image for now">' +
+              '<span style="font-size:18px; opacity:0.4;">🚫</span>' +
+            '</div>' +
+            '<button class="btn-add-effect-slot" data-card="' + encodedName + '" onclick="openSymbolModal(decodeURIComponent(this.dataset.card), -1)" title="Add an effect image">+</button>' +
           '</div>' +
           '<span style="font-size:0.68rem; color:#94a3b8;">No Image (TBD)</span>';
-        } else if (c.smallIcon) {
-          effectIconHtml = '<div class="icon-preview-box has-icon ' + (isWhiteBox ? 'is-white-bg' : '') + '" title="' + (c.smallIconName || '') + '">' +
-            '<img src="' + getImgUrl(c.smallIcon) + '" data-raw="' + encodeURIComponent(c.smallIcon) + '" onerror="handleImgError(this)" alt="' + c.name + '" class="icon-thumb">' +
-          '</div>' +
-          '<span style="font-size:0.68rem; color:#94a3b8; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + (c.smallIconName || '') + '</span>';
         } else {
-          effectIconHtml = '<div class="icon-preview-box" title="Needs icon">' +
-            '<span style="font-size:18px; opacity:0.4;">🖼️</span>' +
-          '</div>' +
-          '<span style="font-size:0.68rem; color:#f87171;">Needs Icon</span>';
+          const slotsHtml = cardEffects.map((eff, sIdx) => {
+            const isWhite = eff.isWhiteBg || eff.type === 'tile';
+            return '<div class="effect-slot-wrapper" title="Slot ' + (sIdx + 1) + ': ' + (eff.name || '') + '">' +
+              '<div class="icon-preview-box has-icon ' + (isWhite ? 'is-white-bg' : '') + '" data-card="' + encodedName + '" data-slot="' + sIdx + '" onclick="openSymbolModal(decodeURIComponent(this.dataset.card), parseInt(this.dataset.slot))" style="cursor:pointer;" title="Click to change this effect slot">' +
+                '<img src="' + getImgUrl(eff.icon) + '" data-raw="' + encodeURIComponent(eff.icon) + '" onerror="handleImgError(this)" alt="effect" class="icon-thumb">' +
+                '<button class="btn-slot-delete" data-card="' + encodedName + '" data-slot="' + sIdx + '" onclick="event.stopPropagation(); removeEffectSlot(decodeURIComponent(this.dataset.card), parseInt(this.dataset.slot));" title="Remove this effect slot">×</button>' +
+              '</div>' +
+              '<span class="slot-badge-num">#' + (sIdx + 1) + '</span>' +
+            '</div>';
+          }).join('');
+
+          const canAdd = cardEffects.length < 5;
+          const addBtnHtml = canAdd ? (
+            '<button class="btn-add-effect-slot" data-card="' + encodedName + '" onclick="openSymbolModal(decodeURIComponent(this.dataset.card), -1)" title="Add another effect image (up to 5)">+</button>'
+          ) : '';
+
+          effectIconHtml = '<div class="effects-row">' + slotsHtml + addBtnHtml + '</div>' +
+            '<span style="font-size:0.68rem; color:#94a3b8; max-width:270px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="' + cardEffects.map(e => e.name).join(', ') + '">' +
+              (cardEffects.map(e => e.name).join(', ')) +
+            '</span>';
         }
 
         // Effect Status Badge
         let statusBadge = '';
-        if (c.effectOverrideType === 'tile') {
+        if (cardEffects.length > 1) {
+          statusBadge = '<span class="status-badge status-custom">✨ ' + cardEffects.length + ' Effects</span>';
+        } else if (c.effectOverrideType === 'tile') {
           statusBadge = '<span class="status-badge status-tile">🖼️ Rulebook Tile</span>';
-        } else if (c.effectOverrideType === 'custom_symbol') {
+        } else if (c.effectOverrideType === 'custom_symbol' || c.effectOverrideType === 'custom_symbols') {
           statusBadge = '<span class="status-badge status-custom">🎨 Custom Symbol</span>';
         } else if (c.effectOverrideType === 'no_image') {
           statusBadge = '<span class="status-badge status-no-image">🚫 No Image (TBD)</span>';
@@ -3436,7 +5723,7 @@
         }
 
         const hasEffectOverride = !!c.effectOverrideType;
-        const encodedName = encodeURIComponent(c.name);
+        // encodedName already defined above
 
         return '<div class="card-row ' + (isVerified ? 'verified' : '') + ' ' + (c.hasCustomCost ? 'custom-cost' : '') + ' ' + (hasEffectOverride ? 'custom-effect' : '') + '">' +
           // 1. Name & Category
@@ -3772,18 +6059,27 @@
       applyFilters();
     }
 
-    // --- SYMBOL PICKER MODAL (ACTION 3) ---
+    // --- SYMBOL PICKER MODAL (MULTI-EFFECT SUPPORT UP TO 5) ---
     let currentSymbolEditCard = null;
+    let currentSymbolSlotIndex = -1;
     let selectedSymbolCategory = 'All';
 
-    function openSymbolModal(cardName) {
+    function openSymbolModal(cardName, slotIndex = -1) {
       const card = CARDS.find(c => c.name === cardName);
       if (!card) return;
       currentSymbolEditCard = card;
+      currentSymbolSlotIndex = slotIndex;
 
-      document.getElementById('symbol-modal-title').innerText = 'Choose Symbol: ' + card.name;
+      if (!card.effects) card.effects = [];
+
+      const isNew = slotIndex < 0 || slotIndex >= card.effects.length;
+      const slotNum = isNew ? (card.effects.length + 1) : (slotIndex + 1);
+
+      document.getElementById('symbol-modal-title').innerText =
+        (isNew ? '➕ Add Effect Image' : '✏️ Edit Effect #' + slotNum) + ' for: ' + card.name;
       document.getElementById('symbol-search-input').value = '';
-      document.getElementById('custom-symbol-text').value = card.smallIconName || '';
+      document.getElementById('custom-symbol-text').value =
+        (!isNew && card.effects[slotIndex]) ? (card.effects[slotIndex].name || '') : '';
 
       renderSymbolCategories();
       filterSymbolGallery();
@@ -3793,6 +6089,7 @@
     function closeSymbolModal() {
       document.getElementById('symbol-modal').style.display = 'none';
       currentSymbolEditCard = null;
+      currentSymbolSlotIndex = -1;
     }
 
     function renderSymbolCategories() {
@@ -3826,7 +6123,8 @@
 
       grid.innerHTML = filtered.map(s => {
         const fullPath = 'cards-help-images/' + s.name;
-        const isSelected = currentSymbolEditCard && currentSymbolEditCard.smallIconName === s.name;
+        const currentSlotName = (currentSymbolEditCard && currentSymbolSlotIndex >= 0 && currentSymbolEditCard.effects && currentSymbolEditCard.effects[currentSymbolSlotIndex]) ? currentSymbolEditCard.effects[currentSymbolSlotIndex].name : '';
+        const isSelected = currentSlotName === s.name;
 
         return '<div class="symbol-card ' + (isSelected ? 'selected' : '') + '" data-symbol="' + s.name + '" onclick="selectSymbol(this.dataset.symbol)">' +
           '<img src="' + getImgUrl(fullPath) + '" alt="' + s.name + '" class="symbol-card-img">' +
@@ -3837,19 +6135,36 @@
 
     function selectSymbol(symbolFileName) {
       if (!currentSymbolEditCard) return;
+      if (!currentSymbolEditCard.effects) currentSymbolEditCard.effects = [];
 
-      currentSymbolEditCard.smallIcon = '/cards-help-images/' + symbolFileName;
-      currentSymbolEditCard.smallIconName = symbolFileName;
-      currentSymbolEditCard.effectOverrideType = 'custom_symbol';
+      const slot = currentSymbolSlotIndex;
+      const newSlotObj = {
+        icon: '/cards-help-images/' + symbolFileName,
+        name: symbolFileName,
+        isWhiteBg: false,
+        type: 'custom_symbol'
+      };
+
+      if (slot >= 0 && slot < currentSymbolEditCard.effects.length) {
+        currentSymbolEditCard.effects[slot] = newSlotObj;
+      } else {
+        if (currentSymbolEditCard.effects.length < 5) {
+          currentSymbolEditCard.effects.push(newSlotObj);
+        }
+      }
+
+      currentSymbolEditCard.effectOverrideType = 'custom_symbols';
       currentSymbolEditCard.status = 'ready';
-      currentSymbolEditCard.isWhiteBg = false;
+      currentSymbolEditCard.smallIcon = currentSymbolEditCard.effects[0] ? currentSymbolEditCard.effects[0].icon : '';
+      currentSymbolEditCard.smallIconName = currentSymbolEditCard.effects[0] ? currentSymbolEditCard.effects[0].name : '';
 
       effectOverrides[currentSymbolEditCard.name] = {
-        type: 'custom_symbol',
-        smallIcon: '/cards-help-images/' + symbolFileName,
-        smallIconName: symbolFileName,
-        status: 'ready',
-        isWhiteBg: false
+        type: 'custom_symbols',
+        effects: currentSymbolEditCard.effects,
+        images: currentSymbolEditCard.effects.map(e => e.name),
+        smallIcon: currentSymbolEditCard.smallIcon,
+        smallIconName: currentSymbolEditCard.smallIconName,
+        status: 'ready'
       };
 
       localStorage.setItem(STORAGE_KEY_EFFECTS, JSON.stringify(effectOverrides));
@@ -3858,27 +6173,131 @@
       applyFilters();
     }
 
-    function applyCustomSymbolInput() {
-      const text = document.getElementById('custom-symbol-text').value.trim();
-      if (!text || !currentSymbolEditCard) return;
+    function removeEffectSlot(cardName, slotIndex) {
+      const card = CARDS.find(c => c.name === cardName);
+      if (!card || !card.effects) return;
 
-      let iconPath = text.startsWith('/') ? text : ('/cards-help-images/' + text);
-      currentSymbolEditCard.smallIcon = iconPath;
-      currentSymbolEditCard.smallIconName = text;
-      currentSymbolEditCard.effectOverrideType = 'custom_symbol';
-      currentSymbolEditCard.status = 'ready';
-      currentSymbolEditCard.isWhiteBg = false;
+      card.effects.splice(slotIndex, 1);
+      if (card.effects.length === 0) {
+        card.effectOverrideType = 'no_image';
+        card.status = 'needs_icon';
+        card.smallIcon = '';
+        card.smallIconName = '';
+      } else {
+        card.smallIcon = card.effects[0].icon;
+        card.smallIconName = card.effects[0].name;
+      }
 
-      effectOverrides[currentSymbolEditCard.name] = {
-        type: 'custom_symbol',
-        smallIcon: iconPath,
-        smallIconName: text,
-        status: 'ready',
-        isWhiteBg: false
+      effectOverrides[card.name] = {
+        type: card.effects.length === 0 ? 'no_image' : 'custom_symbols',
+        effects: card.effects,
+        images: card.effects.map(e => e.name),
+        smallIcon: card.effects[0] ? card.effects[0].icon : '',
+        smallIconName: card.effects[0] ? card.effects[0].name : '',
+        status: card.effects.length === 0 ? 'needs_icon' : 'ready'
       };
 
       localStorage.setItem(STORAGE_KEY_EFFECTS, JSON.stringify(effectOverrides));
-      closeSymbolModal();
+      updateStats();
+      applyFilters();
+    }
+
+    function applyCustomSymbolInput() {
+      const text = document.getElementById('custom-symbol-text').value.trim();
+      if (!text || !currentSymbolEditCard) return;
+      selectSymbol(text);
+    }
+
+    function replaceWithEffectTile(cardName, slotIndex = 0) {
+      const card = CARDS.find(c => c.name === cardName);
+      if (!card) return;
+
+      const slug = slugify(card.name);
+      const tileFilename = 'effect_' + slug + '.png';
+      const tilePath = '/cards-help-images/' + tileFilename;
+
+      if (!card.effects) card.effects = [];
+      const newTileObj = {
+        icon: tilePath,
+        name: tileFilename,
+        isWhiteBg: true,
+        type: 'tile'
+      };
+
+      if (slotIndex >= 0 && slotIndex < card.effects.length) {
+        card.effects[slotIndex] = newTileObj;
+      } else if (card.effects.length < 5) {
+        card.effects.push(newTileObj);
+      } else {
+        card.effects[0] = newTileObj;
+      }
+
+      card.effectOverrideType = 'tile';
+      card.status = 'ready';
+      card.smallIcon = card.effects[0].icon;
+      card.smallIconName = card.effects[0].name;
+
+      effectOverrides[card.name] = {
+        type: 'tile',
+        effects: card.effects,
+        images: card.effects.map(e => e.name),
+        smallIcon: tilePath,
+        smallIconName: tileFilename,
+        status: 'ready',
+        isWhiteBg: true
+      };
+
+      localStorage.setItem(STORAGE_KEY_EFFECTS, JSON.stringify(effectOverrides));
+      updateStats();
+      applyFilters();
+    }
+
+    function markNoImage(cardName) {
+      const card = CARDS.find(c => c.name === cardName);
+      if (!card) return;
+
+      card.effects = [];
+      card.effectOverrideType = 'no_image';
+      card.status = 'needs_icon';
+      card.smallIcon = '';
+      card.smallIconName = '';
+
+      effectOverrides[card.name] = {
+        type: 'no_image',
+        effects: [],
+        images: [],
+        smallIcon: '',
+        smallIconName: '',
+        status: 'needs_icon'
+      };
+
+      localStorage.setItem(STORAGE_KEY_EFFECTS, JSON.stringify(effectOverrides));
+      updateStats();
+      applyFilters();
+    }
+
+    function resetCardEffect(cardName) {
+      const card = CARDS.find(c => c.name === cardName);
+      if (!card) return;
+
+      delete effectOverrides[cardName];
+      localStorage.setItem(STORAGE_KEY_EFFECTS, JSON.stringify(effectOverrides));
+
+      const def = DEFAULT_CARDS_MAP[cardName];
+      if (def) {
+        card.effectOverrideType = null;
+        card.smallIcon = def.smallIcon;
+        card.smallIconName = def.smallIconName;
+        card.isWhiteBg = def.isWhiteBg;
+        card.status = def.status;
+        card.effects = def.smallIcon ? [{
+          icon: def.smallIcon,
+          name: def.smallIconName,
+          isWhiteBg: !!def.isWhiteBg,
+          type: 'default'
+        }] : [];
+      }
+
       updateStats();
       applyFilters();
     }

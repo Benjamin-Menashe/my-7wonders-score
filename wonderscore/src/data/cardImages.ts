@@ -1,4 +1,4 @@
-export const cardImagesData: Record<string, string> = {
+export const cardImagesData: Record<string, string | string[]> = {
   "Clay Pit": "Ore / Clay",
   "Clay Pool": "Clay",
   "Excavation": "Stone / Clay",

@@ -53,18 +53,21 @@ export async function POST(req: NextRequest) {
       let imagesContent = fs.readFileSync(cardImagesPath, "utf-8");
 
       for (const [cardName, override] of Object.entries(effectOverrides as Record<string, any>)) {
-        let symbolVal = "";
-        if (override.type === "none") {
+        let symbolVal: any = "";
+        if (override.type === "none" || override.type === "no_image") {
           symbolVal = "";
+        } else if (Array.isArray(override.images) && override.images.length > 0) {
+          symbolVal = override.images.length === 1 ? override.images[0] : override.images;
         } else if (override.type === "tile" || override.imagePath) {
-          // If it's a specific image path
           symbolVal = override.imagePath;
         } else if (override.iconName) {
           symbolVal = override.iconName.replace(/\.(webp|png|jpg|jpeg)$/i, "");
+        } else if (override.smallIconName) {
+          symbolVal = override.smallIconName;
         }
 
-        const newImageEntry = `  "${cardName}": "${symbolVal}"`;
-        const regex = new RegExp(`  "${cardName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}":\\s*"[^"]*"`);
+        const newImageEntry = `  "${cardName}": ${JSON.stringify(symbolVal)}`;
+        const regex = new RegExp(`  "${cardName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}":\\s*(?:"[^"]*"|\\[[^\\]]*\\])`);
         if (regex.test(imagesContent)) {
           imagesContent = imagesContent.replace(regex, newImageEntry);
         } else {

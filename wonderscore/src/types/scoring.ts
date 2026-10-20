@@ -6,5 +6,5 @@ export interface CultureCard { id: string; score: number; name?: string; isPrede
 export interface CommerceCard { id: string; name?: string; score: number; description?: string; step?: number; isManual?: boolean; }
 export interface GuildsCard { id: string; name?: string; score: number; description?: string; step?: number; maxScore?: number; isManual?: boolean; }
 export interface CityCard { id: string; name?: string; score: number; description?: string; isVariable?: boolean; step?: number; isManual?: boolean; }
-export interface ProjectCard { id: string; name: string; score: number; description: string; step: number; }
+export interface ProjectCard { id: string; name: string; score: number; description: string; step: number; isManual?: boolean; }
 export interface LeaderCard { id: string; name?: string; score: number; description?: string; isVariable?: boolean; step?: number; isManual?: boolean; }

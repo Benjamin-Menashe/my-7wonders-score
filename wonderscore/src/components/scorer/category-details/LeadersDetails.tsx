@@ -121,14 +121,14 @@ export const LeadersDetails: React.FC<LeadersDetailsProps> = ({
   );
 
   return (
-    <div className="p-3 bg-[#FAF8F2] border-t border-stone-200/50">
+    <div className="p-3 bg-white border-t">
       <div className="flex flex-col items-center space-y-3">
         <div className="flex items-center gap-2">
           <Button
             onClick={addManual}
             variant="outline"
             size="sm"
-            className="border-gray-300 text-black bg-white"
+            className="border-gray-300 text-black"
           >
             Add Manually
           </Button>
@@ -138,7 +138,7 @@ export const LeadersDetails: React.FC<LeadersDetailsProps> = ({
                 variant="outline"
                 size="sm"
                 disabled={availableCards.length === 0}
-                className="justify-between border-gray-300 text-black bg-white"
+                className="justify-between border-gray-300 text-black"
               >
                 Select Specific Card
                 <ChevronDown className="ml-2 h-4 w-4" />

@@ -1,6 +1,7 @@
 export interface CardCost {
   free?: boolean;
   coins?: number;
+  ageCoins?: boolean;
   wood?: number;
   stone?: number;
   clay?: number;
@@ -12,7 +13,7 @@ export interface CardCost {
 }
 
 export const cardCostsData: Record<string, CardCost> = {
-  // --- AGE I (28 cards) ---
+  // --- AGE I ---
   "Lumber Yard": {
     free: true,
     images: []
@@ -30,26 +31,32 @@ export const cardCostsData: Record<string, CardCost> = {
     images: []
   },
   "Forest Cave": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Timber Yard": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Tree Farm": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Mine": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Excavation": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Clay Pit": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
@@ -66,14 +73,17 @@ export const cardCostsData: Record<string, CardCost> = {
     images: []
   },
   "Barracks": {
+    free: false,
     ore: 1,
     images: ["/costs-help-images/Ore.webp"]
   },
   "Guard Tower": {
+    free: false,
     clay: 1,
     images: ["/costs-help-images/Clay.webp"]
   },
   "Stockade": {
+    free: false,
     wood: 1,
     images: ["/costs-help-images/Wood.webp"]
   },
@@ -82,6 +92,7 @@ export const cardCostsData: Record<string, CardCost> = {
     images: []
   },
   "Baths": {
+    free: false,
     stone: 1,
     images: ["/costs-help-images/Stone.webp"]
   },
@@ -114,81 +125,96 @@ export const cardCostsData: Record<string, CardCost> = {
     images: []
   },
   "Apothecary": {
+    free: false,
     cloth: 1,
     images: ["/costs-help-images/Cloth.webp"]
   },
   "Scriptorium": {
+    free: false,
     papyrus: 1,
     images: ["/costs-help-images/Papyrus.webp"]
   },
   "Workshop": {
+    free: false,
     glass: 1,
     images: ["/costs-help-images/Glass.webp"]
   },
-
-  // --- AGE II (23 cards) ---
+  // --- AGE II ---
   "Sawmill": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Quarry": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Foundry": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Brickyard": {
+    free: false,
     coins: 1,
     images: ["/costs-help-images/Coin-1.webp"]
   },
   "Archery Range": {
+    free: false,
     wood: 2,
     ore: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp"]
   },
   "Stables": {
+    free: false,
     wood: 1,
-    stone: 0,
     clay: 1,
     ore: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
   },
   "Training Ground": {
+    free: false,
     wood: 1,
     ore: 2,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Walls": {
+    free: false,
     stone: 3,
     images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp"]
   },
   "Courthouse": {
+    free: false,
     clay: 2,
     cloth: 1,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Cloth.webp"]
   },
   "Statue": {
+    free: false,
     wood: 1,
     ore: 2,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Temple": {
+    free: false,
     wood: 1,
     clay: 1,
     glass: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp"]
   },
   "Aqueduct": {
+    free: false,
     stone: 3,
     images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp"]
   },
   "Caravansery": {
+    free: false,
     wood: 2,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp"]
   },
   "Forum": {
+    free: false,
     clay: 2,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp"]
   },
@@ -201,74 +227,83 @@ export const cardCostsData: Record<string, CardCost> = {
     images: []
   },
   "Dispensary": {
+    free: false,
     ore: 2,
     glass: 1,
     images: ["/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp"]
   },
   "Library": {
+    free: false,
     stone: 2,
     cloth: 1,
     images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Cloth.webp"]
   },
   "School": {
+    free: false,
     wood: 1,
     papyrus: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Laboratory": {
+    free: false,
     clay: 2,
     papyrus: 1,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp"]
   },
-
-  // --- AGE III (20 cards) ---
+  // --- AGE III ---
   "Arsenal": {
+    free: false,
     wood: 2,
     ore: 1,
     cloth: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Circus": {
+    free: false,
     clay: 3,
     ore: 1,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
   },
   "Fortifications": {
-    stone: 1,
+    free: false,
+    clay: 1,
     ore: 3,
-    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Siege Workshop": {
+    free: false,
     wood: 1,
     clay: 3,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp"]
   },
   "Castrum": {
-    wood: 1,
-    stone: 1,
-    clay: 1,
-    ore: 1,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
-  },
-  "Gardens": {
+    free: false,
     wood: 1,
     clay: 2,
-    ore: 1,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
+    papyrus: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp"]
+  },
+  "Gardens": {
+    free: false,
+    wood: 1,
+    clay: 2,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp"]
   },
   "Senate": {
+    free: false,
     wood: 2,
     stone: 1,
-    clay: 1,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp"]
+    ore: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp"]
   },
   "Town Hall": {
-    stone: 2,
-    ore: 1,
+    free: false,
+    stone: 3,
     glass: 1,
-    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp"]
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Glass.webp"]
   },
   "Pantheon": {
+    free: false,
     clay: 2,
     ore: 1,
     glass: 1,
@@ -277,6 +312,7 @@ export const cardCostsData: Record<string, CardCost> = {
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Palace": {
+    free: false,
     wood: 1,
     stone: 1,
     clay: 1,
@@ -287,864 +323,705 @@ export const cardCostsData: Record<string, CardCost> = {
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Haven": {
+    free: false,
     wood: 1,
     ore: 1,
     cloth: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Chamber of Commerce": {
+    free: false,
     clay: 2,
     papyrus: 1,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Ludus": {
-    wood: 1,
-    clay: 1,
+    free: false,
+    stone: 1,
     ore: 1,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp"]
   },
   "Lighthouse": {
+    free: false,
     stone: 1,
     glass: 1,
     images: ["/costs-help-images/Stone.webp", "/costs-help-images/Glass.webp"]
   },
   "Arena": {
-    stone: 2,
+    free: false,
+    clay: 2,
     ore: 1,
-    cloth: 1,
-    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
   },
   "Academy": {
-    wood: 1,
-    stone: 1,
-    glass: 2,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Glass.webp"]
+    free: false,
+    stone: 3,
+    glass: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Glass.webp"]
   },
   "Lodge": {
+    free: false,
     clay: 2,
     papyrus: 1,
     cloth: 1,
     images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "University": {
+    free: false,
     wood: 2,
     glass: 1,
     papyrus: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Observatory": {
+    free: false,
     ore: 2,
     glass: 1,
     cloth: 1,
     images: ["/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   "Study": {
+    free: false,
     wood: 1,
     papyrus: 1,
     cloth: 1,
     images: ["/costs-help-images/Wood.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
-
-  // --- GUILDS, CITIES & LEADERS ---
+  // --- GUILDS ---
   "Workers Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Wood.webp"
-    ],
-    "wood": 1,
-    "stone": 1,
-    "clay": 2,
-    "ore": 1
+    free: false,
+    wood: 1,
+    stone: 1,
+    clay: 1,
+    ore: 2,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Craftsmens Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp"
-    ],
-    "stone": 2,
-    "ore": 2
+    free: false,
+    stone: 2,
+    ore: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp"]
   },
   "Traders Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Cloth.webp",
-      "/costs-help-images/Papyrus.webp",
-      "/costs-help-images/Glass.webp"
-    ],
-    "glass": 1,
-    "papyrus": 1,
-    "cloth": 1
+    free: false,
+    glass: 1,
+    papyrus: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Philosophers Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Cloth.webp",
-      "/costs-help-images/Papyrus.webp"
-    ],
-    "clay": 3,
-    "papyrus": 1,
-    "cloth": 1
+    free: false,
+    clay: 3,
+    papyrus: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Spies Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Glass.webp"
-    ],
-    "clay": 3,
-    "glass": 1
+    free: false,
+    clay: 2,
+    glass: 1,
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp"]
   },
   "Magistrates Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Cloth.webp"
-    ],
-    "wood": 3,
-    "stone": 1,
-    "cloth": 1
+    free: false,
+    wood: 3,
+    stone: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Cloth.webp"]
   },
   "Architects Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Cloth.webp",
-      "/costs-help-images/Papyrus.webp"
-    ],
-    "clay": 3,
-    "papyrus": 1,
-    "cloth": 1
+    free: false,
+    clay: 1,
+    ore: 3,
+    papyrus: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Shadow Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Cloth.webp"
-    ],
-    "wood": 1,
-    "stone": 2,
-    "cloth": 1
+    free: false,
+    wood: 1,
+    stone: 2,
+    papyrus: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Shipowners Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Glass.webp",
-      "/costs-help-images/Papyrus.webp"
-    ],
-    "wood": 3,
-    "glass": 1,
-    "papyrus": 1
+    free: false,
+    wood: 3,
+    glass: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Scientists Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Papyrus.webp"
-    ],
-    "wood": 2,
-    "ore": 2,
-    "papyrus": 1
+    free: false,
+    wood: 2,
+    ore: 2,
+    papyrus: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Builders Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Glass.webp"
-    ],
-    "stone": 2,
-    "clay": 2,
-    "glass": 1
+    free: false,
+    stone: 3,
+    clay: 2,
+    glass: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp"]
   },
   "Decorators Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Papyrus.webp"
-    ],
-    "wood": 2,
-    "stone": 1,
-    "papyrus": 1
+    free: false,
+    stone: 1,
+    ore: 2,
+    cloth: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Forgers Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Cloth.webp"
-    ],
-    "clay": 1,
-    "ore": 2,
-    "cloth": 1
+    free: false,
+    ore: 3,
+    glass: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   "Gamers Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp"
-    ],
-    "wood": 1,
-    "stone": 1,
-    "clay": 1,
-    "ore": 1
+    free: false,
+    wood: 1,
+    stone: 1,
+    clay: 1,
+    ore: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
   },
   "Mourners Guild": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Glass.webp"
-    ],
-    "wood": 2,
-    "clay": 2,
-    "glass": 1
+    free: false,
+    wood: 2,
+    clay: 2,
+    glass: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp"]
   },
+  // --- CITIES (BLACK CARDS) ---
   "Residence": {
-    "free": true,
-    "images": []
+    free: false,
+    clay: 1,
+    images: ["/costs-help-images/Clay.webp"]
   },
   "Pigeonhole": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    ore: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Ore.webp"]
   },
   "Militia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Hideout": {
-    "free": true,
-    "images": []
+    free: true,
+    images: []
   },
   "Opium Stash": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: true,
+    images: []
   },
   "Raider Camp": {
-    "free": true,
-    "images": []
+    free: true,
+    images: []
   },
   "Cells": {
-    "free": true,
-    "images": []
+    free: true,
+    images: []
   },
   "Smuggler's Cache": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: true,
+    images: []
   },
   "West Clandestine Wharf": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "East Clandestine Wharf": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Secret Warehouse": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "City Gates": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    wood: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Wood.webp"]
   },
   "Customs": {
-    "free": true,
-    "images": []
+    free: true,
+    images: []
   },
   "Dive": {
-    "free": true,
-    "images": []
+    free: true,
+    images: []
   },
   "Consulate": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp"
-    ]
+    free: false,
+    clay: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Band of Spies": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    coins: 2,
+    stone: 1,
+    clay: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp"]
   },
   "Mercenaries": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Wood.webp"
-    ]
+    free: false,
+    coins: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Lair": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Wood.webp"
-    ]
+    free: false,
+    wood: 1,
+    glass: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Glass.webp"]
   },
   "Opium Den": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    papyrus: 1,
+    images: ["/costs-help-images/Papyrus.webp"]
   },
   "Raider Fort": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Ore.webp"
-    ]
+    free: false,
+    coins: 1,
+    clay: 1,
+    ore: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp"]
   },
   "Guardhouse": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp"
-    ]
+    free: false,
+    coins: 2,
+    wood: 1,
+    ore: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp"]
   },
   "Black Market": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    ore: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Architect Firm": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Papyrus.webp"
-    ]
+    free: false,
+    coins: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Tabularium": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    coins: 2,
+    wood: 1,
+    ore: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Trade Center": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    stone: 1,
+    clay: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Gambling Den": {
-    "free": true,
-    "images": []
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Sepulcher": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Papyrus.webp"
-    ]
+    free: false,
+    stone: 1,
+    glass: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   "Forging Agency": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Embassy": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Papyrus.webp"
-    ]
+    free: false,
+    stone: 1,
+    papyrus: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Papyrus.webp", "/costs-help-images/Cloth.webp"]
   },
   "Torture Chamber": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    coins: 3,
+    ore: 2,
+    glass: 1,
+    images: ["/costs-help-images/Coin-3.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Glass.webp"]
   },
   "Contingent": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    coins: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Cloth.webp"]
   },
   "Brotherhood": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Papyrus.webp"
-    ]
+    free: false,
+    wood: 2,
+    ore: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Cloth.webp"]
   },
   "Opium Distillery": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    wood: 1,
+    glass: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Glass.webp"]
   },
   "Raider Garrison": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    coins: 2,
+    stone: 2,
+    cloth: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Cloth.webp"]
   },
   "Prison": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp"
-    ]
+    free: false,
+    coins: 2,
+    clay: 1,
+    ore: 2,
+    papyrus: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Capitol": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Glass.webp",
-      "/costs-help-images/Papyrus.webp"
-    ]
+    free: false,
+    coins: 2,
+    stone: 2,
+    clay: 2,
+    glass: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Coin-2.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Mint": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Glass.webp",
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    wood: 2,
+    clay: 1,
+    glass: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   "Chamber of Builders": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    wood: 1,
+    clay: 1,
+    glass: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Cenotaph": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    stone: 1,
+    clay: 2,
+    glass: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   "Secret Network": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Papyrus.webp",
-      "/costs-help-images/Cloth.webp"
-    ]
+    free: false,
+    stone: 1,
+    papyrus: 1,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Papyrus.webp"]
   },
   "Slave Market": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Clay.webp",
-      "/costs-help-images/Ore.webp",
-      "/costs-help-images/Glass.webp"
-    ]
+    free: false,
+    wood: 2,
+    ore: 2,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Memorial": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Wood.webp",
-      "/costs-help-images/Stone.webp",
-      "/costs-help-images/Clay.webp"
-    ]
+    free: false,
+    wood: 1,
+    stone: 1,
+    cloth: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Cloth.webp"]
   },
+  // --- LEADERS ---
   "Alexander": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Amytis": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Archimedes": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Aristotle": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Bilkis": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Caesar": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-5.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Cleopatra": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Croesus": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Darius": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Diocletian": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Enheduanna": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Euclid": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-5.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Gorgo": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Hammurabi": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Hannibal": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Hatshepsut": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Hiram": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Hypatia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Imhotep": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Justinian": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Leonidas": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Maecenas": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Midas": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Nebuchadnezzar": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Nefertiti": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Nero": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Nitocris": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Octavia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Pericles": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-6.webp"
-    ]
+    free: false,
+    coins: 6,
+    images: ["/costs-help-images/Coin-6.webp"]
   },
   "Phidias": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Phryne": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Plato": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Praxiteles": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Ptolemy": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-5.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Pythagoras": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-5.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Ramses": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-5.webp"
-    ]
+    free: false,
+    coins: 5,
+    images: ["/costs-help-images/Coin-5.webp"]
   },
   "Sappho": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Solomon": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Telesilla": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Theano": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Tomyris": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 4,
+    images: ["/costs-help-images/Coin-4.webp"]
   },
   "Varro": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Vitruvius": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-1.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Xenophon": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Zenobia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-2.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Agrippina": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 1,
+    images: ["/costs-help-images/Coin-1.webp"]
   },
   "Caligula": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Arsinoe": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Berenice": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    coins: 2,
+    images: ["/costs-help-images/Coin-2.webp"]
   },
   "Cynisca": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Aspasia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    coins: 3,
+    images: ["/costs-help-images/Coin-3.webp"]
   },
   "Cornelia": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Euryptyle": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-3.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Makeda": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   },
   "Aganice": {
-    "free": false,
-    "images": [
-      "/costs-help-images/Coin-4.webp"
-    ]
+    free: false,
+    ageCoins: true,
+    images: ["/costs-help-images/Coin-A.webp"]
   }
 };

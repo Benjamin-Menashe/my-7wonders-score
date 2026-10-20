@@ -148,7 +148,7 @@
       "Stone.webp",
       "Cloth.webp"
     ],
-    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in both neighboring cities.",
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (culture) card in both neighboring cities.",
     "colorTarget": "Blue",
     "rulebookImage": "/effects-help-images/929.jpg",
     "smallIcon": "/cards-help-images/Blue.png",
@@ -1254,7 +1254,7 @@
     "costImages": [
       "Coin-2.webp"
     ],
-    "exactEffect": "Pay 1 fewer resource (your choice) to construct Blue (civilian) cards.",
+    "exactEffect": "Pay 1 fewer resource (your choice) to construct Blue (culture) cards.",
     "rulebookImage": "/leaders-effects-images/std_discount_cards.png",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",
@@ -1394,7 +1394,7 @@
     "costImages": [
       "Coin-4.webp"
     ],
-    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in your City.",
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (culture) card in your City.",
     "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
     "smallIcon": "/cards-help-images/Blue.png",
     "smallIconName": "Blue.png",

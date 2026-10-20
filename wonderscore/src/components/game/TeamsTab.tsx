@@ -106,6 +106,15 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
     });
   };
 
+  const handleSideChange = (side: WonderSide) => {
+    setSaved(false);
+    setState((prev) => ({
+      ...prev,
+      member1: { ...prev.member1, wonderSide: side },
+      member2: { ...prev.member2, wonderSide: side },
+    }));
+  };
+
   const saveGame = async () => {
     if (m1Total === 0 && m2Total === 0) {
       toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
@@ -228,8 +237,8 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
           <span className="text-[9px] font-black opacity-45 uppercase tracking-wider leading-none mb-1">
             Team Name (Optional)
           </span>
-          <div className="flex items-center gap-1.5 bg-white/90 hover:bg-white focus-within:bg-white focus-within:ring-1 focus-within:ring-amber-500/50 border border-stone-300 rounded-md px-2 py-1 shadow-inner transition-all">
-            <Users className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-black/[0.04] hover:bg-black/[0.07] focus-within:bg-black/[0.07] focus-within:ring-1 focus-within:ring-stone-400/60 border border-stone-300/80 rounded-md px-2 py-1 transition-all">
+            <Users className="w-3.5 h-3.5 text-stone-600 shrink-0" />
             <input
               type="text"
               value={state.teamName}
@@ -298,13 +307,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
             member1: { ...p.member1, playerName: name },
           }));
         }}
-        onSideChange={(side) => {
-          setSaved(false);
-          setState((p) => ({
-            ...p,
-            member1: { ...p.member1, wonderSide: side },
-          }));
-        }}
+        onSideChange={handleSideChange}
         onScoreChange={updateMember1Score}
         onBoardChange={(board) => {
           setSaved(false);
@@ -335,13 +338,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
             member2: { ...p.member2, playerName: name },
           }));
         }}
-        onSideChange={(side) => {
-          setSaved(false);
-          setState((p) => ({
-            ...p,
-            member2: { ...p.member2, wonderSide: side },
-          }));
-        }}
+        onSideChange={handleSideChange}
         onScoreChange={updateMember2Score}
         onBoardChange={(board) => {
           setSaved(false);

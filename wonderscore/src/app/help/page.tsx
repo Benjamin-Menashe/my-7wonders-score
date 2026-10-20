@@ -44,11 +44,36 @@ const getNormalizedImageName = (name: string) => {
   return name;
 };
 
+const renderSingleImageItem = (itemStr: string, alt: string, key?: number | string, imgClass = "h-4 sm:h-5 w-auto object-contain shrink-0") => {
+  const trimmed = itemStr.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/") || trimmed.match(/\.(png|webp|jpg|jpeg)$/i)) {
+    const src = trimmed.startsWith("/") ? trimmed : `/cards-help-images/${trimmed}`;
+    return <img key={key} src={src} alt={alt} className={imgClass} />;
+  }
+  const p = getNormalizedImageName(trimmed);
+  return <img key={key} src={`/cards-help-images/${p}.${getImageExt(p)}`} alt={alt} className={imgClass} />;
+};
+
 const renderCardImages = (cardName: string, imgClass = "h-4 sm:h-5 w-auto object-contain shrink-0") => {
-  const imageStr = cardImagesData[cardName];
+  const imageVal = cardImagesData[cardName];
+  if (!imageVal) return null;
+
+  // Handle array of images (up to 5 items side by side)
+  if (Array.isArray(imageVal)) {
+    const active = imageVal.filter(s => s && typeof s === "string" && s.trim());
+    if (active.length === 0) return null;
+    return (
+      <div className="flex items-center gap-1.5 flex-wrap justify-center">
+        {active.map((item, idx) => renderSingleImageItem(item, `${cardName}-${idx}`, idx, imgClass))}
+      </div>
+    );
+  }
+
+  const imageStr = imageVal;
   if (!imageStr || !imageStr.trim()) return null;
   
-  // If it's a direct path or already has an extension
+  // Direct path or extension
   if (imageStr.startsWith("/") || imageStr.match(/\.(png|webp|jpg|jpeg)$/i)) {
     const src = imageStr.startsWith("/") ? imageStr : `/cards-help-images/${imageStr}`;
     return (
@@ -60,31 +85,26 @@ const renderCardImages = (cardName: string, imgClass = "h-4 sm:h-5 w-auto object
   const isComma = imageStr.includes(",");
   
   if (isSlash) {
-    const parts = imageStr.split("/").map(s => getNormalizedImageName(s.trim()));
+    const parts = imageStr.split("/").map(s => s.trim()).filter(Boolean);
     return (
       <div className="flex items-center gap-1">
         {parts.map((p, i) => (
           <div key={i} className="flex items-center gap-1">
-            <img src={`/cards-help-images/${p}.${getImageExt(p)}`} alt={p} className={imgClass} />
+            {renderSingleImageItem(p, p, i, imgClass)}
             {i < parts.length - 1 && <span className="text-[10px] sm:text-xs font-bold text-stone-500/70">/</span>}
           </div>
         ))}
       </div>
     );
   } else if (isComma) {
-    const parts = imageStr.split(",").map(s => getNormalizedImageName(s.trim()));
+    const parts = imageStr.split(",").map(s => s.trim()).filter(Boolean);
     return (
-      <div className="flex items-center gap-1">
-        {parts.map((p, i) => (
-          <img key={i} src={`/cards-help-images/${p}.${getImageExt(p)}`} alt={p} className={imgClass} />
-        ))}
+      <div className="flex items-center gap-1.5 flex-wrap justify-center">
+        {parts.map((p, i) => renderSingleImageItem(p, p, i, imgClass))}
       </div>
     );
   } else {
-    const p = getNormalizedImageName(imageStr.trim());
-    return (
-      <img src={`/cards-help-images/${p}.${getImageExt(p)}`} alt={p} className={imgClass} />
-    );
+    return renderSingleImageItem(imageStr, cardName, undefined, imgClass);
   }
 };
 
