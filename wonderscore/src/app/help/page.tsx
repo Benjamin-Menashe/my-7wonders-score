@@ -13,20 +13,30 @@ import Header from "@/components/layout/Header";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { rulesData } from "@/data/rules";
 import { ageCardsEffects, leaderCardsEffects, wonderStagesEffects, edificesEffects } from "@/data/effects";
-import { baseCards } from "@/data/cards";
+import { baseCards, guildCards, cityCards, leaderCards } from "@/data/cards";
 import { chainsData } from "@/data/chains";
 import { cardImagesData } from "@/data/cardImages";
 import { cardCostsData } from "@/data/cardCosts";
 
 const getImageExt = (name: string) => {
   const normalized = name.toUpperCase();
-  const webps = ["3VP", "4VP", "5VP", "6VP", "7VP", "8VP", "CLAY", "CLOTH", "COMPASS", "GEAR", "GLASS", "ORE", "PAPYRUS", "SHIELD", "STONE", "TABLET", "WOOD"];
+  const webps = [
+    "1VP", "2VP", "3VP", "4VP", "5VP", "6VP", "7VP", "8VP",
+    "CLAY", "CLOTH", "COMPASS", "GEAR", "GLASS", "ORE", "PAPYRUS", "SHIELD", "STONE", "TABLET", "WOOD",
+    "COIN-1", "COIN-2", "COIN-3", "COIN-4", "COIN-5", "COIN-6", "COIN-A"
+  ];
   return webps.includes(normalized) ? "webp" : "png";
 };
 
 const getNormalizedImageName = (name: string) => {
   if (name.toLowerCase().endsWith("vp")) {
     return name.slice(0, -2) + "VP";
+  }
+  if (name.toUpperCase().startsWith("COIN-")) {
+    return "Coin-" + name.slice(5).toUpperCase();
+  }
+  if (name.includes("_")) {
+    return name;
   }
   if (name.length > 0) {
     return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
@@ -36,8 +46,16 @@ const getNormalizedImageName = (name: string) => {
 
 const renderCardImages = (cardName: string, imgClass = "h-4 sm:h-5 w-auto object-contain shrink-0") => {
   const imageStr = cardImagesData[cardName];
-  if (!imageStr) return null;
+  if (!imageStr || !imageStr.trim()) return null;
   
+  // If it's a direct path or already has an extension
+  if (imageStr.startsWith("/") || imageStr.match(/\.(png|webp|jpg|jpeg)$/i)) {
+    const src = imageStr.startsWith("/") ? imageStr : `/cards-help-images/${imageStr}`;
+    return (
+      <img src={src} alt={cardName} className={imgClass} />
+    );
+  }
+
   const isSlash = imageStr.includes("/");
   const isComma = imageStr.includes(",");
   
@@ -109,11 +127,15 @@ export default function HelpPage() {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [effectsSearchQuery, setEffectsSearchQuery] = useState("");
+  const [cardsSearchQuery, setCardsSearchQuery] = useState("");
   const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const effectsInputRef = useRef<HTMLInputElement>(null);
   const [openSubsections, setOpenSubsections] = useState<Record<string, boolean>>({});
   const [openAges, setOpenAges] = useState<Record<number, boolean>>({ 1: true, 2: true, 3: true });
+  const [openCityAges, setOpenCityAges] = useState<Record<number, boolean>>({ 1: true, 2: true, 3: true });
+  const [openGuilds, setOpenGuilds] = useState(true);
+  const [openLeaders, setOpenLeaders] = useState(true);
   const [openCardCosts, setOpenCardCosts] = useState<Record<string, boolean>>({});
   const [mounted, setMounted] = useState(false);
 
@@ -162,6 +184,82 @@ export default function HelpPage() {
       3: activeCards.filter(c => c.age === 3)
     };
   }, [playerCount]);
+
+  const cityCardsByAge = useMemo(() => ({
+    1: cityCards.filter(c => c.age === 1),
+    2: cityCards.filter(c => c.age === 2),
+    3: cityCards.filter(c => c.age === 3)
+  }), []);
+
+  const searchedBaseCardsByAge = useMemo(() => {
+    const q = cardsSearchQuery.trim().toLowerCase();
+    if (!q) return cardsByAge;
+    return {
+      1: cardsByAge[1].filter(c => c.name.toLowerCase().includes(q)),
+      2: cardsByAge[2].filter(c => c.name.toLowerCase().includes(q)),
+      3: cardsByAge[3].filter(c => c.name.toLowerCase().includes(q)),
+    };
+  }, [cardsByAge, cardsSearchQuery]);
+
+  const searchedGuildCards = useMemo(() => {
+    const q = cardsSearchQuery.trim().toLowerCase();
+    if (!q) return guildCards;
+    return guildCards.filter(c => c.name.toLowerCase().includes(q));
+  }, [cardsSearchQuery]);
+
+  const searchedCityCardsByAge = useMemo(() => {
+    const q = cardsSearchQuery.trim().toLowerCase();
+    if (!q) return cityCardsByAge;
+    return {
+      1: cityCardsByAge[1].filter(c => c.name.toLowerCase().includes(q)),
+      2: cityCardsByAge[2].filter(c => c.name.toLowerCase().includes(q)),
+      3: cityCardsByAge[3].filter(c => c.name.toLowerCase().includes(q)),
+    };
+  }, [cityCardsByAge, cardsSearchQuery]);
+
+  const cardListLeaders = useMemo(() => {
+    const q = cardsSearchQuery.trim().toLowerCase();
+    if (!q) return leaderCards;
+    return leaderCards.filter(c => c.name.toLowerCase().includes(q));
+  }, [cardsSearchQuery]);
+
+  const totalCardsMatches = useMemo(() => {
+    if (!cardsSearchQuery.trim()) return null;
+    return (
+      searchedBaseCardsByAge[1].length +
+      searchedBaseCardsByAge[2].length +
+      searchedBaseCardsByAge[3].length +
+      searchedGuildCards.length +
+      searchedCityCardsByAge[1].length +
+      searchedCityCardsByAge[2].length +
+      searchedCityCardsByAge[3].length +
+      cardListLeaders.length
+    );
+  }, [searchedBaseCardsByAge, searchedGuildCards, searchedCityCardsByAge, cardListLeaders, cardsSearchQuery]);
+
+  const jumpToCardsSection = (id: string) => {
+    if (id === "cards-base-ages") {
+      setOpenAges({ 1: true, 2: true, 3: true });
+    } else if (id === "cards-guilds") {
+      setOpenGuilds(true);
+    } else if (id === "cards-cities") {
+      setOpenCityAges({ 1: true, 2: true, 3: true });
+    } else if (id === "cards-leaders") {
+      setOpenLeaders(true);
+    }
+    setTimeout(() => {
+      scrollToSection(id);
+    }, 50);
+  };
+
+  useEffect(() => {
+    if (cardsSearchQuery.trim()) {
+      setOpenAges({ 1: true, 2: true, 3: true });
+      setOpenGuilds(true);
+      setOpenCityAges({ 1: true, 2: true, 3: true });
+      setOpenLeaders(true);
+    }
+  }, [cardsSearchQuery]);
 
   const baseRules = rulesData.find(r => r.id === "base")!;
   const leadersRules = rulesData.find(r => r.id === "leaders")!;
@@ -310,7 +408,8 @@ export default function HelpPage() {
       case "green": return "bg-green-200 border-green-300 text-green-900 shadow-sm";
       case "red": return "bg-red-200 border-red-300 text-red-900 shadow-sm";
       case "purple": return "bg-purple-200 border-purple-300 text-purple-900 shadow-sm";
-      case "black": return "bg-gray-900 border-gray-950 text-white shadow-sm";
+      case "black": return "bg-slate-900 border-slate-700 text-slate-100 shadow-sm";
+      case "leader": return "bg-[#F7F5EE] border-[#E0DBCF] text-[#2D2A26] shadow-sm";
       default: return "bg-stone-50 border-stone-200 text-stone-600 shadow-sm";
     }
   };
@@ -325,6 +424,7 @@ export default function HelpPage() {
       case "red": return "bg-red-200 text-red-900";
       case "purple": return "bg-purple-200 text-purple-900";
       case "black": return "bg-gray-900 text-white";
+      case "leader": return "bg-[#F7F5EE] text-[#2D2A26]";
       default: return "bg-stone-50 text-stone-600";
     }
   };
@@ -339,6 +439,7 @@ export default function HelpPage() {
       case "red": return "#FECACA";
       case "purple": return "#E9D5FF";
       case "black": return "#111827";
+      case "leader": return "#F7F5EE";
       default: return "transparent";
     }
   };
@@ -353,6 +454,7 @@ export default function HelpPage() {
       case "red": return "text-red-900";
       case "purple": return "text-purple-900";
       case "black": return "text-white";
+      case "leader": return "text-[#2D2A26]";
       default: return "text-stone-600";
     }
   };
@@ -919,7 +1021,7 @@ export default function HelpPage() {
             </div>
 
             {/* No Results Empty State */}
-            {filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0 && filteredEdifices.length === 0 && (
+            {filteredAgeCards.length === 0 && cardListLeaders.length === 0 && filteredWonderStages.length === 0 && filteredEdifices.length === 0 && (
               <Card className="border-stone-200 shadow-md bg-white p-8 text-center max-w-md mx-auto my-6">
                 <HelpCircle className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-stone-850 mb-1">No matching effects found</h3>
@@ -1114,8 +1216,83 @@ export default function HelpPage() {
               </div>
             </div>
 
+            {/* Search and Jump-To Bar */}
+            <div className="bg-white/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              {/* Search input */}
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Search cards by name... (e.g. Baths, Workers Guild, Militia, Alexander)"
+                  value={cardsSearchQuery}
+                  onChange={(e) => setCardsSearchQuery(e.target.value)}
+                  className="w-full bg-stone-50 border border-stone-200 rounded-xl py-2 pl-9 pr-8 text-sm text-stone-850 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all font-medium"
+                />
+                {cardsSearchQuery && (
+                  <button
+                    onClick={() => setCardsSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-400 hover:text-stone-600 bg-stone-200/70 hover:bg-stone-300 rounded-full w-4 h-4 flex items-center justify-center transition-colors"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              {/* Jump-To Buttons */}
+              <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider mr-1 hidden sm:inline">Jump to:</span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => jumpToCardsSection("cards-base-ages")}
+                  className="text-xs h-8 px-2.5 font-semibold text-stone-700 bg-stone-50 hover:bg-stone-100 border-stone-200 shadow-sm"
+                >
+                  Age Cards
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => jumpToCardsSection("cards-guilds")}
+                  className="text-xs h-8 px-2.5 font-semibold text-purple-700 bg-purple-50/60 hover:bg-purple-100 border-purple-200 shadow-sm"
+                >
+                  Guilds
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => jumpToCardsSection("cards-cities")}
+                  className="text-xs h-8 px-2.5 font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border-slate-300 shadow-sm"
+                >
+                  Cities
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => jumpToCardsSection("cards-leaders")}
+                  className="text-xs h-8 px-2.5 font-semibold text-[#2D2A26] bg-[#F7F5EE] hover:bg-[#EFECE3] border-[#E0DBCF] shadow-sm"
+                >
+                  Leaders
+                </Button>
+              </div>
+            </div>
+
+            {/* Search Match Summary when searching */}
+            {cardsSearchQuery.trim() && (
+              <div className="flex items-center justify-between px-3.5 py-2 bg-amber-50/80 border border-amber-200 rounded-lg text-xs text-amber-900 font-medium">
+                <span>
+                  Found <strong>{totalCardsMatches}</strong> card{totalCardsMatches === 1 ? '' : 's'} matching &ldquo;{cardsSearchQuery}&rdquo;
+                </span>
+                <button
+                  onClick={() => setCardsSearchQuery("")}
+                  className="text-amber-800 underline hover:text-amber-950 font-bold ml-2 cursor-pointer"
+                >
+                  Clear filter
+                </button>
+              </div>
+            )}
+
             {/* Three Separate Boxes for Ages */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            <div id="cards-base-ages" className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start scroll-mt-24">
               {[1, 2, 3].map(age => (
                 <Card key={age} className="border-stone-200 shadow-md bg-white/90 backdrop-blur-sm overflow-hidden flex flex-col">
                   <Collapsible open={openAges[age]} onOpenChange={() => setOpenAges(prev => ({ ...prev, [age]: !prev[age] }))}>
@@ -1136,7 +1313,9 @@ export default function HelpPage() {
                       {/* Body: Card list */}
                       <CardContent className="p-4">
                         <ul className="space-y-2">
-                          {cardsByAge[age as 1|2|3].map((card, idx) => {
+                          {searchedBaseCardsByAge[age as 1|2|3].length === 0 ? (
+                            <li className="text-xs text-stone-400 italic text-center py-4">No cards in Age {age === 1 ? 'I' : age === 2 ? 'II' : 'III'} matching &ldquo;{cardsSearchQuery}&rdquo;</li>
+                          ) : searchedBaseCardsByAge[age as 1|2|3].map((card, idx) => {
                             const cardKey = `${card.name}-${age}`;
                             const cost = cardCostsData[card.name];
                             const isOpen = !!openCardCosts[cardKey];
@@ -1152,7 +1331,7 @@ export default function HelpPage() {
                                     isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
                                   }`}
                                 >
-                                  <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{card.name}</span>
+                                  <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
                                   <div className="flex flex-1 justify-center items-center">
                                     {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
                                   </div>
@@ -1201,6 +1380,275 @@ export default function HelpPage() {
                   </Collapsible>
                 </Card>
               ))}
+            </div>
+
+            {/* Guild Cards Section (Age III) */}
+            <div id="cards-guilds" className="mt-8 space-y-4 scroll-mt-24">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 rounded-full bg-purple-600 inline-block shadow-sm"></span>
+                  Guild Cards (Age III)
+                </h3>
+                <span className="text-xs font-semibold px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-full">
+                  15 Guilds
+                </span>
+              </div>
+
+              <Card className="border-stone-200 shadow-md bg-white/90 backdrop-blur-sm overflow-hidden flex flex-col">
+                <Collapsible open={openGuilds} onOpenChange={setOpenGuilds}>
+                  <CollapsibleTrigger className="w-full">
+                    <div className="py-3 px-4 font-black flex items-center justify-between border-b shadow-sm transition-all duration-200 cursor-pointer select-none bg-gradient-to-r from-[#6B21A8] via-[#8B5CF6] to-[#6B21A8] text-white border-[#581C87] hover:brightness-105">
+                      <span className="flex-1 text-center font-black tracking-wide">AGE III GUILDS</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform shrink-0 duration-200 ${openGuilds ? 'rotate-180' : ''}`} />
+                    </div>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="transition-all duration-300 ease-in-out">
+                    <CardContent className="p-4">
+                      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        {searchedGuildCards.length === 0 ? (
+                        <li className="col-span-full text-xs text-stone-400 italic text-center py-4">No Guild cards matching &ldquo;{cardsSearchQuery}&rdquo;</li>
+                      ) : searchedGuildCards.map((card, idx) => {
+                          const cardKey = `guild-${card.name}`;
+                          const cost = cardCostsData[card.name];
+                          const isOpen = !!openCardCosts[cardKey];
+                          const isClickable = Boolean(cost);
+
+                          return (
+                            <li key={idx} className="flex flex-col">
+                              <div
+                                onClick={() => isClickable && toggleCardCost(cardKey)}
+                                className={`flex items-center px-4 py-2 border shadow-sm transition-all select-none ${
+                                  isClickable ? "cursor-pointer hover:brightness-95" : ""
+                                } ${getTypeColor(card.type)} ${
+                                  isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
+                                }`}
+                              >
+                                <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                <div className="flex flex-1 justify-center items-center">
+                                  {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
+                                </div>
+                              </div>
+
+                              {/* Connected Cost Bar */}
+                              {isOpen && cost && (
+                                <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    {cost.free ? (
+                                      <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                        FREE
+                                      </span>
+                                    ) : cost.images && cost.images.length > 0 ? (
+                                      <div className="flex items-center gap-1.5 flex-wrap">
+                                        {cost.images.map((imgSrc, imgIdx) => (
+                                          <div key={imgIdx} className="relative w-6 h-6 shrink-0 drop-shadow-sm">
+                                            <Image
+                                              src={imgSrc}
+                                              alt="Cost icon"
+                                              fill
+                                              className="object-contain"
+                                              unoptimized
+                                            />
+                                          </div>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      <span className="text-[11px] text-stone-400 italic">Free</span>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </CardContent>
+                  </CollapsibleContent>
+                </Collapsible>
+              </Card>
+            </div>
+
+            {/* City Cards Section (Ages I, II, III) */}
+            <div id="cards-cities" className="mt-8 space-y-4 scroll-mt-24">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 rounded-full bg-slate-900 inline-block shadow-sm"></span>
+                  City Cards (Cities Expansion)
+                </h3>
+                <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-800 border border-slate-300 rounded-full">
+                  42 Cards (14 per Age)
+                </span>
+              </div>
+
+              {/* Three Separate Boxes for City Ages */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                {([1, 2, 3] as const).map(age => (
+                  <Card key={age} className="border-stone-200 shadow-md bg-white/90 backdrop-blur-sm overflow-hidden flex flex-col">
+                    <Collapsible open={openCityAges[age]} onOpenChange={() => setOpenCityAges(prev => ({ ...prev, [age]: !prev[age] }))}>
+                      <CollapsibleTrigger className="w-full">
+                        <div className={`py-3 px-4 font-black flex items-center justify-between border-b shadow-sm transition-all duration-200 cursor-pointer select-none ${
+                          age === 1 
+                            ? 'bg-gradient-to-r from-slate-950 via-slate-800 to-slate-950 text-amber-200 border-slate-700 hover:brightness-110' 
+                            : age === 2 
+                            ? 'bg-gradient-to-r from-slate-950 via-slate-800 to-slate-950 text-slate-200 border-slate-700 hover:brightness-110' 
+                            : 'bg-gradient-to-r from-slate-950 via-slate-800 to-slate-950 text-amber-400 border-slate-700 hover:brightness-110'
+                        }`}>
+                          <span className="flex-1 text-center font-black tracking-wide">CITIES — AGE {age === 1 ? 'I' : age === 2 ? 'II' : 'III'}</span>
+                          <ChevronDown className={`w-4 h-4 transition-transform shrink-0 duration-200 ${openCityAges[age] ? 'rotate-180' : ''}`} />
+                        </div>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent className="transition-all duration-300 ease-in-out">
+                        <CardContent className="p-4">
+                          <ul className="space-y-2">
+                            {searchedCityCardsByAge[age].length === 0 ? (
+                                <li className="text-xs text-stone-400 italic text-center py-4">No City cards in Age {age === 1 ? 'I' : age === 2 ? 'II' : 'III'} matching &ldquo;{cardsSearchQuery}&rdquo;</li>
+                              ) : searchedCityCardsByAge[age].map((card, idx) => {
+                              const cardKey = `city-${card.name}-${age}`;
+                              const cost = cardCostsData[card.name];
+                              const isOpen = !!openCardCosts[cardKey];
+                              const isClickable = Boolean(cost);
+
+                              return (
+                                <li key={idx} className="flex flex-col">
+                                  <div
+                                    onClick={() => isClickable && toggleCardCost(cardKey)}
+                                    className={`flex items-center px-4 py-2 border shadow-sm transition-all select-none ${
+                                      isClickable ? "cursor-pointer hover:brightness-110" : ""
+                                    } ${getTypeColor(card.type)} ${
+                                      isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
+                                    }`}
+                                  >
+                                    <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                    <div className="flex flex-1 justify-center items-center">
+                                      {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
+                                    </div>
+                                  </div>
+
+                                  {/* Connected Cost Bar */}
+                                  {isOpen && cost && (
+                                    <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                      <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                      <div className="flex items-center gap-1.5 flex-wrap">
+                                        {cost.free ? (
+                                          <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                            FREE
+                                          </span>
+                                        ) : cost.images && cost.images.length > 0 ? (
+                                          <div className="flex items-center gap-1.5 flex-wrap">
+                                            {cost.images.map((imgSrc, imgIdx) => (
+                                              <div key={imgIdx} className="relative w-6 h-6 shrink-0 drop-shadow-sm">
+                                                <Image
+                                                  src={imgSrc}
+                                                  alt="Cost icon"
+                                                  fill
+                                                  className="object-contain"
+                                                  unoptimized
+                                                />
+                                              </div>
+                                            ))}
+                                          </div>
+                                        ) : (
+                                          <span className="text-[11px] text-stone-400 italic">Free</span>
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </CardContent>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Leader Cards Section */}
+            <div id="cards-leaders" className="mt-8 space-y-4 scroll-mt-24">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#E5E0D0] border border-stone-300 inline-block shadow-sm"></span>
+                  Leader Cards (Leaders Expansion)
+                </h3>
+                <span className="text-xs font-semibold px-2.5 py-1 bg-[#F7F5EE] text-[#2D2A26] border border-[#E0DBCF] rounded-full">
+                  55 Leaders
+                </span>
+              </div>
+
+              <Card className="border-stone-200 shadow-md bg-white/90 backdrop-blur-sm overflow-hidden flex flex-col">
+                <Collapsible open={openLeaders} onOpenChange={setOpenLeaders}>
+                  <CollapsibleTrigger className="w-full">
+                    <div className="py-3 px-4 font-black flex items-center justify-between border-b shadow-sm transition-all duration-200 cursor-pointer select-none bg-gradient-to-r from-[#EDEAE1] via-[#F7F5EE] to-[#EDEAE1] text-[#2D2A26] border-[#DDD8C9] hover:brightness-95">
+                      <span className="flex-1 text-center font-black tracking-wide">LEADERS</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform shrink-0 duration-200 ${openLeaders ? 'rotate-180' : ''}`} />
+                    </div>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="transition-all duration-300 ease-in-out">
+                    <CardContent className="p-4">
+                      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        {cardListLeaders.length === 0 ? (
+                        <li className="col-span-full text-xs text-stone-400 italic text-center py-4">No Leader cards matching &ldquo;{cardsSearchQuery}&rdquo;</li>
+                      ) : cardListLeaders.map((card, idx) => {
+                          const cardKey = `leader-${card.name}`;
+                          const cost = cardCostsData[card.name];
+                          const isOpen = !!openCardCosts[cardKey];
+                          const isClickable = Boolean(cost);
+
+                          return (
+                            <li key={idx} className="flex flex-col">
+                              <div
+                                onClick={() => isClickable && toggleCardCost(cardKey)}
+                                className={`flex items-center px-4 py-2 border shadow-sm transition-all select-none ${
+                                  isClickable ? "cursor-pointer hover:brightness-95" : ""
+                                } ${getTypeColor(card.type)} ${
+                                  isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
+                                }`}
+                              >
+                                <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                <div className="flex flex-1 justify-center items-center">
+                                  {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
+                                </div>
+                              </div>
+
+                              {/* Connected Cost Bar */}
+                              {isOpen && cost && (
+                                <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    {cost.free ? (
+                                      <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                        FREE
+                                      </span>
+                                    ) : cost.images && cost.images.length > 0 ? (
+                                      <div className="flex items-center gap-1.5 flex-wrap">
+                                        {cost.images.map((imgSrc, imgIdx) => (
+                                          <div key={imgIdx} className="relative w-6 h-6 shrink-0 drop-shadow-sm">
+                                            <Image
+                                              src={imgSrc}
+                                              alt="Cost icon"
+                                              fill
+                                              className="object-contain"
+                                              unoptimized
+                                            />
+                                          </div>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      <span className="text-[11px] text-stone-400 italic">Free</span>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </CardContent>
+                  </CollapsibleContent>
+                </Collapsible>
+              </Card>
             </div>
           </TabsContent>
 

@@ -1,0 +1,723 @@
+{
+  "Aganice": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_aganice.png",
+    "smallIconName": "effect_aganice.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Makeda": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_makeda.png",
+    "smallIconName": "effect_makeda.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Cynisca": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_cynisca.png",
+    "smallIconName": "effect_cynisca.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Berenice": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_berenice.png",
+    "smallIconName": "effect_berenice.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Caligula": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_caligula.png",
+    "smallIconName": "effect_caligula.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Agrippina": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_agrippina.png",
+    "smallIconName": "effect_agrippina.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Xenophon": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_xenophon.png",
+    "smallIconName": "effect_xenophon.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Vitruvius": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_vitruvius.png",
+    "smallIconName": "effect_vitruvius.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Tomyris": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_tomyris.png",
+    "smallIconName": "effect_tomyris.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Telesilla": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_telesilla.png",
+    "smallIconName": "effect_telesilla.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Solomon": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_solomon.png",
+    "smallIconName": "effect_solomon.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Ramses": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_ramses.png",
+    "smallIconName": "effect_ramses.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Octavia": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_octavia.png",
+    "smallIconName": "effect_octavia.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Nitocris": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_nitocris.png",
+    "smallIconName": "effect_nitocris.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Nero": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_nero.png",
+    "smallIconName": "effect_nero.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Midas": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_midas.png",
+    "smallIconName": "effect_midas.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Maecenas": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_maecenas.png",
+    "smallIconName": "effect_maecenas.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Imhotep": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_imhotep.png",
+    "smallIconName": "effect_imhotep.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Hatshepsut": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_hatshepsut.png",
+    "smallIconName": "effect_hatshepsut.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Gorgo": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_gorgo.png",
+    "smallIconName": "effect_gorgo.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Enheduanna": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_enheduanna.png",
+    "smallIconName": "effect_enheduanna.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Diocletian": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_diocletian.png",
+    "smallIconName": "effect_diocletian.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Bilkis": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_bilkis.png",
+    "smallIconName": "effect_bilkis.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Aristotle": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_aristotle.png",
+    "smallIconName": "effect_aristotle.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Amytis": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_amytis.png",
+    "smallIconName": "effect_amytis.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Alexander": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_alexander.png",
+    "smallIconName": "effect_alexander.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Memorial": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_memorial.png",
+    "smallIconName": "effect_memorial.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Slave Market": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_slave_market.png",
+    "smallIconName": "effect_slave_market.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Cenotaph": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_cenotaph.png",
+    "smallIconName": "effect_cenotaph.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Chamber of Builders": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_chamber_of_builders.png",
+    "smallIconName": "effect_chamber_of_builders.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Torture Chamber": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_torture_chamber.png",
+    "smallIconName": "effect_torture_chamber.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Sepulcher": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_sepulcher.png",
+    "smallIconName": "effect_sepulcher.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Architect Firm": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_architect_firm.png",
+    "smallIconName": "effect_architect_firm.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Black Market": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_black_market.png",
+    "smallIconName": "effect_black_market.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Secret Warehouse": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_secret_warehouse.png",
+    "smallIconName": "effect_secret_warehouse.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Smuggler's Cache": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_smugglers_cache.png",
+    "smallIconName": "effect_smugglers_cache.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Mourners Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_mourners_guild.png",
+    "smallIconName": "effect_mourners_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Gamers Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_gamers_guild.png",
+    "smallIconName": "effect_gamers_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Decorators Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_decorators_guild.png",
+    "smallIconName": "effect_decorators_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Builders Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_builders_guild.png",
+    "smallIconName": "effect_builders_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Scientists Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_scientists_guild.png",
+    "smallIconName": "effect_scientists_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Shipowners Guild": {
+    "type": "tile",
+    "smallIcon": "/cards-help-images/effect_shipowners_guild.png",
+    "smallIconName": "effect_shipowners_guild.png",
+    "status": "ready",
+    "isWhiteBg": true
+  },
+  "Forging Agency": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Band of Spies": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Pigeonhole": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Residence": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Militia": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Workers Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Craftsmens Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Traders Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Philosophers Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Spies Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Magistrates Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Architects Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Shadow Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Forgers Guild": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Hideout": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Opium Stash": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Raider Camp": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Cells": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "West Clandestine Wharf": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "East Clandestine Wharf": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "City Gates": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Customs": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Dive": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Consulate": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Mercenaries": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Lair": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Opium Den": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Raider Fort": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Guardhouse": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Trade Center": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Gambling Den": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Embassy": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Contingent": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Brotherhood": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Opium Distillery": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Raider Garrison": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Prison": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Mint": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Secret Network": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Archimedes": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Caesar": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Darius": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Hammurabi": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Hannibal": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Hiram": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Hypatia": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Justinian": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Leonidas": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Nebuchadnezzar": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Pericles": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Phidias": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Phryne": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Plato": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Praxiteles": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Sappho": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Theano": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Varro": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Arsinoe": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Aspasia": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Euryptyle": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  },
+  "Cornelia": {
+    "type": "no_image",
+    "smallIcon": null,
+    "smallIconName": "None",
+    "status": "needs_icon",
+    "isWhiteBg": false
+  }
+}

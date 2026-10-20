@@ -1,0 +1,1838 @@
+[
+  {
+    "name": "Workers Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "ore": 1,
+      "clay": 2,
+      "stone": 1,
+      "wood": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "1 Ore, 2 Clay, 1 Stone, 1 Wood",
+    "costImages": [
+      "Ore.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Stone.webp",
+      "Wood.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Brown (raw material) card in both neighboring cities.",
+    "colorTarget": "Brown",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Brown.png",
+    "smallIconName": "Brown.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Craftsmens Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "ore": 2,
+      "stone": 2,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Ore, 2 Stone",
+    "costImages": [
+      "Ore.webp",
+      "Ore.webp",
+      "Stone.webp",
+      "Stone.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 VP for each Grey (manufactured good) card in both neighboring cities.",
+    "colorTarget": "Grey",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Gray.png",
+    "smallIconName": "Gray.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Traders Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "cloth": 1,
+      "papyrus": 1,
+      "glass": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "1 Cloth, 1 Papyrus, 1 Glass",
+    "costImages": [
+      "Cloth.webp",
+      "Papyrus.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Yellow (commercial) card in both neighboring cities.",
+    "colorTarget": "Yellow",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Yellow.png",
+    "smallIconName": "Yellow.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Philosophers Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "clay": 3,
+      "cloth": 1,
+      "papyrus": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "3 Clay, 1 Cloth, 1 Papyrus",
+    "costImages": [
+      "Clay.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Cloth.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Green (scientific) card in both neighboring cities.",
+    "colorTarget": "Green",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Green.png",
+    "smallIconName": "Green.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Spies Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "clay": 3,
+      "glass": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "3 Clay, 1 Glass",
+    "costImages": [
+      "Clay.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Red (military) card in both neighboring cities.",
+    "colorTarget": "Red",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Red.png",
+    "smallIconName": "Red.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Magistrates Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "wood": 3,
+      "stone": 1,
+      "cloth": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "3 Wood, 1 Stone, 1 Cloth",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Wood.webp",
+      "Stone.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in both neighboring cities.",
+    "colorTarget": "Blue",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Blue.png",
+    "smallIconName": "Blue.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Architects Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "clay": 3,
+      "cloth": 1,
+      "papyrus": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "3 Clay, 1 Cloth, 1 Papyrus",
+    "costImages": [
+      "Clay.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Cloth.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 3 VP for each Purple (Guild) card in both neighboring cities.",
+    "colorTarget": "Purple",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Purple.png",
+    "smallIconName": "Purple.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Shadow Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "stone": 2,
+      "wood": 1,
+      "cloth": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Stone, 1 Wood, 1 Cloth",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Wood.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP (or 2 VP in some sets) for each Black (City) card in both neighboring cities.",
+    "colorTarget": "Black",
+    "rulebookImage": "/effects-help-images/929.jpg",
+    "smallIcon": "/cards-help-images/Black.png",
+    "smallIconName": "Black.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Shipowners Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "wood": 3,
+      "glass": 1,
+      "papyrus": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "3 Wood, 1 Glass, 1 Papyrus",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Wood.webp",
+      "Glass.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Brown, Grey, and Purple card in your own city (including this card).",
+    "colorTarget": "Brown, Grey, Purple",
+    "rulebookImage": "/effects-help-images/52.jpeg",
+    "smallIcon": "/cards-help-images/Brown.png",
+    "smallIconName": "Brown.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Scientists Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "wood": 2,
+      "ore": 2,
+      "papyrus": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Wood, 2 Ore, 1 Papyrus",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Ore.webp",
+      "Ore.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 scientific wildcard symbol (Compass, Gear, or Tablet of your choice).",
+    "colorTarget": "Science Wildcard",
+    "rulebookImage": "/effects-help-images/21.jpeg",
+    "smallIcon": "/cards-help-images/Any_Science.png",
+    "smallIconName": "Any_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Builders Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "stone": 2,
+      "clay": 2,
+      "glass": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Stone, 2 Clay, 1 Glass",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Wonder stage constructed in your city and neighboring cities.",
+    "colorTarget": "Wonder Stages",
+    "rulebookImage": "/effects-help-images/50.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Decorators Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "wood": 2,
+      "stone": 1,
+      "papyrus": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Wood, 1 Stone, 1 Papyrus",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Stone.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 7 VP only if all stages of your Wonder are completed.",
+    "colorTarget": "Completed Wonder",
+    "rulebookImage": "/effects-help-images/57.jpeg",
+    "smallIcon": "/cards-help-images/7VP.webp",
+    "smallIconName": "7VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Forgers Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "ore": 2,
+      "clay": 1,
+      "cloth": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Ore, 1 Clay, 1 Cloth",
+    "costImages": [
+      "Ore.webp",
+      "Ore.webp",
+      "Clay.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "Once constructed, all other players lose 3 Coins. At the end of the game, gain 3 VP.",
+    "colorTarget": "Taxation + VP",
+    "rulebookImage": "/effects-help-images/80.png",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Gamers Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "ore": 1,
+      "wood": 1,
+      "stone": 1,
+      "clay": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "1 Ore, 1 Wood, 1 Stone, 1 Clay",
+    "costImages": [
+      "Ore.webp",
+      "Wood.webp",
+      "Stone.webp",
+      "Clay.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for every 3 Coins in your neighbors' treasure (max 10 VP).",
+    "colorTarget": "Neighbors' Coins",
+    "rulebookImage": "/effects-help-images/62.png",
+    "smallIcon": "/cards-help-images/Coin-3.webp",
+    "smallIconName": "Coin-3.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Mourners Guild",
+    "category": "Guild",
+    "age": 3,
+    "cost": {
+      "clay": 2,
+      "wood": 2,
+      "glass": 1,
+      "coins": 0,
+      "free": false
+    },
+    "costText": "2 Clay, 2 Wood, 1 Glass",
+    "costImages": [
+      "Clay.webp",
+      "Clay.webp",
+      "Wood.webp",
+      "Wood.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Military Defeat (or Victory) token in both neighboring cities.",
+    "colorTarget": "Military Tokens",
+    "rulebookImage": "/effects-help-images/63.png",
+    "smallIcon": "/cards-help-images/Defeat_Token.png",
+    "smallIconName": "Defeat_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Residence",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 1 VP.",
+    "rulebookImage": "/effects-help-images/106.jpeg",
+    "smallIcon": "/cards-help-images/Dove.png",
+    "smallIconName": "Dove.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Pigeonhole",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
+    "rulebookImage": "/effects-help-images/128.jpeg",
+    "smallIcon": "/cards-help-images/Spy_Science.png",
+    "smallIconName": "Spy_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Militia",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Immediately gain 2 Military Shields.",
+    "rulebookImage": "/effects-help-images/47.jpeg",
+    "smallIcon": "/cards-help-images/Shield.webp",
+    "smallIconName": "Shield.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hideout",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "All other players immediately lose 1 Coin. At the end of the game, gain 1 VP.",
+    "rulebookImage": "/effects-help-images/80.png",
+    "smallIcon": "/cards-help-images/2VP.webp",
+    "smallIconName": "2VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Opium Stash",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Immediately take 3 Coins from the reserve. All other players immediately lose 1 Coin.",
+    "rulebookImage": "/effects-help-images/22.jpeg",
+    "smallIcon": "/cards-help-images/Coin-3.webp",
+    "smallIconName": "Coin-3.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Raider Camp",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "Immediately take a 1-strength Military Victory token. Each neighbor takes a -1 Debt token.",
+    "rulebookImage": "/effects-help-images/94.jpeg",
+    "smallIcon": "/cards-help-images/1VP.webp",
+    "smallIconName": "1VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Cells",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "At the end of the game, gain 1 VP for each 1-value Military Victory token you have.",
+    "rulebookImage": "/effects-help-images/9135.jpg",
+    "smallIcon": "/cards-help-images/1VP.webp",
+    "smallIconName": "1VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Smuggler's Cache",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Pay 1 Coin less each time you buy the starting resource from your neighbors' Wonder boards.",
+    "rulebookImage": "/effects-help-images/147.jpeg",
+    "smallIcon": "/cards-help-images/Market.png",
+    "smallIconName": "Market.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "West Clandestine Wharf",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Once per turn, pay 1 Coin less for a resource bought from the neighbor on your left.",
+    "rulebookImage": "/effects-help-images/9150.jpg",
+    "smallIcon": "/cards-help-images/West.png",
+    "smallIconName": "West.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "East Clandestine Wharf",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Once per turn, pay 1 Coin less for a resource bought from the neighbor on your right.",
+    "rulebookImage": "/effects-help-images/9150.jpg",
+    "smallIcon": "/cards-help-images/East.png",
+    "smallIconName": "East.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Secret Warehouse",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Once per turn, produce one extra resource of a type you already produce (Brown/Grey/Board).",
+    "rulebookImage": "/effects-help-images/141.jpeg",
+    "smallIcon": "/cards-help-images/Car.png",
+    "smallIconName": "Car.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "City Gates",
+    "category": "City Card",
+    "age": 1,
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 4 VP (or 2 VP in 2nd ed).",
+    "rulebookImage": "/effects-help-images/46.jpeg",
+    "smallIcon": "/cards-help-images/4VP.webp",
+    "smallIconName": "4VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Customs",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "Gain 4 Coins and 1 VP. All other players immediately gain 1 Coin from the reserve.",
+    "rulebookImage": "/effects-help-images/68.jpeg",
+    "smallIcon": "/cards-help-images/Yellow.png",
+    "smallIconName": "Yellow.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Dive",
+    "category": "City Card",
+    "age": 1,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "Immediately gain 2 Coins from the reserve. Both neighbors each gain 1 Coin from the reserve.",
+    "rulebookImage": "/effects-help-images/997.jpg",
+    "smallIcon": "/cards-help-images/Black.png",
+    "smallIconName": "Black.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Consulate",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Wood",
+    "costImages": [
+      "Wood.webp"
+    ],
+    "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 2 VP.",
+    "rulebookImage": "/effects-help-images/106.jpeg",
+    "smallIcon": "/cards-help-images/Dove.png",
+    "smallIconName": "Dove.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Band of Spies",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Clay, 1 Glass",
+    "costImages": [
+      "Clay.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
+    "rulebookImage": "/effects-help-images/128.jpeg",
+    "smallIcon": "/cards-help-images/Spy_Science.png",
+    "smallIconName": "Spy_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Mercenaries",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Ore, 1 Wood",
+    "costImages": [
+      "Ore.webp",
+      "Wood.webp"
+    ],
+    "exactEffect": "Immediately gain 3 Military Shields.",
+    "rulebookImage": "/effects-help-images/47.jpeg",
+    "smallIcon": "/cards-help-images/Shield.webp",
+    "smallIconName": "Shield.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Lair",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Clay, 1 Wood",
+    "costImages": [
+      "Clay.webp",
+      "Wood.webp"
+    ],
+    "exactEffect": "All other players immediately lose 2 Coins. At the end of the game, gain 2 VP.",
+    "rulebookImage": "/effects-help-images/80.png",
+    "smallIcon": "/cards-help-images/Coin-2.webp",
+    "smallIconName": "Coin-2.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Opium Den",
+    "category": "City Card",
+    "age": 2,
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Immediately take 6 Coins from the reserve. All other players immediately lose 2 Coins.",
+    "rulebookImage": "/effects-help-images/22.jpeg",
+    "smallIcon": "/cards-help-images/Coin-6.webp",
+    "smallIconName": "Coin-6.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Raider Fort",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Stone, 1 Ore",
+    "costImages": [
+      "Stone.webp",
+      "Ore.webp"
+    ],
+    "exactEffect": "Immediately take a 3-strength Military Victory token. Each neighbor takes a -1 Debt token.",
+    "rulebookImage": "/effects-help-images/94.jpeg",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Guardhouse",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Stone",
+    "costImages": [
+      "Stone.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each 3-value Military Victory token you have.",
+    "rulebookImage": "/effects-help-images/9135.jpg",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Black Market",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Ore, 1 Cloth",
+    "costImages": [
+      "Ore.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "Once per turn, produce one resource of a type you do NOT produce with your Brown/Grey/Board.",
+    "rulebookImage": "/effects-help-images/144.jpeg",
+    "smallIcon": "/cards-help-images/Forum.png",
+    "smallIconName": "Forum.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Architect Firm",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Stone, 1 Clay, 1 Papyrus",
+    "costImages": [
+      "Stone.webp",
+      "Clay.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "You no longer pay resource costs for Wonder stages (still pay coins). Gain 2 VP.",
+    "rulebookImage": "/effects-help-images/162.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Tabularium",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Wood, 1 Glass",
+    "costImages": [
+      "Wood.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 6 VP.",
+    "rulebookImage": "/effects-help-images/46.jpeg",
+    "smallIcon": "/cards-help-images/6VP.webp",
+    "smallIconName": "6VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Trade Center",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Cloth",
+    "costImages": [
+      "Cloth.webp"
+    ],
+    "exactEffect": "Gain 7 Coins and 2 VP. All other players immediately gain 2 Coins from the reserve.",
+    "rulebookImage": "/effects-help-images/68.jpeg",
+    "smallIcon": "/cards-help-images/Yellow.png",
+    "smallIconName": "Yellow.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Gambling Den",
+    "category": "City Card",
+    "age": 2,
+    "costText": "Free",
+    "costImages": [],
+    "free": true,
+    "exactEffect": "Immediately gain 4 Coins from the reserve. Both neighbors each gain 2 Coins from the reserve.",
+    "rulebookImage": "/effects-help-images/997.jpg",
+    "smallIcon": "/cards-help-images/Coin-4.webp",
+    "smallIconName": "Coin-4.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Sepulcher",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Stone, 1 Papyrus",
+    "costImages": [
+      "Stone.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "All other players lose 1 Coin per Military Victory token they have. Gain 2 VP.",
+    "rulebookImage": "/effects-help-images/85.jpeg",
+    "smallIcon": "/cards-help-images/4VP.webp",
+    "smallIconName": "4VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Forging Agency",
+    "category": "City Card",
+    "age": 2,
+    "costText": "1 Ore, 1 Glass",
+    "costImages": [
+      "Ore.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "Immediately take all discarded Age cards, choose one, and construct it for free.",
+    "rulebookImage": "/effects-help-images/60.jpeg",
+    "smallIcon": "/cards-help-images/Discard_Free.png",
+    "smallIconName": "Discard_Free.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Embassy",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Stone, 1 Papyrus",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 3 VP.",
+    "rulebookImage": "/effects-help-images/106.jpeg",
+    "smallIcon": "/cards-help-images/Dove.png",
+    "smallIconName": "Dove.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Torture Chamber",
+    "category": "City Card",
+    "age": 3,
+    "costText": "1 Ore, 1 Clay, 1 Glass",
+    "costImages": [
+      "Ore.webp",
+      "Clay.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "At the end of the game, copy 1 scientific symbol shown on a Green card in one of your neighbors' cities.",
+    "rulebookImage": "/effects-help-images/128.jpeg",
+    "smallIcon": "/cards-help-images/Spy_Science.png",
+    "smallIconName": "Spy_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Contingent",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Ore, 1 Wood, 1 Cloth",
+    "costImages": [
+      "Ore.webp",
+      "Ore.webp",
+      "Wood.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "Immediately gain 5 Military Shields.",
+    "rulebookImage": "/effects-help-images/47.jpeg",
+    "smallIcon": "/cards-help-images/Shield.webp",
+    "smallIconName": "Shield.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Brotherhood",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Clay, 1 Wood, 1 Papyrus",
+    "costImages": [
+      "Clay.webp",
+      "Clay.webp",
+      "Wood.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "All other players immediately lose 3 Coins. At the end of the game, gain 3 VP.",
+    "rulebookImage": "/effects-help-images/80.png",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Opium Distillery",
+    "category": "City Card",
+    "age": 3,
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Immediately take 9 Coins from the reserve. All other players immediately lose 3 Coins.",
+    "rulebookImage": "/effects-help-images/22.jpeg",
+    "smallIcon": "/cards-help-images/Coin-6.webp",
+    "smallIconName": "Coin-6.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Raider Garrison",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Stone, 1 Ore, 1 Glass",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Ore.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "Immediately take a 5-strength Military Victory token. Each neighbor takes a -1 Debt token.",
+    "rulebookImage": "/effects-help-images/94.jpeg",
+    "smallIcon": "/cards-help-images/5VP.webp",
+    "smallIconName": "5VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Prison",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Stone, 1 Clay",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Clay.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each 5-value Military Victory token you have.",
+    "rulebookImage": "/effects-help-images/9135.jpg",
+    "smallIcon": "/cards-help-images/5VP.webp",
+    "smallIconName": "5VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Capitol",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Wood, 2 Clay, 1 Glass, 1 Papyrus",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Clay.webp",
+      "Clay.webp",
+      "Glass.webp",
+      "Papyrus.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 8 VP.",
+    "rulebookImage": "/effects-help-images/46.jpeg",
+    "smallIcon": "/cards-help-images/8VP.webp",
+    "smallIconName": "8VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Mint",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Ore, 1 Glass, 1 Cloth",
+    "costImages": [
+      "Ore.webp",
+      "Ore.webp",
+      "Glass.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "Gain 10 Coins and 3 VP. All other players immediately gain 3 Coins from the reserve.",
+    "rulebookImage": "/effects-help-images/68.jpeg",
+    "smallIcon": "/cards-help-images/Coin-A.webp",
+    "smallIconName": "Coin-A.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Chamber of Builders",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Stone, 1 Clay, 1 Cloth",
+    "costImages": [
+      "Stone.webp",
+      "Stone.webp",
+      "Clay.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "All other players lose 1 Coin for each Wonder stage they have constructed. Gain 3 VP.",
+    "rulebookImage": "/effects-help-images/82.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Cenotaph",
+    "category": "City Card",
+    "age": 3,
+    "costText": "2 Wood, 1 Stone, 1 Glass",
+    "costImages": [
+      "Wood.webp",
+      "Wood.webp",
+      "Stone.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "All other players lose 1 Coin for each Military Victory token they have. Gain 4 VP.",
+    "rulebookImage": "/effects-help-images/85.jpeg",
+    "smallIcon": "/cards-help-images/4VP.webp",
+    "smallIconName": "4VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Secret Network",
+    "category": "City Card",
+    "age": 3,
+    "costText": "1 Wood, 1 Ore, 1 Papyrus, 1 Cloth",
+    "costImages": [
+      "Wood.webp",
+      "Ore.webp",
+      "Papyrus.webp",
+      "Cloth.webp"
+    ],
+    "exactEffect": "Immediately gain 1 Coin and 1 VP for each Black card in your City.",
+    "rulebookImage": "/effects-help-images/954.jpg",
+    "smallIcon": "/cards-help-images/Black.png",
+    "smallIconName": "Black.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Slave Market",
+    "category": "City Card",
+    "age": 3,
+    "costText": "1 Clay, 1 Ore, 1 Glass",
+    "costImages": [
+      "Clay.webp",
+      "Ore.webp",
+      "Glass.webp"
+    ],
+    "exactEffect": "Gain 1 Coin and 1 VP for each Military Victory token you have in your City.",
+    "rulebookImage": "/effects-help-images/159.jpeg",
+    "smallIcon": "/cards-help-images/Victory_Token.png",
+    "smallIconName": "Victory_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Memorial",
+    "category": "City Card",
+    "age": 3,
+    "costText": "1 Wood, 1 Stone, 1 Clay",
+    "costImages": [
+      "Wood.webp",
+      "Stone.webp",
+      "Clay.webp"
+    ],
+    "exactEffect": "Gain 2 Coins for each Military Defeat token you have, then discard all your Defeat tokens.",
+    "rulebookImage": "/effects-help-images/103.jpeg",
+    "smallIcon": "/cards-help-images/Coin-A.webp",
+    "smallIconName": "Coin-A.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Alexander",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 extra VP for each Military Victory token in your City.",
+    "rulebookImage": "/leaders-effects-images/std_mil_token_vp.jpeg",
+    "smallIcon": "/cards-help-images/Victory_Token.png",
+    "smallIconName": "Victory_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Amytis",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 VP for each Wonder stage constructed in your City.",
+    "rulebookImage": "/leaders-effects-images/std_wonder_stages_vp.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Archimedes",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Green (science) card in your City (or discount on green).",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Green.png",
+    "smallIconName": "Green.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Aristotle",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 3 extra VP for each complete set of 3 different science symbols.",
+    "rulebookImage": "/leaders-effects-images/std_science_set_vp.jpeg",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Bilkis",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "Once per turn, you can buy any resource from the reserve by paying 1 Coin.",
+    "rulebookImage": "/leaders-effects-images/std_buy_reserve.jpeg",
+    "smallIcon": "/cards-help-images/Market.png",
+    "smallIconName": "Market.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Caesar",
+    "category": "Leader",
+    "costText": "5 Coins",
+    "costImages": [
+      "Coin-5.webp"
+    ],
+    "exactEffect": "Immediately gain 2 Military Shields.",
+    "rulebookImage": "/leaders-effects-images/47.jpeg",
+    "smallIcon": "/cards-help-images/Shield",
+    "smallIconName": "Shield",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Cleopatra",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 Victory Points.",
+    "rulebookImage": "/leaders-effects-images/46.jpeg",
+    "smallIcon": "/cards-help-images/5VP.webp",
+    "smallIconName": "5VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Croesus",
+    "category": "Leader",
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Immediately take 6 Coins from the reserve into your treasure.",
+    "rulebookImage": "/leaders-effects-images/22.jpeg",
+    "smallIcon": "/cards-help-images/Coin-6.webp",
+    "smallIconName": "Coin-6.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Darius",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Brown card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Brown.png",
+    "smallIconName": "Brown.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Diocletian",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Each time you construct a Black card, immediately gain 2 Coins from the reserve.",
+    "rulebookImage": "/leaders-effects-images/cit_black_card_coins.jpeg",
+    "smallIcon": "/cards-help-images/Coin-2.webp",
+    "smallIconName": "Coin-2.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Enheduanna",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 extra science symbol of whichever one you have the most of.",
+    "rulebookImage": "/leaders-effects-images/exp_extra_science_most.png",
+    "smallIcon": "/cards-help-images/Any_Science.png",
+    "smallIconName": "Any_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Euclid",
+    "category": "Leader",
+    "costText": "5 Coins",
+    "costImages": [
+      "Coin-5.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 Compass science symbol.",
+    "rulebookImage": "/leaders-effects-images/918.jpg",
+    "smallIcon": "/cards-help-images/Compass.webp",
+    "smallIconName": "Compass.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Gorgo",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "For each pair of identical Military Victory tokens you have, gain VP equal to the value of the pair.",
+    "rulebookImage": "/leaders-effects-images/exp_mil_pairs_vp.jpeg",
+    "smallIcon": "/cards-help-images/Victory_Token.png",
+    "smallIconName": "Victory_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hammurabi",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Pay 1 fewer resource (your choice) to construct Blue (civilian) cards.",
+    "rulebookImage": "/leaders-effects-images/std_discount_cards.png",
+    "smallIcon": "/cards-help-images/Blue.png",
+    "smallIconName": "Blue.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hannibal",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Immediately gain 1 Military Shield.",
+    "rulebookImage": "/leaders-effects-images/47.jpeg",
+    "smallIcon": "/cards-help-images/Shield",
+    "smallIconName": "Shield",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hatshepsut",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Once per turn and per neighbor, gain 1 Coin from the reserve after buying a resource from them.",
+    "rulebookImage": "/leaders-effects-images/exp_coin_after_buy.png",
+    "smallIcon": "/cards-help-images/Coin-1.webp",
+    "smallIconName": "Coin-1.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hiram",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 VP for each Purple (Guild) card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Purple.png",
+    "smallIconName": "Purple.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Hypatia",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Green (science) card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Green.png",
+    "smallIconName": "Green.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Imhotep",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Pay 1 fewer resource (your choice) to construct stages of your Wonder.",
+    "rulebookImage": "/leaders-effects-images/std_wonder_discount.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Justinian",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 3 VP for each complete set of Blue-Red-Green cards in your City.",
+    "rulebookImage": "/leaders-effects-images/std_sets_cards_vp.png",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Leonidas",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Pay 1 fewer resource (your choice) to construct Red (military) cards.",
+    "rulebookImage": "/leaders-effects-images/std_discount_cards.png",
+    "smallIcon": "/cards-help-images/Red.png",
+    "smallIconName": "Red.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Maecenas",
+    "category": "Leader",
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Recruit all your subsequent Leaders for free without paying their coin cost.",
+    "rulebookImage": "/leaders-effects-images/std_leaders_free.jpeg",
+    "smallIcon": "/cards-help-images/Discard_Free.png",
+    "smallIconName": "Discard_Free.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Midas",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 extra VP for each complete set of 3 Coins in your Treasure.",
+    "rulebookImage": "/leaders-effects-images/std_coins_vp.jpeg",
+    "smallIcon": "/cards-help-images/Coin-3.webp",
+    "smallIconName": "Coin-3.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Nebuchadnezzar",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Blue (civilian) card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Blue.png",
+    "smallIconName": "Blue.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Nefertiti",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 4 Victory Points.",
+    "rulebookImage": "/leaders-effects-images/46.jpeg",
+    "smallIcon": "/cards-help-images/4VP.webp",
+    "smallIconName": "4VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Nero",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Each time you gain a Military Victory token, immediately gain 2 Coins from the reserve.",
+    "rulebookImage": "/leaders-effects-images/std_mil_victory_coins.jpeg",
+    "smallIcon": "/cards-help-images/Coin-2.webp",
+    "smallIconName": "Coin-2.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Nitocris",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Immediately gain a Military Victory token for the current Age (1, 3, or 5).",
+    "rulebookImage": "/leaders-effects-images/exp_mil_token_age.jpeg",
+    "smallIcon": "/cards-help-images/Victory_Token.png",
+    "smallIconName": "Victory_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Octavia",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Each time you construct a Wonder stage, gain 2 Coins; all other players lose 1 Coin.",
+    "rulebookImage": "/leaders-effects-images/cit_stage_coins_loss.jpeg",
+    "smallIcon": "/cards-help-images/Wonder_Stage.png",
+    "smallIconName": "Wonder_Stage.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Pericles",
+    "category": "Leader",
+    "costText": "6 Coins",
+    "costImages": [
+      "Coin-6.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 VP for each Red (military) card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Red.png",
+    "smallIconName": "Red.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Phidias",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Brown card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Brown.png",
+    "smallIconName": "Brown.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Phryne",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 VP if you have more Yellow cards than each neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
+    "smallIcon": "/cards-help-images/Yellow.png",
+    "smallIconName": "Yellow.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Plato",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 7 VP for each complete set of 7 card colors in your City.",
+    "rulebookImage": "/leaders-effects-images/std_sets_cards_vp.png",
+    "smallIcon": "/cards-help-images/7VP.webp",
+    "smallIconName": "7VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Praxiteles",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 VP for each Grey card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Gray.png",
+    "smallIconName": "Gray.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Ptolemy",
+    "category": "Leader",
+    "costText": "5 Coins",
+    "costImages": [
+      "Coin-5.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 Tablet science symbol.",
+    "rulebookImage": "/leaders-effects-images/918.jpg",
+    "smallIcon": "/cards-help-images/Tablet.webp",
+    "smallIconName": "Tablet.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Pythagoras",
+    "category": "Leader",
+    "costText": "5 Coins",
+    "costImages": [
+      "Coin-5.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 Gear science symbol.",
+    "rulebookImage": "/leaders-effects-images/918.jpg",
+    "smallIcon": "/cards-help-images/Gear.webp",
+    "smallIconName": "Gear.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Ramses",
+    "category": "Leader",
+    "costText": "5 Coins",
+    "costImages": [
+      "Coin-5.webp"
+    ],
+    "exactEffect": "You may construct all Purple (Guild) cards for free.",
+    "rulebookImage": "/leaders-effects-images/std_purple_free.jpeg",
+    "smallIcon": "/cards-help-images/Purple.png",
+    "smallIconName": "Purple.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Sappho",
+    "category": "Leader",
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 2 Victory Points.",
+    "rulebookImage": "/leaders-effects-images/46.jpeg",
+    "smallIcon": "/cards-help-images/2VP.webp",
+    "smallIconName": "2VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Solomon",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Immediately choose 1 Age card from the discard pile and construct it for free.",
+    "rulebookImage": "/leaders-effects-images/60.jpeg",
+    "smallIcon": "/cards-help-images/Discard_Free.png",
+    "smallIconName": "Discard_Free.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Telesilla",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Discard all your Military Defeat tokens. All other players discard 1 Military Victory token.",
+    "rulebookImage": "/leaders-effects-images/exp_discard_mil.png",
+    "smallIcon": "/cards-help-images/Defeat_Token.png",
+    "smallIconName": "Defeat_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Theano",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 VP if you have more Blue cards than each neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
+    "smallIcon": "/cards-help-images/Blue.png",
+    "smallIconName": "Blue.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Tomyris",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "Each time you take a Defeat token in military conflict, give it to your winning neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_defeat_to_neighbor.jpeg",
+    "smallIcon": "/cards-help-images/Defeat_Token.png",
+    "smallIconName": "Defeat_Token.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Varro",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 1 VP for each Yellow card in your City.",
+    "rulebookImage": "/leaders-effects-images/std_color_cards_vp.png",
+    "smallIcon": "/cards-help-images/Yellow.png",
+    "smallIconName": "Yellow.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Vitruvius",
+    "category": "Leader",
+    "costText": "1 Coin",
+    "costImages": [
+      "Coin-1.webp"
+    ],
+    "exactEffect": "Each time you construct a card for free through chains, gain 2 Coins from the reserve.",
+    "rulebookImage": "/leaders-effects-images/std_chain_coins.jpeg",
+    "smallIcon": "/cards-help-images/Coin-2.webp",
+    "smallIconName": "Coin-2.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Xenophon",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "Each time you construct a Yellow (commercial) card, gain 2 Coins from the reserve.",
+    "rulebookImage": "/leaders-effects-images/std_yellow_coins.jpeg",
+    "smallIcon": "/cards-help-images/Coin-2.webp",
+    "smallIconName": "Coin-2.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Zenobia",
+    "category": "Leader",
+    "costText": "2 Coins",
+    "costImages": [
+      "Coin-2.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 3 Victory Points.",
+    "rulebookImage": "/leaders-effects-images/46.jpeg",
+    "smallIcon": "/cards-help-images/3VP.webp",
+    "smallIconName": "3VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Agrippina",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 7 VP if this Leader is the only face-up Leader in your City.",
+    "rulebookImage": "/leaders-effects-images/exp_only_leader_vp.jpeg",
+    "smallIcon": "/cards-help-images/7VP.webp",
+    "smallIconName": "7VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Caligula",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Once per Age, you can construct a Black (City) card for free.",
+    "rulebookImage": "/leaders-effects-images/cit_black_card_free.jpeg",
+    "smallIcon": "/cards-help-images/Black.png",
+    "smallIconName": "Black.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Arsinoe",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Take 4 Coins from the reserve. All other players lose as many Coins as the current Age (1, 2, or 3).",
+    "rulebookImage": "/leaders-effects-images/cit_take4_others_lose.jpeg",
+    "smallIcon": "/cards-help-images/Coin-4.webp",
+    "smallIconName": "Coin-4.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Berenice",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "Once per turn, when you gain Coins from the reserve, take 1 extra Coin.",
+    "rulebookImage": "/leaders-effects-images/exp_extra_coin_reserve.jpeg",
+    "smallIcon": "/cards-help-images/Coin-1.webp",
+    "smallIconName": "Coin-1.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Cynisca",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 6 VP if you have no Military Defeat tokens in your City.",
+    "rulebookImage": "/leaders-effects-images/exp_no_defeat_vp.jpeg",
+    "smallIcon": "/cards-help-images/6VP.webp",
+    "smallIconName": "6VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Aspasia",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "Immediately gain 1 Diplomacy (Dove) token. At the end of the game, gain 2 VP.",
+    "rulebookImage": "/leaders-effects-images/cit_diplomacy_token.jpeg",
+    "smallIcon": "/cards-help-images/Dove.png",
+    "smallIconName": "Dove.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Cornelia",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 VP if you have more Red cards than each neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
+    "smallIcon": "/cards-help-images/Red.png",
+    "smallIconName": "Red.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Euryptyle",
+    "category": "Leader",
+    "costText": "3 Coins",
+    "costImages": [
+      "Coin-3.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 VP if you have more Green cards than each neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_more_cards_vp.png",
+    "smallIcon": "/cards-help-images/Green.png",
+    "smallIconName": "Green.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Makeda",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, gain 5 VP if you have more Coins in your Treasure than each neighbor.",
+    "rulebookImage": "/leaders-effects-images/exp_more_coins_vp.jpeg",
+    "smallIcon": "/cards-help-images/5VP.webp",
+    "smallIconName": "5VP.webp",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  },
+  {
+    "name": "Aganice",
+    "category": "Leader",
+    "costText": "4 Coins",
+    "costImages": [
+      "Coin-4.webp"
+    ],
+    "exactEffect": "At the end of the game, replace 1 science symbol in your City or Leaders with any science symbol.",
+    "rulebookImage": "/leaders-effects-images/exp_replace_science.png",
+    "smallIcon": "/cards-help-images/Any_Science.png",
+    "smallIconName": "Any_Science.png",
+    "status": "ready",
+    "statusNote": "Icon ready"
+  }
+]
