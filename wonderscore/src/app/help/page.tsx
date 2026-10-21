@@ -602,7 +602,7 @@ export default function HelpPage() {
     }
 
     // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City, House Rule
-    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules):\s+([\s\S]*)/i);
+    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules|Exception):\s+([\s\S]*)/i);
     if (noteMatch) {
       const type = noteMatch[1].toUpperCase();
       const rest = noteMatch[2];
@@ -613,7 +613,7 @@ export default function HelpPage() {
       if (type === "IMPORTANT" || type === "RESTRICTIONS") {
         bgColor = "bg-red-50/70 border-red-200 text-red-950 shadow-red-50/20";
         icon = <Info className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />;
-      } else if (type === "REMINDER") {
+      } else if (type === "REMINDER" || type === "EXCEPTION") {
         bgColor = "bg-amber-50/70 border-amber-200 text-amber-950 shadow-amber-50/20";
         icon = <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />;
       } else if (type === "EXAMPLE") {
@@ -1216,10 +1216,21 @@ export default function HelpPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-sm p-4 rounded-xl border border-stone-200 shadow-md">
               <div>
                 <h2 className="text-xl font-bold text-stone-850">Cards List</h2>
-                <p className="text-sm text-stone-500">Card distribution by player count. Click any card to view its construction cost.</p>
+                <p className="text-sm text-stone-500">
+                  {playerCount === 8 ? (
+                    <span>
+                      Card distribution for <strong>8 players</strong> (Cities expansion). Setup uses 7-player base cards, dealing 7 cards each.
+                    </span>
+                  ) : (
+                    "Card distribution by player count. Click any card to view its construction cost."
+                  )}
+                </p>
               </div>
               <div className="flex items-center gap-2 bg-stone-50 p-1 rounded-lg border border-stone-200 shadow-sm shrink-0">
-                <Users className="w-4 h-4 text-stone-400 ml-2" />
+                <div className="flex items-center gap-1.5 ml-2 text-xs font-semibold text-stone-600">
+                  <Users className="w-4 h-4 text-stone-400" />
+                  <span>Players:</span>
+                </div>
                 <div className="flex">
                   {[3, 4, 5, 6, 7, 8].map((num) => (
                     <Button
@@ -1259,40 +1270,42 @@ export default function HelpPage() {
               </div>
 
               {/* Jump-To Buttons */}
-              <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider mr-1 hidden sm:inline">Jump to:</span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => jumpToCardsSection("cards-base-ages")}
-                  className="text-xs h-8 px-2.5 font-semibold text-stone-700 bg-stone-50 hover:bg-stone-100 border-stone-200 shadow-sm"
-                >
-                  Age Cards
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => jumpToCardsSection("cards-guilds")}
-                  className="text-xs h-8 px-2.5 font-semibold text-purple-700 bg-purple-50/60 hover:bg-purple-100 border-purple-200 shadow-sm"
-                >
-                  Guilds
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => jumpToCardsSection("cards-cities")}
-                  className="text-xs h-8 px-2.5 font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border-slate-300 shadow-sm"
-                >
-                  Cities
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => jumpToCardsSection("cards-leaders")}
-                  className="text-xs h-8 px-2.5 font-semibold text-[#2D2A26] bg-[#F7F5EE] hover:bg-[#EFECE3] border-[#E0DBCF] shadow-sm"
-                >
-                  Leaders
-                </Button>
+              <div className="flex items-center gap-1.5 w-full md:w-auto shrink-0">
+                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider mr-1 hidden md:inline shrink-0">Jump to:</span>
+                <div className="grid grid-cols-4 gap-1.5 w-full md:flex md:w-auto">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => jumpToCardsSection("cards-base-ages")}
+                    className="text-[11.5px] sm:text-xs h-8 px-1 sm:px-2.5 font-semibold text-black bg-white hover:bg-stone-50 border-stone-300 shadow-sm"
+                  >
+                    Base cards
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => jumpToCardsSection("cards-guilds")}
+                    className="text-[11.5px] sm:text-xs h-8 px-1 sm:px-2.5 font-semibold text-black bg-white hover:bg-stone-50 border-stone-300 shadow-sm"
+                  >
+                    Guilds
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => jumpToCardsSection("cards-cities")}
+                    className="text-[11.5px] sm:text-xs h-8 px-1 sm:px-2.5 font-semibold text-black bg-white hover:bg-stone-50 border-stone-300 shadow-sm"
+                  >
+                    City
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => jumpToCardsSection("cards-leaders")}
+                    className="text-[11.5px] sm:text-xs h-8 px-1 sm:px-2.5 font-semibold text-black bg-white hover:bg-stone-50 border-stone-300 shadow-sm"
+                  >
+                    Leaders
+                  </Button>
+                </div>
               </div>
             </div>
 
@@ -1410,7 +1423,7 @@ export default function HelpPage() {
                   Guild Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-full">
-                  {playerCount + 2}/15 cards
+                  {playerCount === 8 ? 9 : playerCount + 2}/15 cards
                 </span>
               </div>
 
@@ -1496,7 +1509,7 @@ export default function HelpPage() {
                   City Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-800 border border-slate-300 rounded-full">
-                  {playerCount * 3}/42 cards
+                  {playerCount === 8 ? 21 : playerCount * 3}/42 cards ({playerCount === 8 ? 7 : playerCount} per age)
                 </span>
               </div>
 

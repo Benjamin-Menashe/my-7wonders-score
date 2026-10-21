@@ -48,7 +48,8 @@ export const rulesData = [
           "• **Filter by Player Count**: For each deck, retain only cards marked with a player count less than or equal to the active number of players. Return higher-count cards to the box (e.g., in a 4-player game, remove cards marked 5+, 6+, and 7+).",
           "• **Prepare Age III Guilds**: Randomly draw Purple cards equal to **player count + 2** without revealing them. Shuffle these into the Age III deck and return unused Guilds to the box.",
           "• **Shuffle**: Shuffle each Age deck thoroughly and place them face down.",
-          "Example: In a 5-player game, keep cards marked 3+, 4+, and 5+ in all decks. For Age III, shuffle 7 randomly drawn Guild cards (5 + 2) into the deck."
+          "Example: In a 5-player game, keep cards marked 3+, 4+, and 5+ in all decks. For Age III, shuffle 7 randomly drawn Guild cards (5 + 2) into the deck.",
+          "Important: **8-Player Games (Cities Expansion)**: The base game supports up to 7 players. The **Cities expansion** allows up to **8 players**; in an 8-player game, deck setup is identical to a 7-player game (only cards marked 3+ to 7+ are used, plus 7 Black cards per Age and 9 Guild cards), but players are dealt **7 cards each** (instead of 8)."
         ]
       },
       {
@@ -137,6 +138,7 @@ export const rulesData = [
         "id": "cities-elements",
         "title": "Game Elements",
         "content": [
+          "• **8-Player Capacity**: The Cities expansion expands 7 Wonders to accommodate up to **8 players** (individually or in teams).",
           "• **Wonder Boards**: Introduces **Byzantium** (Diplomacy) and **Petra** (Treasury and debt mechanics).",
           "• **Cities Cards (Black)**: An 8th card category introducing espionage, debt penalties, and diplomacy.",
           "• **Debt Tokens**: Negative victory point tokens (**-1 VP** and **-5 VP**) taken when unable or unwilling to pay forced coin losses.",
@@ -152,7 +154,7 @@ export const rulesData = [
           "1. **Prepare Black Cards**: Separate Black cards by Age and shuffle each group. Randomly add **Black cards equal to the player count** to each corresponding Age deck. Return unused Black cards to the box.",
           "2. **Prepare Guilds**: Draw Purple cards equal to **player count + 2** and shuffle into the Age III deck.",
           "3. **Stock Token Reserves**: Place Debt tokens (-1, -5) and Diplomacy tokens in the central supply.",
-          "Exception: In an 8-player game, add exactly **7 Black cards** per Age and **9 Guild cards** to Age III.",
+          "Important: **8-Player Game Setup & Dealing**: The Cities expansion allows up to **8 players**. In an 8-player game, deck setup is identical to a **7-player game** (only cards marked 3+ through 7+ are used, plus exactly **7 Black cards** per Age and **9 Guild cards** in Age III), but players are dealt **7 cards each** (instead of 8) and play standard 6 turns per Age.",
           "Example: In a 5-player game, shuffle 5 random Black cards into each of Decks I, II, and III, and shuffle 7 Guild cards (5 + 2) into Deck III."
         ]
       },
@@ -161,7 +163,8 @@ export const rulesData = [
         "title": "New Gameplay Mechanics",
         "content": [
           "Cities introduces three new core mechanics to standard gameplay:",
-          "• **A. Hand Size & Extra Turn**: Deal **8 cards** per player at the start of each Age (instead of 7). Players play **7 turns** per Age, discarding the unchosen 8th card on turn 7. *(Exception: In 8-player games, deal 7 cards and play 6 turns).*",
+          "• **A. Hand Size & Extra Turn**: Deal **8 cards** per player at the start of each Age (instead of 7). Players play **7 turns** per Age, discarding the unchosen 8th card on turn 7.",
+          "Important: **8-Player Hand Size**: When playing with 8 players, setup is like for 7 players and each player is dealt **7 cards each** (instead of 8), playing standard 6 turns.",
           "• **B. Forced Coin Loss & Debt**:",
           "- **Timing**: Coin loss effects trigger at the very end of the turn, strictly after all players have played cards, resolved costs, and collected coin gains.",
           "- **Resolving Loss**: Pay the required coins to the reserve. Paying coins is mandatory—you cannot choose to keep coins and take debt. For each coin you are strictly unable to pay, you must take **one -1 Debt token**.",
