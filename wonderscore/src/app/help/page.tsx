@@ -1456,7 +1456,7 @@ export default function HelpPage() {
                                   isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
                                 }`}
                               >
-                                <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                <span className={`font-semibold text-[15px] ${card.name === "Philosophers Guild" ? "w-[170px] sm:w-[180px]" : "w-[140px] sm:w-[160px]"} shrink-0 leading-tight pr-1`}>{renderHighlightedName(card.name, cardsSearchQuery)}</span>
                                 <div className="flex flex-1 justify-center items-center">
                                   {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
                                 </div>
@@ -1551,7 +1551,7 @@ export default function HelpPage() {
                                       isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
                                     }`}
                                   >
-                                    <span className="font-semibold text-[15px] w-[140px] sm:w-[160px] shrink-0 leading-tight pr-1">{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                    <span className={`font-semibold text-[15px] ${card.name.includes("Clandestine Wharf") ? "w-[185px] sm:w-[195px]" : card.name === "Chamber of Builders" ? "w-[175px] sm:w-[185px]" : "w-[140px] sm:w-[160px]"} shrink-0 leading-tight pr-1`}>{renderHighlightedName(card.name, cardsSearchQuery)}</span>
                                     <div className="flex flex-1 justify-center items-center">
                                       {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
                                     </div>
