@@ -468,7 +468,8 @@ export const leaderCardsEffects: EffectData[] = [
     ],
     "sources": [
       "Hammurabi",
-      "Leonidas"
+      "Leonidas",
+      "Archimedes"
     ]
   },
   {
@@ -735,7 +736,6 @@ export const leaderCardsEffects: EffectData[] = [
       "Darius",
       "Phidias",
       "Nebuchadnezzar",
-      "Archimedes",
       "Pericles",
       "Praxiteles",
       "Varro",

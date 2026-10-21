@@ -22,6 +22,7 @@ export async function POST(req: NextRequest) {
 
         const newCostEntry = `  "${cardName}": {\n` +
           (costObj.free ? `    free: true,\n` : "") +
+          (costObj.ageCoins ? `    ageCoins: true,\n` : "") +
           (costObj.coins ? `    coins: ${costObj.coins},\n` : "") +
           (costObj.wood ? `    wood: ${costObj.wood},\n` : "") +
           (costObj.stone ? `    stone: ${costObj.stone},\n` : "") +

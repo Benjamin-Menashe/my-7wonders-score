@@ -399,8 +399,8 @@ export const cardCostsData: Record<string, CardCost> = {
   "Craftsmens Guild": {
     free: false,
     stone: 2,
-    ore: 1,
-    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp"]
+    ore: 2,
+    images: ["/costs-help-images/Stone.webp", "/costs-help-images/Stone.webp", "/costs-help-images/Ore.webp", "/costs-help-images/Ore.webp"]
   },
   "Traders Guild": {
     free: false,
@@ -489,10 +489,11 @@ export const cardCostsData: Record<string, CardCost> = {
   },
   "Mourners Guild": {
     free: false,
-    wood: 2,
+    wood: 1,
     clay: 2,
     glass: 1,
-    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp"]
+    cloth: 1,
+    images: ["/costs-help-images/Wood.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Clay.webp", "/costs-help-images/Glass.webp", "/costs-help-images/Cloth.webp"]
   },
   // --- CITIES (BLACK CARDS) ---
   "Residence": {
@@ -575,9 +576,9 @@ export const cardCostsData: Record<string, CardCost> = {
   },
   "Mercenaries": {
     free: false,
-    coins: 1,
+    coins: 4,
     papyrus: 1,
-    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Papyrus.webp"]
+    images: ["/costs-help-images/Papyrus.webp", "/costs-help-images/Coin-4.webp"]
   },
   "Lair": {
     free: false,
@@ -664,9 +665,9 @@ export const cardCostsData: Record<string, CardCost> = {
   },
   "Contingent": {
     free: false,
-    coins: 1,
+    coins: 5,
     cloth: 1,
-    images: ["/costs-help-images/Coin-1.webp", "/costs-help-images/Cloth.webp"]
+    images: ["/costs-help-images/Cloth.webp", "/costs-help-images/Coin-5.webp"]
   },
   "Brotherhood": {
     free: false,
