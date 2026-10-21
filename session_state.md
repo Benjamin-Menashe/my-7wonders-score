@@ -11,18 +11,13 @@ Maintain and enhance the companion scoring and rules web application for the boa
 - **Cards Reference & Cost Functionality (`/help` -> "Cards" tab)**:
   - Tab renamed from "Card Distributions" to **Cards**.
   - Retains full player-count distribution matrix (3–8 players) across Ages I, II, and III.
-  - Interactive connected cost bars: clicking any regular Age card smoothly expands a connected bar directly below it showing its construction cost (`/costs-help-images/` icons for Wood, Stone, Clay, Ore, Glass, Papyrus, Cloth, Coins 1–6) or a green `FREE` badge. Clicking again collapses the bar.
-  - Multi-age cards (*Glassworks*, *Loom*, *Press*) maintain independent expand/collapse states via `${card.name}-${age}` keys.
-  - Non-card distribution placeholders (*Black City Card* and *Purple Guild card*) remain non-clickable count rows.
-  - All 71 regular Age cards verified in-browser across Ages I, II, and III via browser subagent.
-  - Standalone card costs reviewer/editor tool maintained at [`cards_cost_editor.html`](file:///c:/Users/user/Documents/7Wonders/cards_cost_editor.html) and [`wonderscore/public/cards_cost_editor.html`](file:///c:/Users/user/Documents/7Wonders/wonderscore/public/cards_cost_editor.html).
+  - Interactive connected cost bars: clicking any regular Age card smoothly expands a connected bar directly below it showing its construction cost (`/costs-help-images/` icons or green `FREE` badge) **aligned left directly following the "COST:" label**.
+  - Section headers cleaned: parentheses removed from titles (**Guild Cards**, **City Cards**, **Leader Cards**).
+  - Dynamic player-count fraction badges implemented: displays used/total fraction dynamically based on player count selector (e.g. 3 players: Guilds `5/15 cards`, City `9/42 cards`, Leaders `12/55 cards`; 4 players: `6/15`, `12/42`, `16/55`).
+  - All 18 card icons (*Architects Guild*, *Shadow Guild*, *Archimedes*, *Darius*, *Hammurabi*, *Hypatia*, *Justinian*, *Nebuchadnezzar*, *Pericles*, *Phidias*, *Phryne*, *Plato*, *Praxiteles*, *Theano*, *Varro*, *Arsinoe*, *Cornelia*, *Euryptyle*) converted to pixel-perfect transparent backgrounds with edge defringing.
 - **Rules Reference & Formatting (`/help` -> "Rules" tab)**:
   - All rules sections and subsections default to **closed/collapsed** on page load.
-  - Science scoring calculation callout box formatted with multiline support (`\n`) to prevent text overflowing the container.
-  - Leaders endgame rules streamlined by removing the self-evident extended science squared list.
-  - Leaders setup includes the **5-Card Leader Draft** house rule (start with 5 cards, last draft between 2 leaders: one drafted, one discarded).
-  - Team play mandatory removals updated to include **Archimedes** (alongside *Gamers Guild*, *Midas*, *Makeda*, *Hatshepsut*).
-  - Dedicated **House Rules & Variants** section added at the end of the rules (covering general game rules: *Optional Excluded Cards* and *Diplomacy-Free Variant*) with custom rose-amber styling and integrated search/sidebar nav.
+  - Added explicit exception in Wonder stage construction rules for the **Great Wall** board (stages may be constructed in any order rather than strictly left to right).
 - **Scoring Engine**:
   - Full support for Base game, Cities (Byzantium, Petra), Leaders (Roma, Abu Simbel with custom buried leader VP inputs), Edifices, and Team Play (2-board cumulative scoring).
   - Automatic science calculation with wild card / "Any Symbol" optimal partitioning algorithm.

@@ -1364,8 +1364,8 @@ export default function HelpPage() {
 
                                 {/* Connected Cost Bar */}
                                 {isOpen && cost && (
-                                  <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                  <div className="flex items-center justify-start gap-2.5 px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 shrink-0">Cost:</span>
                                     <div className="flex items-center gap-1.5 flex-wrap">
                                       {cost.free ? (
                                         <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
@@ -1407,10 +1407,10 @@ export default function HelpPage() {
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-purple-600 inline-block shadow-sm"></span>
-                  Guild Cards (Age III)
+                  Guild Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-full">
-                  15 Guilds
+                  {playerCount + 2}/15 cards
                 </span>
               </div>
 
@@ -1451,8 +1451,8 @@ export default function HelpPage() {
 
                               {/* Connected Cost Bar */}
                               {isOpen && cost && (
-                                <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                <div className="flex items-center justify-start gap-2.5 px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 shrink-0">Cost:</span>
                                   <div className="flex items-center gap-1.5 flex-wrap">
                                     {cost.free ? (
                                       <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
@@ -1493,10 +1493,10 @@ export default function HelpPage() {
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-slate-900 inline-block shadow-sm"></span>
-                  City Cards (Cities Expansion)
+                  City Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-800 border border-slate-300 rounded-full">
-                  42 Cards (14 per Age)
+                  {playerCount * 3}/42 cards
                 </span>
               </div>
 
@@ -1546,8 +1546,8 @@ export default function HelpPage() {
 
                                   {/* Connected Cost Bar */}
                                   {isOpen && cost && (
-                                    <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
-                                      <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                    <div className="flex items-center justify-start gap-2.5 px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                      <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 shrink-0">Cost:</span>
                                       <div className="flex items-center gap-1.5 flex-wrap">
                                         {cost.free ? (
                                           <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
@@ -1590,10 +1590,10 @@ export default function HelpPage() {
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-stone-800 tracking-tight flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-[#E5E0D0] border border-stone-300 inline-block shadow-sm"></span>
-                  Leader Cards (Leaders Expansion)
+                  Leader Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-[#F7F5EE] text-[#2D2A26] border border-[#E0DBCF] rounded-full">
-                  55 Leaders
+                  {playerCount * 4}/55 cards
                 </span>
               </div>
 
@@ -1634,8 +1634,8 @@ export default function HelpPage() {
 
                               {/* Connected Cost Bar */}
                               {isOpen && cost && (
-                                <div className="flex items-center justify-between px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Cost:</span>
+                                <div className="flex items-center justify-start gap-2.5 px-3.5 py-1.5 bg-stone-100/95 border-x border-b border-stone-300 rounded-b-lg shadow-inner -mt-[1px] animate-in fade-in slide-in-from-top-1 duration-150">
+                                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 shrink-0">Cost:</span>
                                   <div className="flex items-center gap-1.5 flex-wrap">
                                     {cost.free ? (
                                       <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">

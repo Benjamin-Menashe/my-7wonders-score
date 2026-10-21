@@ -60,7 +60,7 @@ export const rulesData = [
           "1. **Choose a Card**: Examine your hand secretly, select 1 card, and place it face down in front of you. Set your remaining cards aside.",
           "2. **Play the Card**: Once all players have chosen, reveal cards simultaneously and resolve **one** of three actions:",
           "• **A. Construct the Building**: Pay the card's cost (if any) and place it face up in your City. Stack cards of the same color with names and effects clearly visible.",
-          "• **B. Construct a Wonder Stage**: Pay the cost shown on the next available Wonder stage (from left to right). Slide the chosen card face down beneath that stage so it is partially covered. The card's printed identity, cost, and effects are ignored.",
+          "• **B. Construct a Wonder Stage**: Pay the cost shown on the next available Wonder stage (from left to right, with the exception of the **Great Wall**, which may be constructed in any order). Slide the chosen card face down beneath that stage so it is partially covered. The card's printed identity, cost, and effects are ignored.",
           "• **C. Discard for 3 Coins**: Discard the card face down into the central discard pile and take **3 Coins** from the reserve.",
           "3. **Pass Remaining Cards**: Pass your remaining hand to your adjacent neighbor:",
           "• **Age I & Age III**: Pass to the **left** (clockwise).",
@@ -68,7 +68,7 @@ export const rulesData = [
           "Last Turn: On Turn 6, you receive 2 cards from your neighbor. Choose 1 to play normally, then discard the unchosen 7th card face down to the discard pile without taking coins. Then proceed to Military Conflicts.",
           "Important: You can **never** construct two identical buildings—no two cards in your City may share the same name.",
           "Clarification: When retrieving and constructing a card from the discard pile (e.g., via Halicarnassus or Manneken Pis), the duplicate building rule still strictly applies—you cannot construct a card that shares a name with one already in your City.",
-          "Reminder: Wonder stages must be constructed strictly from left to right (Stage 1, then Stage 2, etc.). Building Wonder stages is optional and can be completed during any Age."
+          "Reminder: Wonder stages must be constructed strictly from left to right (Stage 1, then Stage 2, etc.), with the exception of the **Great Wall** Wonder board, whose stages may be constructed in any order. Building Wonder stages is optional and can be completed during any Age."
         ]
       },
       {
