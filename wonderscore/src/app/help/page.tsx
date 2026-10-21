@@ -1232,20 +1232,20 @@ export default function HelpPage() {
                   <span>Players:</span>
                 </div>
                 <div className="flex">
-                  {[3, 4, 5, 6, 7, 8].map((num) => (
-                    <Button
-                      key={num}
-                      variant={playerCount === num ? "default" : "ghost"}
-                      size="sm"
-                      className={`w-9 h-9 p-0 rounded-md transition-colors ${playerCount === num ? 'bg-[#5D4037] text-white hover:bg-[#4a332d]' : 'text-stone-600 hover:text-stone-900'}`}
-                      onClick={() => setPlayerCount(num)}
-                    >
-                      {num}
-                    </Button>
-                  ))}
+                    {[3, 4, 5, 6, 7, 8].map((num) => (
+                      <Button
+                        key={num}
+                        variant={playerCount === num ? "default" : "ghost"}
+                        size="sm"
+                        className={`w-9 h-9 p-0 rounded-md transition-colors ${playerCount === num ? 'bg-[#5D4037] text-white hover:bg-[#4a332d]' : 'text-stone-600 hover:text-stone-900'}`}
+                        onClick={() => setPlayerCount(num)}
+                      >
+                        {num}
+                      </Button>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
             {/* Search and Jump-To Bar */}
             <div className="bg-white/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
