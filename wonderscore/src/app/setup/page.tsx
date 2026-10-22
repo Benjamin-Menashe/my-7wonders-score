@@ -12,16 +12,15 @@ import {
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function SetupPage() {
   // Configuration State
-  const [playerCount, setPlayerCount] = useState<number>(4);
+  const [playerCount, setPlayerCount] = useState<number>(3);
   const [mode, setMode] = useState<"single" | "team">("single");
   
   // Expansions
-  const [cities, setCities] = useState<boolean>(false);
+  const [cities, setCities] = useState<boolean>(true);
   const [leaders, setLeaders] = useState<boolean>(false);
   const [edifices, setEdifices] = useState<boolean>(false);
   
@@ -32,7 +31,7 @@ export default function SetupPage() {
   // House Rules
   const [excludeOptionalCards, setExcludeOptionalCards] = useState<boolean>(false);
   const [fiveCardLeaderDraft, setFiveCardLeaderDraft] = useState<boolean>(false);
-  const [edificesMode, setEdificesMode] = useState<"hard" | "easy">("hard");
+  const [edificesMode, setEdificesMode] = useState<"hard" | "easy">("easy");
 
   // Interactive Checklist
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
@@ -79,16 +78,16 @@ export default function SetupPage() {
   };
 
   const resetDefaults = () => {
-    setPlayerCount(4);
+    setPlayerCount(3);
     setMode("single");
-    setCities(false);
+    setCities(true);
     setLeaders(false);
     setEdifices(false);
     setWithDiplomacy(true);
     setWithExperts(true);
     setExcludeOptionalCards(false);
     setFiveCardLeaderDraft(false);
-    setEdificesMode("hard");
+    setEdificesMode("easy");
     setCompletedSteps({});
   };
 
@@ -164,13 +163,13 @@ export default function SetupPage() {
       if (excludeOptionalCards) {
         removedLeadersList.push({
           name: "Aganis (Aganice), Telesilla",
-          reason: "Aggressive cards",
+          reason: "",
         });
       }
     }
 
-    // Wonder Boards Pool: Base includes base boards + Carthage
-    const baseBoardsList = [
+    // Wonder Boards Pool: 14 total boards partitioned across Base and expansions
+    const activeBoards: string[] = [
       "Alexandria",
       "Babylon",
       "Ephesos",
@@ -180,10 +179,9 @@ export default function SetupPage() {
       "Rhodos",
       "Carthage",
     ];
-
-    const activeBoards: string[] = [...baseBoardsList];
     const removedBoards: string[] = [];
 
+    // Cities boards: Petra, Byzantium, Great Wall
     if (cities) {
       activeBoards.push("Petra");
       if (withDiplomacy) {
@@ -192,19 +190,21 @@ export default function SetupPage() {
         removedBoards.push("Byzantium", "Great Wall");
       }
     } else {
-      if (!withDiplomacy) {
-        removedBoards.push("Great Wall");
-      } else {
-        activeBoards.push("Great Wall");
-      }
+      removedBoards.push("Petra", "Byzantium", "Great Wall");
     }
 
+    // Leaders boards: Roma, Abu Simbel
     if (leaders) {
       activeBoards.push("Roma", "Abu Simbel");
+    } else {
+      removedBoards.push("Roma", "Abu Simbel");
     }
 
+    // Edifices boards: Ur
     if (edifices) {
       activeBoards.push("Ur");
+    } else {
+      removedBoards.push("Ur");
     }
 
     // Edifice Participation Pawns:
@@ -257,7 +257,7 @@ export default function SetupPage() {
               Quick Setup Guide
             </h1>
             <p className="text-xs text-stone-600">
-              Quick step-by-step setup instructions for your game
+              Quick step-by-step setup instructions
             </p>
           </div>
 
@@ -606,13 +606,10 @@ export default function SetupPage() {
                       <Circle className="w-5 h-5 text-stone-400 shrink-0" />
                     )}
                   </button>
-                  <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 1.</span> Cards
+                  <CardTitle className="text-sm sm:text-base font-bold text-black font-mono">
+                    Step 1. Cards
                   </CardTitle>
                 </div>
-                <Badge variant="outline" className="text-[11px] font-mono bg-[#F5ECE5] text-[#5D4037] border-[#DFD1C7]">
-                  Deal {calc.cardsPerPlayer} / player
-                </Badge>
               </div>
             </CardHeader>
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
@@ -644,51 +641,44 @@ export default function SetupPage() {
                 {cities && (
                   <p>
                     • <strong>Black City cards:</strong>{" "}
-                    {calc.removedCitiesCards.length > 0 && (
-                      <span className="text-red-700 font-medium mr-1">
-                        Remove: {calc.removedCitiesCards.join(", ")} first.
-                      </span>
+                    {calc.removedCitiesCards.length > 0 ? (
+                      <>
+                        First remove <span className="text-red-700 font-medium">{calc.removedCitiesCards.join(", ")}</span>.{" "}
+                        Then randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
+                      </>
+                    ) : (
+                      <>
+                        Randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
+                      </>
                     )}
-                    Randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
                   </p>
                 )}
 
-                {/* Leaders: remove first (with conditional tips), then deal */}
+                {/* Leaders: remove first, then deal */}
                 {leaders && (
-                  <div className="pt-1.5 border-t border-[#E5D7CE]/80 space-y-1">
-                    <p>
-                      • <strong>Leaders:</strong>
-                    </p>
+                  <p>
+                    • <strong>Leaders:</strong>{" "}
                     {calc.removedLeadersList.length > 0 ? (
-                      <div className="pl-3 space-y-0.5">
-                        <span className="text-red-700 font-medium block">
-                          First remove from deck:
-                        </span>
-                        <ul className="list-disc pl-4 space-y-0.5 text-stone-700">
-                          {calc.removedLeadersList.map((l, i) => (
-                            <li key={i}>
-                              <strong>{l.name}</strong> ({l.reason})
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <>
+                        First remove{" "}
+                        <span className="text-red-700 font-medium">
+                          {calc.removedLeadersList
+                            .map((l) => (l.reason ? `${l.name} (${l.reason})` : l.name))
+                            .join("; ")}
+                        </span>.{" "}
+                        Then deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return remaining leaders to the box.
+                      </>
                     ) : (
-                      <p className="pl-3 text-stone-600">
-                        No leaders removed (use full Leaders deck).
-                      </p>
+                      <>
+                        Deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return remaining leaders to the box.
+                      </>
                     )}
-                    <p className="pl-3 pt-0.5">
-                      Deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return unused Leaders to the box.
-                    </p>
-                    <p className="pl-3 text-[11px] text-purple-900 font-medium">
-                      ★ Before Age I deal: conduct Leader Recruitment (play 1 leader, tuck under wonder, or discard for 3 coins).
-                    </p>
-                  </div>
+                  </p>
                 )}
 
                 {/* Edifices */}
                 {edifices && (
-                  <p className="pt-1.5 border-t border-[#E5D7CE]/80">
+                  <p>
                     • <strong>Edifices / Projects:</strong> Randomly draw 1 project per Age and place in the table center, <strong>Project side up</strong>. Place <strong>{calc.edificePawnsPerAge} tokens (pawns)</strong> on each project. Return extra pawns to the box.
                   </p>
                 )}
@@ -724,8 +714,8 @@ export default function SetupPage() {
                       <Circle className="w-5 h-5 text-stone-400 shrink-0" />
                     )}
                   </button>
-                  <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 2.</span> Boards
+                  <CardTitle className="text-sm sm:text-base font-bold text-black font-mono">
+                    Step 2. Boards
                   </CardTitle>
                 </div>
               </div>
@@ -735,11 +725,9 @@ export default function SetupPage() {
                 <p>
                   • <strong>Boards to include:</strong> {calc.activeBoards.join(", ")}.
                 </p>
-                {calc.removedBoards.length > 0 && (
-                  <p className="text-red-700 font-medium">
-                    • <strong>Boards to remove:</strong> {calc.removedBoards.join(", ")} (diplomacy boards excluded).
-                  </p>
-                )}
+                <p className="text-red-700 font-medium">
+                  • <strong>Boards to remove:</strong> {calc.removedBoards.length > 0 ? calc.removedBoards.join(", ") : "None"}.
+                </p>
               </div>
 
               <p>
@@ -766,13 +754,10 @@ export default function SetupPage() {
                       <Circle className="w-5 h-5 text-stone-400 shrink-0" />
                     )}
                   </button>
-                  <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 3.</span> Coins
+                  <CardTitle className="text-sm sm:text-base font-bold text-black font-mono">
+                    Step 3. Coins
                   </CardTitle>
                 </div>
-                <Badge variant="outline" className="text-[11px] font-mono bg-[#F5ECE5] text-[#5D4037] border-[#DFD1C7]">
-                  {calc.startingCoins} Coins Each
-                </Badge>
               </div>
             </CardHeader>
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
@@ -781,7 +766,7 @@ export default function SetupPage() {
                   • Each player takes <strong>{calc.startingCoins} Coins</strong> from the supply{edifices && edificesMode === "easy" ? " (+1 extra coin for Edifices Easy Mode)" : ""}.
                 </p>
                 <p>
-                  • Put remaining 1, 3{leaders || cities ? ", and 6" : ""} coins in the center bank.
+                  • Put remaining coins in the center bank.
                 </p>
                 <p>
                   • Place Military Conflict tokens in the center reserve.
