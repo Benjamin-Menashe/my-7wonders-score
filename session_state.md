@@ -24,6 +24,17 @@ Maintain and enhance the companion scoring and rules web application for the boa
   - Rulebook PDFs consolidated in `rules_pdf/`.
   - Historical CSVs and bootstrap scripts archived in `data_archive/`.
   - Root directory cleaned down to application files (`wonderscore/`), `rules_pdf/`, `helpers/`, `data_archive/`, and deployment docs.
+- **Table Setup Companion (`/setup`)**:
+  - Added dedicated **Setup** page accessible directly from the header navigation (to the left of Rules).
+  - Aligned UI theme and background with main page (`bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0]`, warm parchment aesthetic, dark stone/brown `#5D4037` headers and accents).
+  - Matched all category icons to the scoring sub-menus (🪙 Wealth, 🎴 Cards, 👥 Guilds, 🏰 Cities, 👑 Leaders, 🏗️ Edifices/Projects, 🔶 Wonder Boards).
+  - Streamlined configuration controls: compact multi-button per line player count selector (3–8), mode toggle (Single vs Team), expansion toggles (Cities w/ or w/o diplomacy, Leaders w/ or w/o experts, Edifices 3 or 4 coins), and house rules (remove aggressive cards, 5-card draft).
+  - Compact at-a-glance KPI dashboard (Starting Money, Hand / Turns, Age III Guilds; board pool size removed).
+  - Shortened, concise 3-step setup instructions:
+    - **Step 1: Build Decks & Deal**: Base cards up to player count; Guilds (N+2, or 9 for 8p; Gamers Guild removed in Team); Black City cards (N per Age, or 7 for 8p; diplomacy/aggressive removals); Leaders (conditional sorting tips: crown for experts when w/o experts, knife for city leaders when w/o cities; removals; draft rules); Deal cards (7 or 8 per player, passing directions); Edifice projects (1 per Age, Project side up, pawns: N-1 for 3-4p, N-2 for 5-7p, 5 for 8p).
+    - **Step 2: Wonder Boards: Build & Deal**: Eligible boards pool (Base includes 7 base + Carthage; Cities adds Petra, Byzantium, Great Wall; Leaders adds Roma, Abu Simbel; Edifices adds Ur; remove Byzantium and Great Wall if no diplomacy); deal 1 per player, Day or Night side.
+    - **Step 3: Give Out Money**: 3 or 6 coins per player (or 4 if Edifices beginner); bank reserves and tokens.
+    - Interactive checkoff system for tracking setup progress at the table.
 - **Recent Build Logs**:
   ```
   > wonderscore@0.1.0 build
@@ -31,11 +42,11 @@ Maintain and enhance the companion scoring and rules web application for the boa
 
   ▲ Next.js 16.2.6 (Turbopack)
     Creating an optimized production build ...
-  ✓ Compiled successfully in 2.9s
+  ✓ Compiled successfully in 3.5s
     Running TypeScript ...
-    Finished TypeScript in 3.0s ...
+    Finished TypeScript in 4.6s ...
     Collecting page data using 11 workers ...
-  ✓ Generating static pages using 11 workers (12/12) in 289ms
+  ✓ Generating static pages using 11 workers (13/13) in 301ms
     Finalizing page optimization ...
 
   Route (app)
@@ -50,7 +61,8 @@ Maintain and enhance the companion scoring and rules web application for the boa
   ├ ○ /auth/login
   ├ ○ /auth/register
   ├ ○ /help
-  └ ○ /profile
+  ├ ○ /profile
+  └ ○ /setup
 
   ○  (Static)   prerendered as static content
   ƒ  (Dynamic)  server-rendered on demand

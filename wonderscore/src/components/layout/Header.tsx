@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { HelpCircle, BarChart2, ArrowLeft } from "lucide-react";
+import { HelpCircle, BarChart2, ArrowLeft, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
@@ -39,14 +39,41 @@ export default function Header() {
 
         {/* Right - Actions */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 justify-end">
+          <Link href="/setup">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={`hover:bg-white/10 hover:text-white h-8 px-1.5 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm ${
+                pathname === "/setup" ? "text-amber-400 bg-white/5" : "text-white"
+              }`} 
+              title="Setup Guide"
+            >
+              <SlidersHorizontal className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Setup</span>
+            </Button>
+          </Link>
           <Link href="/help">
-            <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white h-8 px-2 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm" title="Help & Rules">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={`hover:bg-white/10 hover:text-white h-8 px-1.5 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm ${
+                pathname === "/help" ? "text-amber-400 bg-white/5" : "text-white"
+              }`} 
+              title="Help & Rules"
+            >
               <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Rules</span>
             </Button>
           </Link>
           <Link href="/profile">
-            <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white h-8 px-2 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm" title="My Profile & Stats">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={`hover:bg-white/10 hover:text-white h-8 px-1.5 sm:px-2.5 flex items-center gap-1 sm:gap-1.5 font-semibold text-xs sm:text-sm ${
+                pathname === "/profile" ? "text-amber-400 bg-white/5" : "text-white"
+              }`} 
+              title="My Profile & Stats"
+            >
               <BarChart2 className="w-4 h-4 text-amber-200/90 shrink-0" />
               <span>Stats</span>
             </Button>
