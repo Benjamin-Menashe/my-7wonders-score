@@ -214,8 +214,8 @@ export const rulesData = [
           "- **5 players**: 4 pawns",
           "- **6 players**: 5 pawns",
           "- **7 players**: 6 pawns",
-          "3. **Token Reserve**: Place Edifice Debt tokens (-2, -3, -5) in the central supply.",
-          "Beginner Variant: Each player begins the game with 4 Coins instead of 3."
+          "3. **Token Reserve**: Place Edifice Debt tokens in the central supply.",
+          "Easy Mode: Each player begins the game with +1 extra Coin (**4 Coins** instead of 3; or **7 Coins** if playing with Leaders) to afford participating in early Edifice construction projects."
         ]
       },
       {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { 
   Users, 
   Coins, 
@@ -9,12 +8,7 @@ import {
   CheckCircle2, 
   Circle, 
   RotateCcw, 
-  ArrowRight, 
-  SlidersHorizontal,
-  BookOpen,
-  Building2,
-  Crown,
-  Landmark
+  SlidersHorizontal
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
@@ -38,7 +32,7 @@ export default function SetupPage() {
   // House Rules
   const [excludeOptionalCards, setExcludeOptionalCards] = useState<boolean>(false);
   const [fiveCardLeaderDraft, setFiveCardLeaderDraft] = useState<boolean>(false);
-  const [edificesBeginner, setEdificesBeginner] = useState<boolean>(false);
+  const [edificesMode, setEdificesMode] = useState<"hard" | "easy">("hard");
 
   // Interactive Checklist
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
@@ -94,7 +88,7 @@ export default function SetupPage() {
     setWithExperts(true);
     setExcludeOptionalCards(false);
     setFiveCardLeaderDraft(false);
-    setEdificesBeginner(false);
+    setEdificesMode("hard");
     setCompletedSteps({});
   };
 
@@ -102,17 +96,14 @@ export default function SetupPage() {
   const calc = useMemo(() => {
     const isEightPlayers = playerCount === 8;
     
-    // Starting Treasury
-    let startingCoins = 3;
-    if (leaders) {
-      startingCoins = 6;
-    } else if (edifices && edificesBeginner) {
-      startingCoins = 4;
+    // Starting Treasury: 3 standard, 6 with Leaders. Edifices Easy mode adds +1 extra coin (4 without leaders, 7 with leaders).
+    let startingCoins = leaders ? 6 : 3;
+    if (edifices && edificesMode === "easy") {
+      startingCoins += 1;
     }
 
     // Dealing & Hand Size
     const cardsPerPlayer = cities && !isEightPlayers ? 8 : 7;
-    const turnsPerAge = cities && !isEightPlayers ? 7 : 6;
 
     // Guilds to draw: n + 2 (unless 8 players, then 7 + 2 = 9)
     const guildsDrawn = isEightPlayers ? 9 : playerCount + 2;
@@ -121,13 +112,11 @@ export default function SetupPage() {
     const blackCardsPerAge = cities ? (isEightPlayers ? 7 : playerCount) : 0;
 
     // Base Cards required
-    const baseCardRequirementDesc = isEightPlayers
-      ? "all cards marked 3+, 4+, 5+, 6+, and 7+"
-      : `cards with player count ≤ ${playerCount} (remove ${
-          Array.from({ length: 7 - playerCount }, (_, i) => playerCount + 1 + i)
-            .map((n) => `${n}+`)
-            .join(", ")
-        })`;
+    const removedBaseCardsDesc = isEightPlayers
+      ? ""
+      : Array.from({ length: 7 - playerCount }, (_, i) => playerCount + 1 + i)
+          .map((n) => `${n}+`)
+          .join(", ");
 
     // Removed Cities cards
     const removedCitiesCards: string[] = [];
@@ -151,30 +140,30 @@ export default function SetupPage() {
       if (!withExperts) {
         removedLeadersList.push({
           name: "15 Expert leaders",
-          reason: "w/o Expert leaders (crown in bottom-left corner)",
+          reason: "Without Expert leaders; Experts have a crown in bottom-left corner",
         });
       }
       if (!cities) {
         removedLeadersList.push({
           name: "6 Bonus City leaders",
-          reason: "w/o Cities (knife in bottom-left corner)",
+          reason: "Without Cities; City leaders have a knife in bottom-left corner",
         });
       }
       if (mode === "team") {
         removedLeadersList.push({
           name: "Archimedes, Hatshepsut, Makeda, Midas",
-          reason: "Team Play",
+          reason: "Team play",
         });
       }
       if (!withDiplomacy) {
         removedLeadersList.push({
           name: "Aspasia",
-          reason: "Diplomacy-Free",
+          reason: "Diplomacy-free",
         });
       }
       if (excludeOptionalCards) {
         removedLeadersList.push({
-          name: "Aganis (Aganice) & Telesilla",
+          name: "Aganis (Aganice), Telesilla",
           reason: "Aggressive cards",
         });
       }
@@ -219,41 +208,26 @@ export default function SetupPage() {
     }
 
     // Edifice Participation Pawns:
-    // n-1 (3-4 players)
-    // n-2 (5-7 players)
-    // 5 (8 players)
+    // n-1 (3-4 players), n-2 (5-7 players), 5 (8 players)
     let edificePawnsPerAge = playerCount - 1;
-    let edificePawnsFormula = `${playerCount} - 1`;
     if (playerCount >= 5 && playerCount <= 7) {
       edificePawnsPerAge = playerCount - 2;
-      edificePawnsFormula = `${playerCount} - 2`;
     } else if (playerCount === 8) {
       edificePawnsPerAge = 5;
-      edificePawnsFormula = "8 players rule";
     }
-
-    // Sorting tips conditions (Requirement 1):
-    // "Experts have crown in bottom-left corner" -> only if Leaders is played without experts
-    const showExpertTip = leaders && !withExperts;
-    // "City leaders have knife in bottom-left corner" -> only if Leaders is played without Cities
-    const showCityLeaderTip = leaders && !cities;
 
     return {
       isEightPlayers,
       startingCoins,
       cardsPerPlayer,
-      turnsPerAge,
       guildsDrawn,
       blackCardsPerAge,
-      baseCardRequirementDesc,
+      removedBaseCardsDesc,
       removedCitiesCards,
       removedLeadersList,
       activeBoards,
       removedBoards,
       edificePawnsPerAge,
-      edificePawnsFormula,
-      showExpertTip,
-      showCityLeaderTip,
     };
   }, [
     playerCount,
@@ -265,7 +239,7 @@ export default function SetupPage() {
     withExperts,
     excludeOptionalCards,
     fiveCardLeaderDraft,
-    edificesBeginner,
+    edificesMode,
   ]);
 
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
@@ -280,10 +254,10 @@ export default function SetupPage() {
           <div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#5D4037] flex items-center gap-2">
               <SlidersHorizontal className="w-5 h-5 text-[#8D6E63]" />
-              Setup Guide
+              Quick Setup Guide
             </h1>
             <p className="text-xs text-stone-600">
-              Direct, step-by-step setup instructions for your game.
+              Quick step-by-step setup instructions for your game
             </p>
           </div>
 
@@ -292,28 +266,18 @@ export default function SetupPage() {
               variant="outline"
               size="sm"
               onClick={resetDefaults}
-              className="text-stone-700 bg-white border-[#D7CCC8] hover:bg-stone-100 text-xs h-7 px-2"
+              className="text-stone-700 bg-white border-[#D7CCC8] hover:bg-stone-100 text-xs h-7 px-2.5 font-medium"
               title="Reset configuration"
             >
               <RotateCcw className="w-3 h-3 mr-1 text-stone-500" />
               Reset
             </Button>
-            <Link href="/help">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-[#5D4037] hover:bg-stone-200/60 text-xs h-7 px-2"
-              >
-                <BookOpen className="w-3 h-3 mr-1" />
-                Rules
-              </Button>
-            </Link>
           </div>
         </div>
 
-        {/* 1. Configuration Panel (Edge-to-edge, centered & clean) */}
+        {/* 1. Configuration Panel */}
         <div className="bg-white border border-[#E5D7CE] rounded-xl p-3 sm:p-4 shadow-xs space-y-3">
-          {/* Row 1: Players & Mode side by side */}
+          {/* Row 1: Players & Mode */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-center">
             {/* Player Count: 7 cols on desktop */}
             <div className="sm:col-span-7 flex flex-col gap-1">
@@ -353,7 +317,7 @@ export default function SetupPage() {
                 <button
                   type="button"
                   onClick={() => handleModeChange("single")}
-                  className={`h-7 w-full rounded text-xs font-semibold transition-colors flex items-center justify-center ${
+                  className={`h-8 w-full rounded text-xs font-semibold transition-colors flex items-center justify-center ${
                     mode === "single"
                       ? "bg-[#5D4037] text-white shadow-xs"
                       : "text-stone-700 hover:text-stone-900"
@@ -364,160 +328,218 @@ export default function SetupPage() {
                 <button
                   type="button"
                   onClick={() => handleModeChange("team")}
-                  className={`h-7 w-full rounded text-xs font-semibold transition-colors flex items-center justify-center ${
+                  className={`h-8 w-full rounded text-xs font-semibold transition-colors flex items-center justify-center ${
                     mode === "team"
                       ? "bg-[#5D4037] text-white shadow-xs"
                       : "text-stone-700 hover:text-stone-900"
                   }`}
                 >
-                  Team (2v2)
+                  Team
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Row 2: Expansions (3 balanced edge-to-edge cards) */}
-          <div className="space-y-1 pt-1 border-t border-[#F0E4DC]">
+          {/* Row 2: Expansions with clean Slider Buttons */}
+          <div className="space-y-1.5 pt-1 border-t border-[#F0E4DC]">
             <span className="text-[11px] font-bold text-[#8D6E63] uppercase tracking-wider block">
               Expansions
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
-              {/* Cities */}
-              <div
-                className={`p-2 rounded-lg border text-xs transition-all flex items-center justify-between ${
-                  cities
-                    ? "bg-[#FBF6F3] border-[#8D6E63] shadow-xs"
-                    : "bg-white border-stone-200 hover:border-stone-300"
-                }`}
-              >
-                <label className="flex items-center gap-1.5 cursor-pointer font-semibold text-stone-900 select-none">
-                  <input
-                    type="checkbox"
-                    checked={cities}
-                    onChange={(e) => handleCitiesChange(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
-                  />
-                  <Building2 className="w-3.5 h-3.5 text-[#5D4037] shrink-0" />
-                  <span>Cities</span>
-                </label>
-                {cities && (
-                  <button
-                    type="button"
-                    onClick={() => setWithDiplomacy(!withDiplomacy)}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition-colors ${
-                      withDiplomacy
-                        ? "bg-[#EAE0D8] text-[#5D4037] border-[#D7CCC8]"
-                        : "bg-red-50 text-red-700 border-red-200"
-                    }`}
-                    title="Toggle Diplomacy"
-                  >
-                    {withDiplomacy ? "w/ diplomacy" : "w/o diplomacy"}
-                  </button>
-                )}
+            {/* 3 Expansions on the same line with slider directly below each */}
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full items-start">
+              {/* Column 1: Cities */}
+              <div className="flex flex-col gap-1 w-full">
+                <button
+                  type="button"
+                  onClick={() => handleCitiesChange(!cities)}
+                  className={`h-8.5 sm:h-9 w-full rounded-md font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 px-1 ${
+                    cities
+                      ? "bg-[#5D4037] text-white shadow-xs ring-1 ring-[#5D4037]"
+                      : "bg-[#F5ECE5] text-stone-800 hover:bg-[#EBDDD4] border border-[#DFD1C7]"
+                  }`}
+                >
+                  <span>🏰 Cities</span>
+                </button>
+
+                <div
+                  className={`flex flex-col items-center gap-0.5 bg-[#FAF4EF] p-1 rounded-md border border-[#EDE2D8] transition-opacity ${
+                    !cities ? "opacity-40 pointer-events-none select-none" : ""
+                  }`}
+                >
+                  <span className="text-[10px] font-bold text-[#8D6E63] uppercase tracking-wider">
+                    Diplomacy
+                  </span>
+                  <div className="grid grid-cols-2 gap-0.5 bg-[#F5ECE5] p-0.5 rounded w-full border border-[#DFD1C7]">
+                    <button
+                      type="button"
+                      disabled={!cities}
+                      onClick={() => setWithDiplomacy(true)}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        withDiplomacy && cities
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      With
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!cities}
+                      onClick={() => setWithDiplomacy(false)}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        !withDiplomacy && cities
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      Without
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* Leaders */}
-              <div
-                className={`p-2 rounded-lg border text-xs transition-all flex items-center justify-between ${
-                  leaders
-                    ? "bg-[#FBF6F3] border-[#8D6E63] shadow-xs"
-                    : "bg-white border-stone-200 hover:border-stone-300"
-                }`}
-              >
-                <label className="flex items-center gap-1.5 cursor-pointer font-semibold text-stone-900 select-none">
-                  <input
-                    type="checkbox"
-                    checked={leaders}
-                    onChange={(e) => setLeaders(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
-                  />
-                  <Crown className="w-3.5 h-3.5 text-[#5D4037] shrink-0" />
-                  <span>Leaders</span>
-                </label>
-                {leaders && (
-                  <button
-                    type="button"
-                    onClick={() => setWithExperts(!withExperts)}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition-colors ${
-                      withExperts
-                        ? "bg-[#EAE0D8] text-[#5D4037] border-[#D7CCC8]"
-                        : "bg-stone-100 text-stone-600 border-stone-300"
-                    }`}
-                    title="Toggle Expert leaders"
-                  >
-                    {withExperts ? "w/ experts" : "w/o experts"}
-                  </button>
-                )}
+              {/* Column 2: Leaders */}
+              <div className="flex flex-col gap-1 w-full">
+                <button
+                  type="button"
+                  onClick={() => setLeaders(!leaders)}
+                  className={`h-8.5 sm:h-9 w-full rounded-md font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 px-1 ${
+                    leaders
+                      ? "bg-[#5D4037] text-white shadow-xs ring-1 ring-[#5D4037]"
+                      : "bg-[#F5ECE5] text-stone-800 hover:bg-[#EBDDD4] border border-[#DFD1C7]"
+                  }`}
+                >
+                  <span>👑 Leaders</span>
+                </button>
+
+                <div
+                  className={`flex flex-col items-center gap-0.5 bg-[#FAF4EF] p-1 rounded-md border border-[#EDE2D8] transition-opacity ${
+                    !leaders ? "opacity-40 pointer-events-none select-none" : ""
+                  }`}
+                >
+                  <span className="text-[10px] font-bold text-[#8D6E63] uppercase tracking-wider">
+                    Experts
+                  </span>
+                  <div className="grid grid-cols-2 gap-0.5 bg-[#F5ECE5] p-0.5 rounded w-full border border-[#DFD1C7]">
+                    <button
+                      type="button"
+                      disabled={!leaders}
+                      onClick={() => setWithExperts(true)}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        withExperts && leaders
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      With
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!leaders}
+                      onClick={() => setWithExperts(false)}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        !withExperts && leaders
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      Without
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* Edifices */}
-              <div
-                className={`p-2 rounded-lg border text-xs transition-all flex items-center justify-between ${
-                  edifices
-                    ? "bg-[#FBF6F3] border-[#8D6E63] shadow-xs"
-                    : "bg-white border-stone-200 hover:border-stone-300"
-                }`}
-              >
-                <label className="flex items-center gap-1.5 cursor-pointer font-semibold text-stone-900 select-none">
-                  <input
-                    type="checkbox"
-                    checked={edifices}
-                    onChange={(e) => setEdifices(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
-                  />
-                  <Landmark className="w-3.5 h-3.5 text-[#5D4037] shrink-0" />
-                  <span>Edifices</span>
-                </label>
-                {edifices && !leaders && (
-                  <button
-                    type="button"
-                    onClick={() => setEdificesBeginner(!edificesBeginner)}
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition-colors ${
-                      edificesBeginner
-                        ? "bg-amber-100 text-amber-800 border-amber-300"
-                        : "bg-stone-100 text-stone-600 border-stone-300"
-                    }`}
-                    title="Beginner 4 Coins Variant"
-                  >
-                    {edificesBeginner ? "4 coins" : "3 coins"}
-                  </button>
-                )}
+              {/* Column 3: Edifices */}
+              <div className="flex flex-col gap-1 w-full">
+                <button
+                  type="button"
+                  onClick={() => setEdifices(!edifices)}
+                  className={`h-8.5 sm:h-9 w-full rounded-md font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 px-1 ${
+                    edifices
+                      ? "bg-[#5D4037] text-white shadow-xs ring-1 ring-[#5D4037]"
+                      : "bg-[#F5ECE5] text-stone-800 hover:bg-[#EBDDD4] border border-[#DFD1C7]"
+                  }`}
+                >
+                  <span>🏗️ Edifices</span>
+                </button>
+
+                <div
+                  className={`flex flex-col items-center gap-0.5 bg-[#FAF4EF] p-1 rounded-md border border-[#EDE2D8] transition-opacity ${
+                    !edifices ? "opacity-40 pointer-events-none select-none" : ""
+                  }`}
+                >
+                  <span className="text-[10px] font-bold text-[#8D6E63] uppercase tracking-wider">
+                    Mode
+                  </span>
+                  <div className="grid grid-cols-2 gap-0.5 bg-[#F5ECE5] p-0.5 rounded w-full border border-[#DFD1C7]">
+                    <button
+                      type="button"
+                      disabled={!edifices}
+                      onClick={() => setEdificesMode("easy")}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        edificesMode === "easy" && edifices
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      Easy
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!edifices}
+                      onClick={() => setEdificesMode("hard")}
+                      className={`h-6 text-[10px] font-bold rounded transition-all flex items-center justify-center ${
+                        edificesMode === "hard" && edifices
+                          ? "bg-[#5D4037] text-white shadow-xs"
+                          : "text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      Hard
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Row 3: House Rules (Clean & edge-to-edge) */}
+          {/* Row 3: House Rules */}
           <div className="pt-2 border-t border-[#F0E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span className="text-[11px] font-bold text-[#8D6E63] uppercase tracking-wider shrink-0">
               House Rules
             </span>
             <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-              <label className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 cursor-pointer bg-[#F8F1EB] hover:bg-[#F2E7DF] px-2.5 py-1 rounded border border-[#DFD1C7] select-none text-[11px] font-medium text-stone-800 transition-colors">
+              <label className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 cursor-pointer bg-[#F8F1EB] hover:bg-[#F2E7DF] px-2.5 py-1.5 min-h-[32px] rounded border border-[#DFD1C7] select-none text-[11px] font-medium text-stone-800 transition-colors">
                 <input
                   type="checkbox"
                   checked={excludeOptionalCards}
                   onChange={(e) => setExcludeOptionalCards(e.target.checked)}
-                  className="w-3 h-3 rounded text-[#5D4037] focus:ring-[#5D4037]"
+                  className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
                 />
-                <span>Remove aggressive cards</span>
+                <span>Remove cards</span>
               </label>
 
-              {leaders && (
-                <label className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 cursor-pointer bg-[#F8F1EB] hover:bg-[#F2E7DF] px-2.5 py-1 rounded border border-[#DFD1C7] select-none text-[11px] font-medium text-stone-800 transition-colors">
-                  <input
-                    type="checkbox"
-                    checked={fiveCardLeaderDraft}
-                    onChange={(e) => setFiveCardLeaderDraft(e.target.checked)}
-                    className="w-3 h-3 rounded text-[#5D4037] focus:ring-[#5D4037]"
-                  />
-                  <span>5-card draft</span>
-                </label>
-              )}
+              <label
+                className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 py-1.5 min-h-[32px] rounded border select-none text-[11px] font-medium transition-colors ${
+                  !leaders
+                    ? "opacity-50 cursor-not-allowed bg-stone-100 text-stone-400 border-stone-200"
+                    : "cursor-pointer bg-[#F8F1EB] hover:bg-[#F2E7DF] text-stone-800 border-[#DFD1C7]"
+                }`}
+                title={!leaders ? "Enable Leaders to activate 5-card draft" : undefined}
+              >
+                <input
+                  type="checkbox"
+                  disabled={!leaders}
+                  checked={leaders && fiveCardLeaderDraft}
+                  onChange={(e) => setFiveCardLeaderDraft(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037] disabled:opacity-50"
+                />
+                <span>5-card leader draft</span>
+              </label>
             </div>
           </div>
         </div>
 
-        {/* 2. Smaller At-a-Glance Dashboard (Edge-to-edge, centered, no board pool) */}
+        {/* 2. Smaller At-a-Glance Dashboard (Edge-to-edge, centered, starting cards per hand) */}
         <div className="grid grid-cols-3 gap-2 sm:gap-2.5 w-full">
           <div className="bg-white border border-[#E5D7CE] rounded-lg py-2 px-2 sm:px-3 text-center shadow-xs flex flex-col items-center justify-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-stone-500 font-medium mb-0.5">
@@ -532,10 +554,10 @@ export default function SetupPage() {
           <div className="bg-white border border-[#E5D7CE] rounded-lg py-2 px-2 sm:px-3 text-center shadow-xs flex flex-col items-center justify-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-stone-500 font-medium mb-0.5">
               <Layers className="w-3.5 h-3.5 text-[#8D6E63] shrink-0" />
-              <span>Hand / Turns</span>
+              <span>Cards per Hand</span>
             </div>
             <div className="text-sm sm:text-base font-bold text-[#5D4037]">
-              {calc.cardsPerPlayer} Cards <span className="text-[10px] font-normal text-stone-500">({calc.turnsPerAge}t)</span>
+              {calc.cardsPerPlayer} Cards
             </div>
           </div>
 
@@ -566,7 +588,7 @@ export default function SetupPage() {
             )}
           </div>
 
-          {/* STEP 1: Build Decks & Deal */}
+          {/* STEP 1: Cards */}
           <Card
             className={`border transition-all ${
               completedSteps["step1"]
@@ -585,7 +607,7 @@ export default function SetupPage() {
                     )}
                   </button>
                   <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 1.</span> Build Decks & Deal
+                    <span className="text-[#8D6E63] font-mono">Step 1.</span> Cards
                   </CardTitle>
                 </div>
                 <Badge variant="outline" className="text-[11px] font-mono bg-[#F5ECE5] text-[#5D4037] border-[#DFD1C7]">
@@ -595,81 +617,96 @@ export default function SetupPage() {
             </CardHeader>
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
               <div className="space-y-1.5 bg-[#FAF4EF] rounded-lg p-2.5 border border-[#EDE2D8]">
+                {/* Base Cards: remove first, then keep */}
                 <p>
-                  • <strong>Base cards:</strong> Keep {calc.baseCardRequirementDesc}. Return the rest to the box.
-                </p>
-
-                <p>
-                  • <strong>Guilds:</strong> Randomly draw <strong>{calc.guildsDrawn} purple cards</strong> ({calc.isEightPlayers ? "7 + 2 = 9" : `${playerCount} + 2`}) for Age III.{" "}
-                  {mode === "team" && (
-                    <span className="text-red-700 font-semibold">
-                      (Remove Gamers Guild first).
+                  • <strong>Base cards:</strong>{" "}
+                  {calc.isEightPlayers ? (
+                    <span>Keep all cards marked 3+ through 7+ (no base cards removed).</span>
+                  ) : (
+                    <span>
+                      Remove cards marked {calc.removedBaseCardsDesc} and return them to the box. Keep cards with player count ≤ {playerCount}.
                     </span>
-                  )}{" "}
-                  Return remaining Guilds to the box.
+                  )}
                 </p>
 
+                {/* Guilds: remove first (if team), then randomly draw */}
+                <p>
+                  • <strong>Guilds:</strong>{" "}
+                  {mode === "team" && (
+                    <span className="text-red-700 font-semibold mr-1">
+                      Remove Gamers Guild first.
+                    </span>
+                  )}
+                  Randomly draw <strong>{calc.guildsDrawn} purple cards</strong> for Age III. Return remaining Guilds to the box.
+                </p>
+
+                {/* Black City Cards: remove first, then randomly draw */}
                 {cities && (
                   <p>
-                    • <strong>Black City cards:</strong> Randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age ({calc.isEightPlayers ? "7 cards" : `${playerCount} cards`}).{" "}
+                    • <strong>Black City cards:</strong>{" "}
                     {calc.removedCitiesCards.length > 0 && (
-                      <span className="text-red-700 font-medium">
-                        Remove: {calc.removedCitiesCards.join(", ")}.
+                      <span className="text-red-700 font-medium mr-1">
+                        Remove: {calc.removedCitiesCards.join(", ")} first.
                       </span>
                     )}
+                    Randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
                   </p>
                 )}
 
+                {/* Leaders: remove first (with conditional tips), then deal */}
                 {leaders && (
                   <div className="pt-1.5 border-t border-[#E5D7CE]/80 space-y-1">
                     <p>
                       • <strong>Leaders:</strong>
-                      {(calc.showExpertTip || calc.showCityLeaderTip) && (
-                        <span className="text-stone-500 text-[11px] ml-1.5">
-                          (Sorting tip:{" "}
-                          {calc.showExpertTip && "Experts have a crown in bottom-left corner"}
-                          {calc.showExpertTip && calc.showCityLeaderTip && "; "}
-                          {calc.showCityLeaderTip && "City leaders have a knife in bottom-left corner"}
-                          )
-                        </span>
-                      )}
                     </p>
-                    {calc.removedLeadersList.length > 0 && (
-                      <p className="text-red-700 font-medium pl-3">
-                        Remove: {calc.removedLeadersList.map((l) => `${l.name} (${l.reason})`).join("; ")}.
+                    {calc.removedLeadersList.length > 0 ? (
+                      <div className="pl-3 space-y-0.5">
+                        <span className="text-red-700 font-medium block">
+                          First remove from deck:
+                        </span>
+                        <ul className="list-disc pl-4 space-y-0.5 text-stone-700">
+                          {calc.removedLeadersList.map((l, i) => (
+                            <li key={i}>
+                              <strong>{l.name}</strong> ({l.reason})
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <p className="pl-3 text-stone-600">
+                        No leaders removed (use full Leaders deck).
                       </p>
                     )}
-                    <p className="pl-3">
-                      Deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1, pass to the <strong>right ↺</strong> until 4 are kept
-                      {fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}.
+                    <p className="pl-3 pt-0.5">
+                      Deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return unused Leaders to the box.
+                    </p>
+                    <p className="pl-3 text-[11px] text-purple-900 font-medium">
+                      ★ Before Age I deal: conduct Leader Recruitment (play 1 leader, tuck under wonder, or discard for 3 coins).
                     </p>
                   </div>
                 )}
 
+                {/* Edifices */}
                 {edifices && (
                   <p className="pt-1.5 border-t border-[#E5D7CE]/80">
-                    • <strong>Edifices / Projects:</strong> Randomly draw 1 project per Age and place in the table center, <strong>Project side up</strong>. Place <strong>{calc.edificePawnsPerAge} tokens (pawns)</strong> on each project ({calc.edificePawnsFormula}). Return extra pawns to the box.
+                    • <strong>Edifices / Projects:</strong> Randomly draw 1 project per Age and place in the table center, <strong>Project side up</strong>. Place <strong>{calc.edificePawnsPerAge} tokens (pawns)</strong> on each project. Return extra pawns to the box.
                   </p>
                 )}
               </div>
 
+              {/* Sort into Age Decks & Deal */}
               <div className="bg-white rounded-lg p-2.5 border border-[#E5D7CE] space-y-1">
                 <p>
-                  • <strong>Shuffle & Deal:</strong> Shuffle each Age deck. Deal <strong>{calc.cardsPerPlayer} cards</strong> to each player.
+                  • <strong>Sort into Age decks:</strong> Sort the cards into three Age decks (Age I, Age II, Age III) combining the base cards, {calc.guildsDrawn} purple Guilds (Age III only){cities ? `, and ${calc.blackCardsPerAge} black cards per Age` : ""}. Shuffle each Age deck thoroughly.
                 </p>
-                <p className="text-[11px] text-stone-600">
-                  Pass direction: Age I to <strong>left ↻</strong>, Age II to <strong>right ↺</strong>, Age III to <strong>left ↻</strong>.
+                <p>
+                  • <strong>Deal:</strong> Deal <strong>{calc.cardsPerPlayer} cards</strong> to each player for Age I. Set Age II and Age III decks aside face-down.
                 </p>
-                {leaders && (
-                  <p className="text-[11px] text-purple-900 font-medium">
-                    ★ Before Age I deal: conduct Leader Recruitment (play 1 leader, tuck for wonder, or discard for 3 coins).
-                  </p>
-                )}
               </div>
             </CardContent>
           </Card>
 
-          {/* STEP 2: Wonder board build and deal */}
+          {/* STEP 2: Boards */}
           <Card
             className={`border transition-all ${
               completedSteps["step2"]
@@ -688,25 +725,19 @@ export default function SetupPage() {
                     )}
                   </button>
                   <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 2.</span> Wonder Boards: Build & Deal
+                    <span className="text-[#8D6E63] font-mono">Step 2.</span> Boards
                   </CardTitle>
                 </div>
-                <Badge variant="outline" className="text-[11px] font-mono bg-[#F5ECE5] text-[#5D4037] border-[#DFD1C7]">
-                  {calc.activeBoards.length} in Pool
-                </Badge>
               </div>
             </CardHeader>
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
               <div className="bg-[#FAF4EF] rounded-lg p-2.5 border border-[#EDE2D8] space-y-1.5">
                 <p>
-                  • <strong>Eligible Boards Pool:</strong> {calc.activeBoards.join(", ")}.
-                </p>
-                <p className="text-[11px] text-stone-600">
-                  (Base includes 7 base boards + Carthage. {cities ? "Cities adds Petra, Byzantium, Great Wall. " : ""}{leaders ? "Leaders adds Roma, Abu Simbel. " : ""}{edifices ? "Edifices adds Ur. " : ""})
+                  • <strong>Boards to include:</strong> {calc.activeBoards.join(", ")}.
                 </p>
                 {calc.removedBoards.length > 0 && (
                   <p className="text-red-700 font-medium">
-                    • <strong>Removed:</strong> {calc.removedBoards.join(", ")} (diplomacy boards excluded).
+                    • <strong>Boards to remove:</strong> {calc.removedBoards.join(", ")} (diplomacy boards excluded).
                   </p>
                 )}
               </div>
@@ -717,7 +748,7 @@ export default function SetupPage() {
             </CardContent>
           </Card>
 
-          {/* STEP 3: Give out money */}
+          {/* STEP 3: Coins */}
           <Card
             className={`border transition-all ${
               completedSteps["step3"]
@@ -736,7 +767,7 @@ export default function SetupPage() {
                     )}
                   </button>
                   <CardTitle className="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-1.5">
-                    <span className="text-[#8D6E63] font-mono">Step 3.</span> Give Out Money
+                    <span className="text-[#8D6E63] font-mono">Step 3.</span> Coins
                   </CardTitle>
                 </div>
                 <Badge variant="outline" className="text-[11px] font-mono bg-[#F5ECE5] text-[#5D4037] border-[#DFD1C7]">
@@ -747,39 +778,27 @@ export default function SetupPage() {
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
               <div className="bg-[#FAF4EF] rounded-lg p-2.5 border border-[#EDE2D8] space-y-1">
                 <p>
-                  • Each player takes <strong>{calc.startingCoins} Coins</strong> from the supply ({leaders ? "6 Coins with Leaders" : edificesBeginner ? "4 Coins with Edifices Beginner" : "3 Coins standard"}).
+                  • Each player takes <strong>{calc.startingCoins} Coins</strong> from the supply{edifices && edificesMode === "easy" ? " (+1 extra coin for Edifices Easy Mode)" : ""}.
                 </p>
                 <p>
-                  • Put remaining coins (1, 3{leaders || cities ? ", and 6" : ""}) in the center bank.
+                  • Put remaining 1, 3{leaders || cities ? ", and 6" : ""} coins in the center bank.
                 </p>
                 <p>
-                  • Place Military Conflict tokens in the center reserve.{" "}
-                  {cities && (
-                    <span>
-                      Place Debt tokens (-1, -5){withDiplomacy ? " and Diplomacy tokens" : ""} in supply.{" "}
-                    </span>
-                  )}
-                  {edifices && <span>Place Edifice Debt tokens in supply.</span>}
+                  • Place Military Conflict tokens in the center reserve.
                 </p>
+                {cities && (
+                  <p>
+                    • Place Debt tokens{withDiplomacy ? " and Diplomacy tokens" : ""} in the reserve.
+                  </p>
+                )}
+                {edifices && (
+                  <p>
+                    • Place Edifice debt tokens in the reserve.
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Bottom CTA to Scorer */}
-        <div className="bg-white border border-[#E5D7CE] rounded-xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
-          <div>
-            <h3 className="text-xs sm:text-sm font-bold text-[#5D4037]">Finished playing?</h3>
-            <p className="text-[11px] text-stone-500">
-              Score your game at the end of Age III with automated totals.
-            </p>
-          </div>
-          <Link href="/">
-            <Button size="sm" className="bg-[#5D4037] hover:bg-[#4E342E] text-white font-semibold text-xs h-8 px-3 shrink-0">
-              Open Scorer
-              <ArrowRight className="w-3.5 h-3.5 ml-1" />
-            </Button>
-          </Link>
         </div>
       </main>
     </div>

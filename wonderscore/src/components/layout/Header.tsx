@@ -74,7 +74,7 @@ export default function Header() {
               }`} 
               title="My Profile & Stats"
             >
-              <BarChart2 className="w-4 h-4 text-amber-200/90 shrink-0" />
+              <BarChart2 className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Stats</span>
             </Button>
           </Link>

@@ -601,8 +601,8 @@ export default function HelpPage() {
       );
     }
 
-    // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City, House Rule
-    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules|Exception):\s+([\s\S]*)/i);
+    // Check for callouts: Note, Important, Reminder, Clarification, Example, Definitions, Restrictions, Neighbors, City, House Rule, Easy Mode
+    const noteMatch = trimmed.match(/^(Note|Important|Reminder|Clarification|Example|Definitions|Neighbors|City|Restrictions|House Rule|House Rules|Exception|Easy Mode|Variant):\s+([\s\S]*)/i);
     if (noteMatch) {
       const type = noteMatch[1].toUpperCase();
       const rest = noteMatch[2];
@@ -628,6 +628,9 @@ export default function HelpPage() {
       } else if (type === "HOUSE RULE" || type === "HOUSE RULES") {
         bgColor = "bg-amber-100/70 border-amber-300 text-amber-950 shadow-amber-100/40 border-2";
         icon = <Sparkles className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />;
+      } else if (type === "EASY MODE" || type === "VARIANT") {
+        bgColor = "bg-emerald-50/70 border-emerald-200 text-emerald-950 shadow-emerald-50/20";
+        icon = <Sparkles className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />;
       }
 
       const lines = rest.split("\n");
