@@ -139,13 +139,13 @@ export default function SetupPage() {
       if (!withExperts) {
         removedLeadersList.push({
           name: "15 Expert leaders",
-          reason: "Without Expert leaders; Experts have a crown in bottom-left corner",
+          reason: "crown symbol in bottom-left corner",
         });
       }
       if (!cities) {
         removedLeadersList.push({
           name: "6 Bonus City leaders",
-          reason: "Without Cities; City leaders have a knife in bottom-left corner",
+          reason: "knife symbol in bottom-left corner",
         });
       }
       if (mode === "team") {
@@ -157,12 +157,12 @@ export default function SetupPage() {
       if (!withDiplomacy) {
         removedLeadersList.push({
           name: "Aspasia",
-          reason: "Diplomacy-free",
+          reason: "",
         });
       }
-      if (excludeOptionalCards) {
+      if (excludeOptionalCards && withExperts) {
         removedLeadersList.push({
-          name: "Aganis (Aganice), Telesilla",
+          name: "Aganice, Telesilla",
           reason: "",
         });
       }
@@ -193,8 +193,8 @@ export default function SetupPage() {
       removedBoards.push("Petra", "Byzantium", "Great Wall");
     }
 
-    // Leaders boards: Roma, Abu Simbel
-    if (leaders) {
+    // Leaders boards: Roma, Abu Simbel (also removed if playing without experts)
+    if (leaders && withExperts) {
       activeBoards.push("Roma", "Abu Simbel");
     } else {
       removedBoards.push("Roma", "Abu Simbel");
@@ -206,6 +206,9 @@ export default function SetupPage() {
     } else {
       removedBoards.push("Ur");
     }
+
+    // Leaders drawn pool: 4 per player (or 5 if 5-card draft)
+    const leadersDrawn = playerCount * (fiveCardLeaderDraft ? 5 : 4);
 
     // Edifice Participation Pawns:
     // n-1 (3-4 players), n-2 (5-7 players), 5 (8 players)
@@ -222,6 +225,7 @@ export default function SetupPage() {
       cardsPerPlayer,
       guildsDrawn,
       blackCardsPerAge,
+      leadersDrawn,
       removedBaseCardsDesc,
       removedCitiesCards,
       removedLeadersList,
@@ -515,7 +519,7 @@ export default function SetupPage() {
                   onChange={(e) => setExcludeOptionalCards(e.target.checked)}
                   className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
                 />
-                <span>Remove cards</span>
+                <span>Remove unbalanced cards</span>
               </label>
 
               <label
@@ -613,8 +617,9 @@ export default function SetupPage() {
               </div>
             </CardHeader>
             <CardContent className="px-3.5 sm:px-4 pb-3.5 pt-0 space-y-2 text-xs sm:text-sm text-stone-700">
+              {/* Box 1: Card Preparation */}
               <div className="space-y-1.5 bg-[#FAF4EF] rounded-lg p-2.5 border border-[#EDE2D8]">
-                {/* Base Cards: remove first, then keep */}
+                {/* Base Cards: remove first, then sort */}
                 <p>
                   • <strong>Base cards:</strong>{" "}
                   {calc.isEightPlayers ? (
@@ -623,42 +628,39 @@ export default function SetupPage() {
                     <span>
                       Remove cards marked {calc.removedBaseCardsDesc} and return them to the box. Keep cards with player count ≤ {playerCount}.
                     </span>
-                  )}
+                  )}{" "}
+                  Then, sort into three Age decks (Age I, Age II, Age III).
                 </p>
 
-                {/* Guilds: remove first (if team), then randomly draw */}
+                {/* Purple Guild Cards */}
                 <p>
-                  • <strong>Guilds:</strong>{" "}
+                  • <strong>Purple Guild cards:</strong>{" "}
                   {mode === "team" && (
                     <span className="text-red-700 font-semibold mr-1">
                       Remove Gamers Guild first.
                     </span>
                   )}
-                  Randomly draw <strong>{calc.guildsDrawn} purple cards</strong> for Age III. Return remaining Guilds to the box.
+                  Randomly draw <strong>{calc.guildsDrawn} purple Guild cards</strong> and add to Age III deck. Return remaining cards into the box.
                 </p>
 
-                {/* Black City Cards: remove first, then randomly draw */}
+                {/* Black City Cards */}
                 {cities && (
                   <p>
                     • <strong>Black City cards:</strong>{" "}
-                    {calc.removedCitiesCards.length > 0 ? (
+                    {calc.removedCitiesCards.length > 0 && (
                       <>
                         First remove <span className="text-red-700 font-medium">{calc.removedCitiesCards.join(", ")}</span>.{" "}
-                        Then randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
-                      </>
-                    ) : (
-                      <>
-                        Randomly draw <strong>{calc.blackCardsPerAge} black cards</strong> per Age. Return remaining cards to the box.
                       </>
                     )}
+                    Randomly draw <strong>{calc.blackCardsPerAge} black cards per Age</strong> and add them to their respective Age deck. Return remaining cards to the box.
                   </p>
                 )}
 
-                {/* Leaders: remove first, then deal */}
+                {/* Leader Cards */}
                 {leaders && (
                   <p>
-                    • <strong>Leaders:</strong>{" "}
-                    {calc.removedLeadersList.length > 0 ? (
+                    • <strong>Leader cards:</strong>{" "}
+                    {calc.removedLeadersList.length > 0 && (
                       <>
                         First remove{" "}
                         <span className="text-red-700 font-medium">
@@ -666,13 +668,9 @@ export default function SetupPage() {
                             .map((l) => (l.reason ? `${l.name} (${l.reason})` : l.name))
                             .join("; ")}
                         </span>.{" "}
-                        Then deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return remaining leaders to the box.
-                      </>
-                    ) : (
-                      <>
-                        Deal <strong>{fiveCardLeaderDraft ? "5" : "4"} leaders</strong> per player. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to box)" : ""}. Return remaining leaders to the box.
                       </>
                     )}
+                    Randomly draw <strong>{calc.leadersDrawn} cards</strong>. Return remaining leaders to the box.
                   </p>
                 )}
 
@@ -684,13 +682,15 @@ export default function SetupPage() {
                 )}
               </div>
 
-              {/* Sort into Age Decks & Deal */}
-              <div className="bg-white rounded-lg p-2.5 border border-[#E5D7CE] space-y-1">
+              {/* Box 2: Deal & Shuffle */}
+              <div className="bg-white rounded-lg p-2.5 border border-[#E5D7CE] space-y-1.5">
+                {leaders && (
+                  <p>
+                    • <strong>Leaders:</strong> Shuffle Leaders and deal <strong>{fiveCardLeaderDraft ? "5" : "4"} cards</strong> each. Pick 1 and pass until 4 are kept{fiveCardLeaderDraft ? " (discard 5th card to the box)" : ""}.
+                  </p>
+                )}
                 <p>
-                  • <strong>Sort into Age decks:</strong> Sort the cards into three Age decks (Age I, Age II, Age III) combining the base cards, {calc.guildsDrawn} purple Guilds (Age III only){cities ? `, and ${calc.blackCardsPerAge} black cards per Age` : ""}. Shuffle each Age deck thoroughly.
-                </p>
-                <p>
-                  • <strong>Deal:</strong> Deal <strong>{calc.cardsPerPlayer} cards</strong> to each player for Age I. Set Age II and Age III decks aside face-down.
+                  • <strong>Age decks:</strong> Shuffle each Age deck. Deal <strong>{calc.cardsPerPlayer} cards</strong> each for Age I, and set Age II and Age III decks face-down.
                 </p>
               </div>
             </CardContent>
