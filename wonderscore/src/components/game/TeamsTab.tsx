@@ -60,7 +60,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
   const { toast } = useToast();
 
   useEffect(() => {
-    if (defaultPlayerName && !state.member1.playerName) {
+    if (defaultPlayerName && (!state.member1.playerName || state.member1.playerName === "Player 1")) {
       setState((prev) => ({
         ...prev,
         member1: { ...prev.member1, playerName: defaultPlayerName },
@@ -132,7 +132,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
             gameType: "teams",
             players: [
               {
-                playerName: state.member1.playerName || "Player 1",
+                playerName: state.member1.playerName?.trim() || defaultPlayerName || "Player 1",
                 wonderBoard: state.member1.board === "unassigned" ? "" : state.member1.board,
                 wonderSide: state.member1.wonderSide,
                 isWinner: state.member1.isWinner,
@@ -140,7 +140,7 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
                 scores: state.member1.scores,
               },
               {
-                playerName: state.member2.playerName || "Player 2",
+                playerName: state.member2.playerName?.trim() || "Player 2",
                 wonderBoard: state.member2.board === "unassigned" ? "" : state.member2.board,
                 wonderSide: state.member2.wonderSide,
                 isWinner: state.member2.isWinner,

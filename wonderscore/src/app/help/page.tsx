@@ -141,6 +141,81 @@ const renderHighlightedName = (name: string, query: string) => {
   );
 };
 
+const normalizeGreek = (str: string) =>
+  str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+export const EXPANSION_GUILD_ALIASES: Record<string, { primary: string; aliases: string[] }> = {
+  "Gamers Guild": {
+    primary: "Ἡ τῶν παιζόντων ἑταιρία",
+    aliases: [
+      "Ἡ τῶν παιζόντων ἑταιρία",
+      "Ἡ ΤΩΝ ΠΑΙΖΟΝΤΩΝ ἙΤΑΙΡΊΑ",
+      "Η ΤΩΝ ΠΑΙΖΟΝΤΩΝ ΕΤΑΙΡΙΑ",
+      "των παιζοντων εταιρια",
+      "παιζοντων",
+      "παιζόντων",
+      "εταιρια",
+      "ἑταιρία",
+      "paizonton",
+      "hetairia",
+      "etairia",
+    ],
+  },
+  "Forgers Guild": {
+    primary: "Societas Adulteratarum Monetae",
+    aliases: [
+      "Societas Adulteratarum Monetae",
+      "societas adulteratarum monetae",
+      "adulteratarum",
+      "monetae",
+      "forger's guild",
+      "forgers guild",
+      "counterfeiters guild",
+    ],
+  },
+  "Shadow Guild": {
+    primary: "Societas Umbrarum",
+    aliases: [
+      "Societas Umbrarum",
+      "societas umbrarum",
+      "umbrarum",
+      "shadow guild",
+      "guild of shadows",
+    ],
+  },
+  "Architects Guild": {
+    primary: "Ἡ τῶν ἀρχιτεκτόνων ἑταιρία",
+    aliases: [
+      "Ἡ τῶν ἀρχιτεκτόνων ἑταιρία",
+      "Ἡ ΤΩΝ ἈΡΧΙΤΕΚΤΟΝΩΝ ἙΤΑΙΡΊΑ",
+      "Η ΤΩΝ ΑΡΧΙΤΕΚΤΟΝΩΝ ΕΤΑΙΡΙΑ",
+      "των αρχιτεκτονων εταιρια",
+      "αρχιτεκτονων",
+      "ἀρχιτεκτόνων",
+      "αρχιτεκτόνων",
+      "architektonon",
+      "architekton",
+      "architecti",
+      "architects guild",
+      "architect's guild",
+    ],
+  },
+  "Mourners Guild": {
+    primary: "Societas Prafaecarum",
+    aliases: [
+      "Societas Prafaecarum",
+      "Societas Praeficarum",
+      "societas prafaecarum",
+      "societas praeficarum",
+      "prafaecarum",
+      "praeficarum",
+      "praeficae",
+      "mourners guild",
+      "mourner's guild",
+    ],
+  },
+};
+
 export default function HelpPage() {
   const [activeTab, setActiveTab] = useState("effects");
   const [playerCount, setPlayerCount] = useState(3);
@@ -224,7 +299,16 @@ export default function HelpPage() {
   const searchedGuildCards = useMemo(() => {
     const q = cardsSearchQuery.trim().toLowerCase();
     if (!q) return guildCards;
-    return guildCards.filter(c => c.name.toLowerCase().includes(q));
+    const qNorm = normalizeGreek(q);
+    return guildCards.filter(c => {
+      if (c.name.toLowerCase().includes(q) || normalizeGreek(c.name).includes(qNorm)) return true;
+      const aliasData = EXPANSION_GUILD_ALIASES[c.name];
+      if (aliasData) {
+        if (aliasData.primary.toLowerCase().includes(q) || normalizeGreek(aliasData.primary).includes(qNorm)) return true;
+        if (aliasData.aliases.some(a => a.toLowerCase().includes(q) || normalizeGreek(a).includes(qNorm))) return true;
+      }
+      return false;
+    });
   }, [cardsSearchQuery]);
 
   const searchedCityCardsByAge = useMemo(() => {
@@ -309,7 +393,24 @@ export default function HelpPage() {
   const filteredAgeCards = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return ageCardsEffects;
-    return ageCardsEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
+    const qNorm = normalizeGreek(q);
+    return ageCardsEffects.filter(e => e.sources?.some(s => {
+      const sLower = s.toLowerCase();
+      const sNorm = normalizeGreek(s);
+      if (sLower.includes(q) || q.includes(sLower) || sNorm.includes(qNorm) || qNorm.includes(sNorm)) return true;
+      const aliasData = EXPANSION_GUILD_ALIASES[s];
+      if (aliasData) {
+        const primLower = aliasData.primary.toLowerCase();
+        const primNorm = normalizeGreek(aliasData.primary);
+        if (primLower.includes(q) || q.includes(primLower) || primNorm.includes(qNorm) || qNorm.includes(primNorm)) return true;
+        if (aliasData.aliases.some(a => {
+          const aLower = a.toLowerCase();
+          const aNorm = normalizeGreek(a);
+          return aLower.includes(q) || q.includes(aLower) || aNorm.includes(qNorm) || qNorm.includes(aNorm);
+        })) return true;
+      }
+      return false;
+    }));
   }, [effectsSearchQuery]);
 
   const filteredLeaderCards = useMemo(() => {
@@ -346,6 +447,11 @@ export default function HelpPage() {
     ageCardsEffects.forEach(e => {
       e.sources?.forEach(s => {
         if (!map.has(s)) map.set(s, "Age Card");
+        const aliasData = EXPANSION_GUILD_ALIASES[s];
+        if (aliasData) {
+          const aliasLabel = `${s} (${aliasData.primary})`;
+          if (!map.has(aliasLabel)) map.set(aliasLabel, "Age Card");
+        }
       });
     });
     leaderCardsEffects.forEach(e => {
@@ -370,13 +476,22 @@ export default function HelpPage() {
   const autocompleteSuggestions = useMemo(() => {
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return [];
+    const qNorm = normalizeGreek(q);
 
     const exact = allEffectSources.find(s => s.name.toLowerCase() === q);
     if (exact && effectsSearchQuery === exact.name) {
       return [];
     }
 
-    const matches = allEffectSources.filter(item => item.name.toLowerCase().includes(q));
+    const matches = allEffectSources.filter(item => {
+      if (item.name.toLowerCase().includes(q) || normalizeGreek(item.name).includes(qNorm)) return true;
+      const baseName = item.name.split(" (")[0];
+      const aliasData = EXPANSION_GUILD_ALIASES[baseName];
+      if (aliasData && aliasData.aliases.some(a => a.toLowerCase().includes(q) || normalizeGreek(a).includes(qNorm))) {
+        return true;
+      }
+      return false;
+    });
     matches.sort((a, b) => {
       const aStarts = a.name.toLowerCase().startsWith(q);
       const bStarts = b.name.toLowerCase().startsWith(q);
@@ -1459,7 +1574,16 @@ export default function HelpPage() {
                                   isOpen ? "rounded-t-lg rounded-b-none border-b-0" : "rounded-lg"
                                 }`}
                               >
-                                <span className={`font-semibold text-[15px] w-[140px] sm:w-[160px] ${card.name === "Philosophers Guild" ? "whitespace-nowrap" : ""} shrink-0 leading-tight pr-1`}>{renderHighlightedName(card.name, cardsSearchQuery)}</span>
+                                <div className={`flex flex-col w-[140px] sm:w-[160px] ${card.name === "Philosophers Guild" ? "whitespace-nowrap" : ""} shrink-0 leading-tight pr-1`}>
+                                  <span className="font-semibold text-[14px] sm:text-[15px]">
+                                    {renderHighlightedName(card.name, cardsSearchQuery)}
+                                  </span>
+                                  {EXPANSION_GUILD_ALIASES[card.name] && (
+                                    <span className="text-[10px] text-stone-600 font-normal">
+                                      {EXPANSION_GUILD_ALIASES[card.name].primary}
+                                    </span>
+                                  )}
+                                </div>
                                 <div className="flex flex-1 justify-center items-center">
                                   {renderCardImages(card.name, "h-7 sm:h-8 w-auto object-contain shrink-0")}
                                 </div>

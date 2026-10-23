@@ -24,17 +24,34 @@ export async function POST(req: NextRequest) {
     const guestUserId = await getGuestUserId();
 
     if (guestUserId && guestUserId !== existing?.id) {
+      const newDisplayName = (displayName || email.split("@")[0]).trim();
       // Upgrade guest account to registered
       const updatedUser = await prisma.user.update({
         where: { id: guestUserId },
         data: {
           email,
           passwordHash,
-          displayName: displayName || email.split("@")[0],
+          displayName: newDisplayName,
           isGuest: false,
           guestToken: null,
         },
       });
+
+      // Update previous guest boards so stats carry over under the new nickname
+      const userGames = await prisma.game.findMany({
+        where: { userId: guestUserId },
+        select: { id: true },
+      });
+      if (userGames.length > 0) {
+        await prisma.gamePlayer.updateMany({
+          where: {
+            gameId: { in: userGames.map((g) => g.id) },
+            playerName: { equals: "Guest", mode: "insensitive" },
+          },
+          data: { playerName: newDisplayName },
+        });
+      }
+
       return NextResponse.json({ success: true, userId: updatedUser.id, migrated: true });
     }
 

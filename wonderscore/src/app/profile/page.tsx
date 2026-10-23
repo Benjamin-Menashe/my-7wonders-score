@@ -92,6 +92,11 @@ export default function ProfilePage() {
     if (res.ok) {
       await update({ displayName: newName.trim() });
       setEditingName(false);
+      // Re-fetch games so that updated player names in database are reflected
+      fetch("/api/games")
+        .then((r) => r.json())
+        .then((data) => setGames(data.games || []))
+        .catch(() => {});
       toast({ title: "Name updated!", duration: 1000 });
     } else {
       toast({ title: "Failed to update name", variant: "destructive" });
@@ -107,23 +112,61 @@ export default function ProfilePage() {
   }
 
   const displayName = isGuest ? "Guest" : (session?.user?.displayName || session?.user?.name || "Player");
-  
+  const normDisplayName = displayName.trim().toLowerCase();
+
+  // Alternative names for fallback matching (e.g. before nickname update propagated)
+  const altNames = new Set<string>([normDisplayName]);
+  if (session?.user?.name?.trim()) altNames.add(session.user.name.trim().toLowerCase());
+  if (session?.user?.email) {
+    const prefix = session.user.email.split("@")[0].trim().toLowerCase();
+    if (prefix) altNames.add(prefix);
+  }
+
+  // Filter games: only keep boards where player name is identical to user name in stats page
+  // Solo / Day-Night games (players.length === 1) also belong to the user
+  const userGameEntries: Array<{ game: Game; player: GamePlayer }> = [];
+
+  games.forEach((game) => {
+    const directMatches = game.players.filter(
+      (p) => p.playerName.trim().toLowerCase() === normDisplayName
+    );
+
+    if (directMatches.length > 0) {
+      directMatches.forEach((player) => {
+        userGameEntries.push({ game, player });
+      });
+    } else {
+      const altMatches = game.players.filter((p) =>
+        altNames.has(p.playerName.trim().toLowerCase())
+      );
+      if (altMatches.length > 0) {
+        altMatches.forEach((player) => {
+          userGameEntries.push({ game, player });
+        });
+      } else if (game.players.length === 1) {
+        userGameEntries.push({ game, player: game.players[0] });
+      }
+    }
+  });
+
   // Stats Calculations
-  const totalGames = games.length;
-  const mainPlayers = games.flatMap(g => g.players.length > 0 ? [g.players[0]] : []);
-  const wins = mainPlayers.filter(p => p.isWinner).length;
-  const dayWins = mainPlayers.filter(p => p.isWinner && p.wonderSide === 'day').length;
-  const nightWins = mainPlayers.filter(p => p.isWinner && p.wonderSide === 'night').length;
+  const totalGames = userGameEntries.length;
+  const mainPlayers = userGameEntries.map((e) => e.player);
+  const wins = mainPlayers.filter((p) => p.isWinner).length;
+  const dayWins = mainPlayers.filter((p) => p.isWinner && p.wonderSide === "day").length;
+  const nightWins = mainPlayers.filter((p) => p.isWinner && p.wonderSide === "night").length;
 
   const boardCounts: Record<string, number> = {};
-  mainPlayers.forEach(p => {
-    boardCounts[p.wonderBoard] = (boardCounts[p.wonderBoard] || 0) + 1;
+  mainPlayers.forEach((p) => {
+    if (p.wonderBoard) {
+      boardCounts[p.wonderBoard] = (boardCounts[p.wonderBoard] || 0) + 1;
+    }
   });
-  const favoriteBoard = Object.entries(boardCounts).reduce((a, b) => a[1] > b[1] ? a : b, ["None", 0])[0];
+  const favoriteBoard = Object.entries(boardCounts).reduce((a, b) => (a[1] > b[1] ? a : b), ["None", 0])[0];
 
-  const topScoreGame = games.length > 0 ? games.reduce((prev, curr) => 
-    (prev.players[0]?.totalScore || 0) > (curr.players[0]?.totalScore || 0) ? prev : curr
-  ) : null;
+  const topScoreEntry = userGameEntries.length > 0
+    ? userGameEntries.reduce((prev, curr) => (curr.player.totalScore > prev.player.totalScore ? curr : prev))
+    : null;
 
   const avgScore = totalGames > 0 ? Math.round(mainPlayers.reduce((s, p) => s + p.totalScore, 0) / totalGames) : 0;
   const avgWealth = totalGames > 0 ? (mainPlayers.reduce((s, p) => s + (p.scoreWealth || 0), 0) / totalGames).toFixed(1) : 0;
@@ -204,18 +247,18 @@ export default function ProfilePage() {
             <CardContent className="p-3 flex-1 flex flex-col justify-between">
               <div className="flex justify-between items-start">
                 <div className="text-2xl font-bold text-slate-800 leading-none">
-                  {topScoreGame?.players[0]?.totalScore || 0}
+                  {topScoreEntry?.player?.totalScore || 0}
                 </div>
-                {topScoreGame && (
+                {topScoreEntry && (
                   <div className="flex flex-col text-right text-[9px] font-bold leading-tight">
                     <div className="flex justify-end mb-0.5">
-                      {topScoreGame.players[0].wonderSide === 'day' ? 
+                      {topScoreEntry.player.wonderSide === 'day' ? 
                         <Sun className="w-3.5 h-3.5 text-blue-400" /> : 
                         <MoonStar className="w-3.5 h-3.5 text-blue-900" />
                       }
                     </div>
-                    <span className="text-slate-500">{BOARD_LABELS[topScoreGame.players[0].wonderBoard as keyof typeof BOARD_LABELS] || topScoreGame.players[0].wonderBoard}</span>
-                    <span className="text-slate-500">{new Date(topScoreGame.playedAt).toLocaleDateString()}</span>
+                    <span className="text-slate-500">{BOARD_LABELS[topScoreEntry.player.wonderBoard as keyof typeof BOARD_LABELS] || topScoreEntry.player.wonderBoard}</span>
+                    <span className="text-slate-500">{new Date(topScoreEntry.game.playedAt).toLocaleDateString()}</span>
                   </div>
                 )}
               </div>
@@ -275,29 +318,28 @@ export default function ProfilePage() {
             </div>
           </CardHeader>
           <CardContent className={`p-0 transition-all duration-300 ease-in-out ${isHistoryExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-            {games.length === 0 ? (
+            {userGameEntries.length === 0 ? (
               <p className="text-center text-gray-500 py-8">No games saved yet. Start playing!</p>
             ) : (
               <div className="divide-y divide-amber-100">
-                {games.map((game) => {
-                  const mainPlayer = game.players[0];
-                  const isVictory = mainPlayer?.isWinner;
+                {userGameEntries.map(({ game, player }) => {
+                  const isVictory = player.isWinner;
                   const date = new Date(game.playedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
                   return (
-                    <div key={game.id} className="p-4 flex items-center justify-between hover:bg-amber-50/50 transition-colors">
+                    <div key={`${game.id}-${player.id}`} className="p-4 flex items-center justify-between hover:bg-amber-50/50 transition-colors">
                       <div className="flex items-center gap-4">
                         <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-lg ${isVictory ? 'bg-yellow-100' : 'bg-slate-100'}`}>
                           {isVictory ? <Crown className="w-5 h-5 text-yellow-600" /> : <BarChart2 className="w-5 h-5 text-slate-400" />}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            {mainPlayer.wonderBoard && (
-                              mainPlayer.wonderSide === 'day'
+                            {player.wonderBoard && (
+                              player.wonderSide === 'day'
                                 ? <Sun className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                                 : <MoonStar className="w-3.5 h-3.5 text-blue-900 shrink-0" />
                             )}
                             <span className="font-bold text-slate-900">
-                              {BOARD_LABELS[mainPlayer.wonderBoard as keyof typeof BOARD_LABELS] || mainPlayer.wonderBoard || "—"}
+                              {BOARD_LABELS[player.wonderBoard as keyof typeof BOARD_LABELS] || player.wonderBoard || "—"}
                             </span>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>
@@ -305,7 +347,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-lg font-black text-slate-800">{mainPlayer.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
+                          <div className="text-lg font-black text-slate-800">{player.totalScore} <span className="text-[10px] font-bold text-slate-400 uppercase">pts</span></div>
                         </div>
                         <Button
                           size="sm"

@@ -99,8 +99,8 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
   };
 
   const saveGame = async () => {
-    const mainBoard = boards.find(b => b.id === "main");
-    if (!mainBoard || calculateTotalScore(mainBoard.scores) === 0) {
+    const hasPoints = boards.some((b) => calculateTotalScore(b.scores) > 0);
+    if (!hasPoints) {
       toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
       return;
     }
@@ -108,8 +108,8 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
     try {
       const payload = {
         gameType: "freeplay",
-        players: boards.filter(b => b.id === "main").map((b) => ({
-          playerName: b.playerName || "Player",
+        players: boards.map((b, idx) => ({
+          playerName: b.playerName?.trim() || (b.id === "main" ? (defaultPlayerName || "Player 1") : `Player ${idx + 1}`),
           wonderBoard: b.board === "unassigned" ? "" : b.board,
           wonderSide: b.side,
           isWinner: b.isWinner,
@@ -132,7 +132,7 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
         if (!isUpdate) setPersisted((prev) => ({ ...prev, savedGameId: data.game.id }));
         setSaved(true);
         toast({
-          title: "Board saved! ✅",
+          title: "Boards saved! ✅",
           duration: 1000,
         });
       } else {

@@ -1,4 +1,5 @@
 # 7 Wonders Score - .gitignore
+.env
 .env.local
 .env*.local
 node_modules/

@@ -149,9 +149,12 @@ export default function SetupPage() {
         });
       }
       if (mode === "team") {
+        const teamLeaders = withExperts
+          ? "Archimedes, Hatshepsut, Makeda, Midas"
+          : "Archimedes, Hatshepsut, Midas";
         removedLeadersList.push({
-          name: "Archimedes, Hatshepsut, Makeda, Midas",
-          reason: "Team play",
+          name: teamLeaders,
+          reason: "",
         });
       }
       if (!withDiplomacy) {
@@ -519,7 +522,7 @@ export default function SetupPage() {
                   onChange={(e) => setExcludeOptionalCards(e.target.checked)}
                   className="w-3.5 h-3.5 rounded text-[#5D4037] focus:ring-[#5D4037]"
                 />
-                <span>Remove unbalanced cards</span>
+                <span>Remove bad cards</span>
               </label>
 
               <label
@@ -636,9 +639,9 @@ export default function SetupPage() {
                 <p>
                   • <strong>Purple Guild cards:</strong>{" "}
                   {mode === "team" && (
-                    <span className="text-red-700 font-semibold mr-1">
-                      Remove Gamers Guild first.
-                    </span>
+                    <>
+                      First remove <span className="text-red-700 font-medium">Gamers Guild (Ἡ τῶν παιζόντων ἑταιρία)</span>.{" "}
+                    </>
                   )}
                   Randomly draw <strong>{calc.guildsDrawn} purple Guild cards</strong> and add to Age III deck. Return remaining cards into the box.
                 </p>
