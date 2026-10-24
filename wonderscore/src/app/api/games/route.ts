@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { prisma, ensureDbSchema } from "@/lib/db";
 import { getGuestUserId, ensureGuestUser, buildGuestCookie } from "@/lib/guest";
 
 function sanitizeScore(value: unknown): number {
@@ -14,6 +14,7 @@ function sanitizeScore(value: unknown): number {
 // GET /api/games — list games for current user
 export async function GET(req: NextRequest) {
   try {
+    await ensureDbSchema();
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
 
@@ -27,38 +28,53 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ games: [] });
     }
 
-    const games = await prisma.game.findMany({
-      where: { userId },
-      orderBy: { playedAt: "desc" },
-      take: 1000,
-      select: {
-        id: true,
-        gameType: true,
-        playedAt: true,
-        players: {
-          orderBy: { totalScore: "desc" },
-          select: {
-            id: true,
-            playerName: true,
-            wonderBoard: true,
-            wonderSide: true,
-            isWinner: true,
-            totalScore: true,
-            scoreWonder: true,
-            scoreWealth: true,
-            scoreMilitary: true,
-            scoreCulture: true,
-            scoreCommerce: true,
-            scoreScience: true,
-            scoreGuilds: true,
-            scoreProjects: true,
-            scoreDebt: true,
-            scoreCity: true,
-            scoreLeaders: true,
+    const fetchGames = () =>
+      prisma.game.findMany({
+        where: { userId },
+        orderBy: { playedAt: "desc" },
+        take: 1000,
+        select: {
+          id: true,
+          gameType: true,
+          playedAt: true,
+          players: {
+            orderBy: { totalScore: "desc" },
+            select: {
+              id: true,
+              playerName: true,
+              wonderBoard: true,
+              wonderSide: true,
+              isWinner: true,
+              totalScore: true,
+              scoreWonder: true,
+              scoreWealth: true,
+              scoreMilitary: true,
+              scoreCulture: true,
+              scoreCommerce: true,
+              scoreScience: true,
+              scoreGuilds: true,
+              scoreProjects: true,
+              scoreDebt: true,
+              scoreCity: true,
+              scoreLeaders: true,
+            },
           },
         },
-      },
-    });
+      });
+
+    let games;
+    try {
+      games = await fetchGames();
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("scoreLeaders")) {
+        await prisma.$executeRawUnsafe(
+          `ALTER TABLE "GamePlayer" ADD COLUMN IF NOT EXISTS "scoreLeaders" INTEGER NOT NULL DEFAULT 0;`
+        );
+        games = await fetchGames();
+      } else {
+        throw err;
+      }
+    }
 
     return NextResponse.json(
       { games },
@@ -77,6 +93,7 @@ export async function GET(req: NextRequest) {
 // POST /api/games — save a game
 export async function POST(req: NextRequest) {
   try {
+    await ensureDbSchema();
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
     let newGuestToken: string | null = null;
@@ -107,36 +124,53 @@ export async function POST(req: NextRequest) {
 
     const safeGameType = typeof gameType === "string" && gameType.trim() ? gameType.trim().toLowerCase() : "freeplay";
 
-    const game = await prisma.game.create({
-      data: {
-        userId,
-        gameType: safeGameType,
-        players: {
-          create: players.map((p, idx) => {
-            const scores = p?.scores || {};
-            return {
-              playerName: typeof p?.playerName === "string" && p.playerName.trim() ? p.playerName.trim().slice(0, 50) : `Player ${idx + 1}`,
-              wonderBoard: typeof p?.wonderBoard === "string" ? p.wonderBoard.trim().toLowerCase() : "",
-              wonderSide: p?.wonderSide === "night" ? "night" : "day",
-              isWinner: Boolean(p?.isWinner),
-              totalScore: sanitizeScore(p?.totalScore),
-              scoreWonder: sanitizeScore(scores.wonder),
-              scoreWealth: sanitizeScore(scores.wealth),
-              scoreMilitary: sanitizeScore(scores.military),
-              scoreCulture: sanitizeScore(scores.culture),
-              scoreCommerce: sanitizeScore(scores.commerce),
-              scoreScience: sanitizeScore(scores.science),
-              scoreGuilds: sanitizeScore(scores.guilds),
-              scoreProjects: sanitizeScore(scores.projects),
-              scoreDebt: sanitizeScore(scores.debt),
-              scoreCity: sanitizeScore(scores.city),
-              scoreLeaders: sanitizeScore(scores.leaders),
-            };
-          }),
-        },
+    const gameData = {
+      userId,
+      gameType: safeGameType,
+      players: {
+        create: players.map((p, idx) => {
+          const scores = p?.scores || {};
+          return {
+            playerName: typeof p?.playerName === "string" && p.playerName.trim() ? p.playerName.trim().slice(0, 50) : `Player ${idx + 1}`,
+            wonderBoard: typeof p?.wonderBoard === "string" ? p.wonderBoard.trim().toLowerCase() : "",
+            wonderSide: p?.wonderSide === "night" ? "night" : "day",
+            isWinner: Boolean(p?.isWinner),
+            totalScore: sanitizeScore(p?.totalScore),
+            scoreWonder: sanitizeScore(scores.wonder),
+            scoreWealth: sanitizeScore(scores.wealth),
+            scoreMilitary: sanitizeScore(scores.military),
+            scoreCulture: sanitizeScore(scores.culture),
+            scoreCommerce: sanitizeScore(scores.commerce),
+            scoreScience: sanitizeScore(scores.science),
+            scoreGuilds: sanitizeScore(scores.guilds),
+            scoreProjects: sanitizeScore(scores.projects),
+            scoreDebt: sanitizeScore(scores.debt),
+            scoreCity: sanitizeScore(scores.city),
+            scoreLeaders: sanitizeScore(scores.leaders),
+          };
+        }),
       },
-      include: { players: true },
-    });
+    };
+
+    let game;
+    try {
+      game = await prisma.game.create({
+        data: gameData,
+        include: { players: true },
+      });
+    } catch (createErr) {
+      if (createErr instanceof Error && createErr.message.includes("scoreLeaders")) {
+        await prisma.$executeRawUnsafe(
+          `ALTER TABLE "GamePlayer" ADD COLUMN IF NOT EXISTS "scoreLeaders" INTEGER NOT NULL DEFAULT 0;`
+        );
+        game = await prisma.game.create({
+          data: gameData,
+          include: { players: true },
+        });
+      } else {
+        throw createErr;
+      }
+    }
 
     const response = NextResponse.json({ game }, { status: 201 });
     if (newGuestToken) {

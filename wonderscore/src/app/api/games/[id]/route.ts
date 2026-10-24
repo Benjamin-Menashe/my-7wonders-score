@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { prisma, ensureDbSchema } from "@/lib/db";
 import { getGuestUserId, ensureGuestUser, buildGuestCookie } from "@/lib/guest";
 
 function sanitizeScore(value: unknown): number {
@@ -14,6 +14,7 @@ function sanitizeScore(value: unknown): number {
 // PUT /api/games/[id] — update an existing game (or create if not found)
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
+    await ensureDbSchema();
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
     let newGuestToken: string | null = null;
@@ -73,39 +74,50 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       select: { id: true },
     });
 
-    let gameResult;
-
-    if (!existing) {
-      // If the game doesn't exist under this user (e.g. deleted or session migrated),
-      // seamlessly create it so the user never gets locked out with a 404 error
-      gameResult = await prisma.game.create({
-        data: {
-          id: id.length > 10 ? id : undefined,
-          userId,
-          gameType: safeGameType,
-          players: {
-            create: formattedPlayers,
-          },
-        },
-        include: { players: true },
-      });
-    } else {
-      // Delete old players and recreate atomically — keeps the same game ID
-      const tx = await prisma.$transaction([
-        prisma.gamePlayer.deleteMany({ where: { gameId: id } }),
-        prisma.game.update({
-          where: { id },
+    const executeSave = async () => {
+      if (!existing) {
+        return prisma.game.create({
           data: {
+            id: id.length > 10 ? id : undefined,
+            userId,
             gameType: safeGameType,
-            playedAt: new Date(),
             players: {
               create: formattedPlayers,
             },
           },
           include: { players: true },
-        }),
-      ]);
-      gameResult = tx[1];
+        });
+      } else {
+        const tx = await prisma.$transaction([
+          prisma.gamePlayer.deleteMany({ where: { gameId: id } }),
+          prisma.game.update({
+            where: { id },
+            data: {
+              gameType: safeGameType,
+              playedAt: new Date(),
+              players: {
+                create: formattedPlayers,
+              },
+            },
+            include: { players: true },
+          }),
+        ]);
+        return tx[1];
+      }
+    };
+
+    let gameResult;
+    try {
+      gameResult = await executeSave();
+    } catch (saveErr) {
+      if (saveErr instanceof Error && saveErr.message.includes("scoreLeaders")) {
+        await prisma.$executeRawUnsafe(
+          `ALTER TABLE "GamePlayer" ADD COLUMN IF NOT EXISTS "scoreLeaders" INTEGER NOT NULL DEFAULT 0;`
+        );
+        gameResult = await executeSave();
+      } else {
+        throw saveErr;
+      }
     }
 
     const response = NextResponse.json({ game: gameResult });

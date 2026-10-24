@@ -24,3 +24,20 @@ export const prisma =
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 
+let schemaEnsured = false;
+
+export async function ensureDbSchema() {
+  if (schemaEnsured) return;
+  try {
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "GamePlayer" ADD COLUMN IF NOT EXISTS "scoreLeaders" INTEGER NOT NULL DEFAULT 0;`
+    );
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "name" TEXT;`
+    );
+    schemaEnsured = true;
+  } catch (err) {
+    console.warn("Auto-migration check notice:", err);
+  }
+}
+
