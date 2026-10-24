@@ -75,7 +75,7 @@ Maintain and enhance the companion scoring, rules, and game setup web applicatio
    - Resilient update fallback (`PUT` -> `POST`): if updating an existing game returns 404 (e.g. deleted game or session migration), the app automatically creates a fresh game and syncs `savedGameId`.
    - Payload sanitization with `sanitizeScore`: guards all scores, board identifiers, and winner booleans against `NaN`/`undefined`/floats that cause Prisma database crashes.
    - Complete board & category score retrieval: `GET /api/games` selects all score fields (including `scoreWonder`, `scoreCommerce`, `scoreGuilds`, `scoreProjects`, `scoreDebt`, `scoreCity`, `scoreLeaders`).
-   - Profile page stats inclusivity: fetches game history for guests as well as authenticated users, attributes un-named/guest player boards (`game.players[0]`) to the game owner, and adds Wonder board average stats.
+   - Profile page strict player nickname isolation: only boards where the player name matches the user's nickname (displayName) are factored into personal stats (wins, average, top score, favorite board, history), allowing users to count scores for other players without contaminating personal stats.
 3. **Execution Environment**:
    - Windows PowerShell environment requires running build/scripts via `cmd /c "npm run <script>"`.
 

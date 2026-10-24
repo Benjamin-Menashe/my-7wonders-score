@@ -127,7 +127,7 @@ export default function ProfilePage() {
     if (prefix) altNames.add(prefix);
   }
 
-  // Filter games: match players with user display name or fallback to primary player (game.players[0])
+  // Filter games: only keep boards where player name is identical to user nickname
   const userGameEntries: Array<{ game: Game; player: GamePlayer }> = [];
 
   games.forEach((game) => {
@@ -149,11 +149,8 @@ export default function ProfilePage() {
         altMatches.forEach((player) => {
           userGameEntries.push({ game, player });
         });
-      } else {
-        // Fallback: If player name didn't match profile name (e.g. Freeplay with "Player 1" or Guest),
-        // attribute game.players[0] (primary player's board) to the session owner
-        userGameEntries.push({ game, player: game.players[0] });
       }
+      // If no player in this game matches the user nickname, do not add to stats
     }
   });
 
