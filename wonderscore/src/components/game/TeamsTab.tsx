@@ -116,53 +116,69 @@ export default function TeamsTab({ isGuest, userId, storageKey, defaultPlayerNam
   };
 
   const saveGame = async () => {
-    if (m1Total === 0 && m2Total === 0) {
+    const hasPoints = m1Total > 0 || m2Total > 0 ||
+      Object.values(state.member1.scores).some((v) => v !== 0) ||
+      Object.values(state.member2.scores).some((v) => v !== 0);
+
+    if (!hasPoints) {
       toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
       return;
     }
     setSaving(true);
     try {
+      const payload = {
+        gameType: "teams",
+        players: [
+          {
+            playerName: state.member1.playerName?.trim() || defaultPlayerName || "Player 1",
+            wonderBoard: state.member1.board === "unassigned" ? "" : state.member1.board,
+            wonderSide: state.member1.wonderSide,
+            isWinner: state.member1.isWinner,
+            totalScore: m1Total,
+            scores: state.member1.scores,
+          },
+          {
+            playerName: state.member2.playerName?.trim() || "Player 2",
+            wonderBoard: state.member2.board === "unassigned" ? "" : state.member2.board,
+            wonderSide: state.member2.wonderSide,
+            isWinner: state.member2.isWinner,
+            totalScore: m2Total,
+            scores: state.member2.scores,
+          },
+        ],
+      };
+
       const isUpdate = state.savedGameId !== null;
-      const res = await fetch(
+      let res = await fetch(
         isUpdate ? `/api/games/${state.savedGameId}` : "/api/games",
         {
           method: isUpdate ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            gameType: "teams",
-            players: [
-              {
-                playerName: state.member1.playerName?.trim() || defaultPlayerName || "Player 1",
-                wonderBoard: state.member1.board === "unassigned" ? "" : state.member1.board,
-                wonderSide: state.member1.wonderSide,
-                isWinner: state.member1.isWinner,
-                totalScore: m1Total,
-                scores: state.member1.scores,
-              },
-              {
-                playerName: state.member2.playerName?.trim() || "Player 2",
-                wonderBoard: state.member2.board === "unassigned" ? "" : state.member2.board,
-                wonderSide: state.member2.wonderSide,
-                isWinner: state.member2.isWinner,
-                totalScore: m2Total,
-                scores: state.member2.scores,
-              },
-            ],
-          }),
+          body: JSON.stringify(payload),
         }
       );
 
+      // If PUT fails (e.g. game deleted or ID invalid), fall back to creating a new game
+      if (!res.ok && isUpdate) {
+        res = await fetch("/api/games", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+
       if (res.ok) {
         const data = await res.json();
-        const gameId = isUpdate ? state.savedGameId : data.game.id;
-        setState((prev) => ({ ...prev, savedGameId: gameId }));
+        setState((prev) => ({ ...prev, savedGameId: data.game.id }));
         setSaved(true);
         toast({ title: "Team game saved! ✅", duration: 1000 });
       } else {
-        throw new Error();
+        const errData = await res.json().catch(() => null);
+        throw new Error(errData?.error || "Save failed");
       }
-    } catch {
-      toast({ title: "Save failed", description: "Could not save the team game.", variant: "destructive" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not save the team game.";
+      toast({ title: "Save failed", description: msg, variant: "destructive" });
     } finally {
       setSaving(false);
     }

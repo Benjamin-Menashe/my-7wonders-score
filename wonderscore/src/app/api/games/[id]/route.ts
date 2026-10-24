@@ -2,18 +2,30 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { getGuestUserId } from "@/lib/guest";
+import { getGuestUserId, ensureGuestUser, buildGuestCookie } from "@/lib/guest";
 
-// PUT /api/games/[id] — update an existing game (replace players atomically)
+function sanitizeScore(value: unknown): number {
+  if (value === null || value === undefined || value === "") return 0;
+  const num = Number(value);
+  if (Number.isNaN(num) || !Number.isFinite(num)) return 0;
+  return Math.trunc(num);
+}
+
+// PUT /api/games/[id] — update an existing game (or create if not found)
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
+    let newGuestToken: string | null = null;
 
     if (session?.user?.id) {
       userId = session.user.id;
     } else {
-      userId = await getGuestUserId();
+      const guest = await ensureGuestUser();
+      userId = guest.userId;
+      if (guest.isNewCookie) {
+        newGuestToken = guest.token;
+      }
     }
 
     if (!userId) {
@@ -21,79 +33,99 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     }
 
     const { id } = await params;
+    const body = await req.json();
+    const { gameType, players } = body as {
+      gameType?: string;
+      players?: Array<any>;
+    };
 
-    // Verify the game belongs to this user
+    if (!Array.isArray(players) || players.length === 0) {
+      return NextResponse.json({ error: "At least one player is required" }, { status: 400 });
+    }
+
+    const safeGameType = typeof gameType === "string" && gameType.trim() ? gameType.trim().toLowerCase() : "freeplay";
+
+    const formattedPlayers = players.map((p, idx) => {
+      const scores = p?.scores || {};
+      return {
+        playerName: typeof p?.playerName === "string" && p.playerName.trim() ? p.playerName.trim().slice(0, 50) : `Player ${idx + 1}`,
+        wonderBoard: typeof p?.wonderBoard === "string" ? p.wonderBoard.trim().toLowerCase() : "",
+        wonderSide: p?.wonderSide === "night" ? "night" : "day",
+        isWinner: Boolean(p?.isWinner),
+        totalScore: sanitizeScore(p?.totalScore),
+        scoreWonder: sanitizeScore(scores.wonder),
+        scoreWealth: sanitizeScore(scores.wealth),
+        scoreMilitary: sanitizeScore(scores.military),
+        scoreCulture: sanitizeScore(scores.culture),
+        scoreCommerce: sanitizeScore(scores.commerce),
+        scoreScience: sanitizeScore(scores.science),
+        scoreGuilds: sanitizeScore(scores.guilds),
+        scoreProjects: sanitizeScore(scores.projects),
+        scoreDebt: sanitizeScore(scores.debt),
+        scoreCity: sanitizeScore(scores.city),
+        scoreLeaders: sanitizeScore(scores.leaders),
+      };
+    });
+
+    // Check if the game belongs to this user
     const existing = await prisma.game.findFirst({
       where: { id, userId },
       select: { id: true },
     });
 
+    let gameResult;
+
     if (!existing) {
-      return NextResponse.json({ error: "Game not found" }, { status: 404 });
-    }
-
-    const body = await req.json();
-    const { gameType, players } = body as {
-      gameType: string;
-      players: Array<{
-        playerName: string;
-        wonderBoard: string;
-        wonderSide: string;
-        isWinner: boolean;
-        totalScore: number;
-        scores: {
-          wonder: number;
-          wealth: number;
-          military: number;
-          culture: number;
-          commerce: number;
-          science: number;
-          guilds: number;
-          projects: number;
-          debt: number;
-          city: number;
-          leaders?: number;
-        };
-      }>;
-    };
-
-    // Delete old players and recreate — keeps the same game ID
-    const game = await prisma.$transaction([
-      prisma.gamePlayer.deleteMany({ where: { gameId: id } }),
-      prisma.game.update({
-        where: { id },
+      // If the game doesn't exist under this user (e.g. deleted or session migrated),
+      // seamlessly create it so the user never gets locked out with a 404 error
+      gameResult = await prisma.game.create({
         data: {
-          gameType,
-          playedAt: new Date(),
+          id: id.length > 10 ? id : undefined,
+          userId,
+          gameType: safeGameType,
           players: {
-            create: players.map((p) => ({
-              playerName: p.playerName || "Unknown",
-              wonderBoard: p.wonderBoard,
-              wonderSide: p.wonderSide,
-              isWinner: p.isWinner,
-              totalScore: p.totalScore,
-              scoreWonder: p.scores.wonder,
-              scoreWealth: p.scores.wealth,
-              scoreMilitary: p.scores.military,
-              scoreCulture: p.scores.culture,
-              scoreCommerce: p.scores.commerce,
-              scoreScience: p.scores.science,
-              scoreGuilds: p.scores.guilds,
-              scoreProjects: p.scores.projects,
-              scoreDebt: p.scores.debt,
-              scoreCity: p.scores.city,
-              scoreLeaders: p.scores.leaders || 0,
-            })),
+            create: formattedPlayers,
           },
         },
         include: { players: true },
-      }),
-    ]);
+      });
+    } else {
+      // Delete old players and recreate atomically — keeps the same game ID
+      const tx = await prisma.$transaction([
+        prisma.gamePlayer.deleteMany({ where: { gameId: id } }),
+        prisma.game.update({
+          where: { id },
+          data: {
+            gameType: safeGameType,
+            playedAt: new Date(),
+            players: {
+              create: formattedPlayers,
+            },
+          },
+          include: { players: true },
+        }),
+      ]);
+      gameResult = tx[1];
+    }
 
-    return NextResponse.json({ game: game[1] });
+    const response = NextResponse.json({ game: gameResult });
+    if (newGuestToken) {
+      const cookieDef = buildGuestCookie(newGuestToken);
+      response.cookies.set(cookieDef.name, cookieDef.value, {
+        httpOnly: cookieDef.httpOnly,
+        secure: cookieDef.secure,
+        sameSite: cookieDef.sameSite,
+        maxAge: cookieDef.maxAge,
+        path: cookieDef.path,
+      });
+    }
+    return response;
   } catch (error) {
     console.error("PUT game error:", error);
-    return NextResponse.json({ error: "Failed to update game" }, { status: 500 });
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to update game" },
+      { status: 500 }
+    );
   }
 }
 

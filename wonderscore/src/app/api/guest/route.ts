@@ -1,26 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { createGuestUser, buildGuestCookie, GUEST_TOKEN_COOKIE } from "@/lib/guest";
+import { ensureGuestUser, buildGuestCookie } from "@/lib/guest";
 
 export async function POST(req: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const existing = cookieStore.get(GUEST_TOKEN_COOKIE)?.value;
-
-    if (existing) {
-      return NextResponse.json({ success: true, existing: true });
+    const { userId, token, isNewCookie } = await ensureGuestUser();
+    const response = NextResponse.json({ success: true, userId, existing: !isNewCookie });
+    if (isNewCookie) {
+      const cookieDef = buildGuestCookie(token);
+      response.cookies.set(cookieDef.name, cookieDef.value, {
+        httpOnly: cookieDef.httpOnly,
+        secure: cookieDef.secure,
+        sameSite: cookieDef.sameSite,
+        maxAge: cookieDef.maxAge,
+        path: cookieDef.path,
+      });
     }
-
-    const { user, token } = await createGuestUser();
-    const response = NextResponse.json({ success: true, userId: user.id });
-    const cookieDef = buildGuestCookie(token);
-    response.cookies.set(cookieDef.name, cookieDef.value, {
-      httpOnly: cookieDef.httpOnly,
-      secure: cookieDef.secure,
-      sameSite: cookieDef.sameSite,
-      maxAge: cookieDef.maxAge,
-      path: cookieDef.path,
-    });
     return response;
   } catch (error) {
     console.error("Guest creation error:", error);

@@ -99,7 +99,7 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
   };
 
   const saveGame = async () => {
-    const hasPoints = boards.some((b) => calculateTotalScore(b.scores) > 0);
+    const hasPoints = boards.some((b) => calculateTotalScore(b.scores) > 0 || Object.values(b.scores).some((v) => v !== 0));
     if (!hasPoints) {
       toast({ title: "Nothing to save", description: "Score at least one point first.", duration: 1000 });
       return;
@@ -119,7 +119,7 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
       };
 
       const isUpdate = savedGameId !== null;
-      const res = await fetch(
+      let res = await fetch(
         isUpdate ? `/api/games/${savedGameId}` : "/api/games",
         {
           method: isUpdate ? "PUT" : "POST",
@@ -127,19 +127,31 @@ export default function FreeplayTab({ isGuest, userId, storageKey, defaultPlayer
           body: JSON.stringify(payload),
         }
       );
+
+      // If PUT fails (e.g. game deleted or ID changed), fall back to creating a new game
+      if (!res.ok && isUpdate) {
+        res = await fetch("/api/games", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+
       if (res.ok) {
         const data = await res.json();
-        if (!isUpdate) setPersisted((prev) => ({ ...prev, savedGameId: data.game.id }));
+        setPersisted((prev) => ({ ...prev, savedGameId: data.game.id }));
         setSaved(true);
         toast({
           title: "Boards saved! ✅",
           duration: 1000,
         });
       } else {
-        throw new Error("Save failed");
+        const errData = await res.json().catch(() => null);
+        throw new Error(errData?.error || "Save failed");
       }
-    } catch {
-      toast({ title: "Save failed", description: "Could not save the game.", variant: "destructive" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not save the game.";
+      toast({ title: "Save failed", description: msg, variant: "destructive" });
     } finally {
       setSaving(false);
     }

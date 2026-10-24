@@ -70,16 +70,18 @@ Maintain and enhance the companion scoring, rules, and game setup web applicatio
    - `src/app/setup/page.tsx`: Interactive table setup guide with dynamic calculations for player count, expansions, and house rules.
    - `src/app/help/page.tsx`: Rules, card costs, chains, and symbol effects reference.
    - `src/app/page.tsx`: Game scoring calculator and board state tracker.
-2. **Setup Companion Mechanics**:
-   - Total Wonder Boards pool defined across 14 boards (8 Base, 3 Cities, 2 Leaders, 1 Edifices). Inactive expansions strictly route their boards into `removedBoards`.
-   - Edifices Mode defaults to "easy" (+1 coin) and applies conditionally when Edifices expansion is active.
-   - Title styling uses consistent monospace font with `text-black` to eliminate font and color clashing.
+2. **Game Saving & Persistence Resilience**:
+   - Self-healing guest authentication via `ensureGuestUser`: automatically retrieves or recreates missing database guest records, setting the guest cookie on responses and eliminating 401 save errors.
+   - Resilient update fallback (`PUT` -> `POST`): if updating an existing game returns 404 (e.g. deleted game or session migration), the app automatically creates a fresh game and syncs `savedGameId`.
+   - Payload sanitization with `sanitizeScore`: guards all scores, board identifiers, and winner booleans against `NaN`/`undefined`/floats that cause Prisma database crashes.
+   - Complete board & category score retrieval: `GET /api/games` selects all score fields (including `scoreWonder`, `scoreCommerce`, `scoreGuilds`, `scoreProjects`, `scoreDebt`, `scoreCity`, `scoreLeaders`).
+   - Profile page stats inclusivity: fetches game history for guests as well as authenticated users, attributes un-named/guest player boards (`game.players[0]`) to the game owner, and adds Wonder board average stats.
 3. **Execution Environment**:
    - Windows PowerShell environment requires running build/scripts via `cmd /c "npm run <script>"`.
 
 ---
 
 ## 4. Next 1-3 Immediate Subtasks
-1. **Git Commit & Push**: Commit current working tree changes (`setup/page.tsx` and `session_state.md`).
-2. **Production Deployment**: Follow [`DEPLOY_INSTRUCTIONS.md`](file:///c:/Users/user/Documents/7Wonders/DEPLOY_INSTRUCTIONS.md) to deploy `wonderscore` to Vercel/production with Neon PostgreSQL database.
-3. **Smoke Test**: Verify mobile setup guide, scoring, and card cost reference on live deployment.
+1. **Git Commit & Push**: Commit working tree changes across save endpoints, guest recovery, and profile stats.
+2. **Production Deployment**: Deploy update to Vercel/production with Neon PostgreSQL database.
+3. **Smoke Test**: Verify saving in Freeplay, Day & Night, and Teams tabs, followed by Profile stats check.

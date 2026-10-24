@@ -88,15 +88,16 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
     setSaving(true);
     try {
       const boardValue = state.board === "unassigned" ? "" : state.board;
-      const name = state.playerName || BOARD_LABELS[state.board] || "Player";
+      const name = state.playerName?.trim() || defaultPlayerName || BOARD_LABELS[state.board] || "Player";
       let newDayId = state.savedDayGameId;
       let newNightId = state.savedNightGameId;
       let savedCount = 0;
+      let lastError: string | null = null;
 
       // Save Day side
       if (dayTotal > 0) {
         const isUpdate = state.savedDayGameId !== null;
-        const res = await fetch(
+        let res = await fetch(
           isUpdate ? `/api/games/${state.savedDayGameId}` : "/api/games",
           {
             method: isUpdate ? "PUT" : "POST",
@@ -114,17 +115,39 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
             }),
           }
         );
+
+        if (!res.ok && isUpdate) {
+          res = await fetch("/api/games", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              gameType: "day-night",
+              players: [{
+                playerName: name,
+                wonderBoard: boardValue,
+                wonderSide: "day",
+                isWinner: state.day.isWinner,
+                totalScore: dayTotal,
+                scores: state.day.scores,
+              }],
+            }),
+          });
+        }
+
         if (res.ok) {
           const data = await res.json();
-          if (!isUpdate) newDayId = data.game.id;
+          newDayId = data.game.id;
           savedCount++;
+        } else {
+          const errData = await res.json().catch(() => null);
+          lastError = errData?.error || "Failed to save Day side";
         }
       }
 
       // Save Night side
       if (nightTotal > 0) {
         const isUpdate = state.savedNightGameId !== null;
-        const res = await fetch(
+        let res = await fetch(
           isUpdate ? `/api/games/${state.savedNightGameId}` : "/api/games",
           {
             method: isUpdate ? "PUT" : "POST",
@@ -142,10 +165,32 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
             }),
           }
         );
+
+        if (!res.ok && isUpdate) {
+          res = await fetch("/api/games", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              gameType: "day-night",
+              players: [{
+                playerName: name,
+                wonderBoard: boardValue,
+                wonderSide: "night",
+                isWinner: state.night.isWinner,
+                totalScore: nightTotal,
+                scores: state.night.scores,
+              }],
+            }),
+          });
+        }
+
         if (res.ok) {
           const data = await res.json();
-          if (!isUpdate) newNightId = data.game.id;
+          newNightId = data.game.id;
           savedCount++;
+        } else {
+          const errData = await res.json().catch(() => null);
+          lastError = errData?.error || "Failed to save Night side";
         }
       }
 
@@ -157,10 +202,11 @@ export default function DayNightTab({ isGuest, userId, storageKey, defaultPlayer
           duration: 1000,
         });
       } else {
-        throw new Error();
+        throw new Error(lastError || "Could not save the game.");
       }
-    } catch {
-      toast({ title: "Save failed", description: "Could not save the game.", variant: "destructive" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not save the game.";
+      toast({ title: "Save failed", description: msg, variant: "destructive" });
     } finally {
       setSaving(false);
     }

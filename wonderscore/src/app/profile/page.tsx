@@ -24,10 +24,17 @@ interface GamePlayer {
   wonderSide: string;
   isWinner: boolean;
   totalScore: number;
+  scoreWonder?: number;
   scoreWealth: number;
   scoreMilitary: number;
   scoreCulture: number;
+  scoreCommerce?: number;
   scoreScience: number;
+  scoreGuilds?: number;
+  scoreProjects?: number;
+  scoreDebt?: number;
+  scoreCity?: number;
+  scoreLeaders?: number;
 }
 
 interface Game {
@@ -53,14 +60,12 @@ export default function ProfilePage() {
   const isGuest = status === "unauthenticated";
 
   useEffect(() => {
-    if (status === "authenticated") {
+    if (status !== "loading") {
       fetch("/api/games")
         .then((r) => r.json())
         .then((data) => setGames(data.games || []))
         .catch(() => {})
         .finally(() => setLoading(false));
-    } else if (status !== "loading") {
-      setLoading(false);
     }
   }, [status]);
 
@@ -122,11 +127,12 @@ export default function ProfilePage() {
     if (prefix) altNames.add(prefix);
   }
 
-  // Filter games: only keep boards where player name is identical to user name in stats page
-  // Solo / Day-Night games (players.length === 1) also belong to the user
+  // Filter games: match players with user display name or fallback to primary player (game.players[0])
   const userGameEntries: Array<{ game: Game; player: GamePlayer }> = [];
 
   games.forEach((game) => {
+    if (!game.players || game.players.length === 0) return;
+
     const directMatches = game.players.filter(
       (p) => p.playerName.trim().toLowerCase() === normDisplayName
     );
@@ -143,7 +149,9 @@ export default function ProfilePage() {
         altMatches.forEach((player) => {
           userGameEntries.push({ game, player });
         });
-      } else if (game.players.length === 1) {
+      } else {
+        // Fallback: If player name didn't match profile name (e.g. Freeplay with "Player 1" or Guest),
+        // attribute game.players[0] (primary player's board) to the session owner
         userGameEntries.push({ game, player: game.players[0] });
       }
     }
@@ -158,8 +166,9 @@ export default function ProfilePage() {
 
   const boardCounts: Record<string, number> = {};
   mainPlayers.forEach((p) => {
-    if (p.wonderBoard) {
-      boardCounts[p.wonderBoard] = (boardCounts[p.wonderBoard] || 0) + 1;
+    const b = (p.wonderBoard || "").trim().toLowerCase();
+    if (b && b !== "unassigned") {
+      boardCounts[b] = (boardCounts[b] || 0) + 1;
     }
   });
   const favoriteBoard = Object.entries(boardCounts).reduce((a, b) => (a[1] > b[1] ? a : b), ["None", 0])[0];
@@ -169,6 +178,7 @@ export default function ProfilePage() {
     : null;
 
   const avgScore = totalGames > 0 ? Math.round(mainPlayers.reduce((s, p) => s + p.totalScore, 0) / totalGames) : 0;
+  const avgWonder = totalGames > 0 ? (mainPlayers.reduce((s, p) => s + (p.scoreWonder || 0), 0) / totalGames).toFixed(1) : 0;
   const avgWealth = totalGames > 0 ? (mainPlayers.reduce((s, p) => s + (p.scoreWealth || 0), 0) / totalGames).toFixed(1) : 0;
   const avgMilitary = totalGames > 0 ? (mainPlayers.reduce((s, p) => s + (p.scoreMilitary || 0), 0) / totalGames).toFixed(1) : 0;
   const avgCulture = totalGames > 0 ? (mainPlayers.reduce((s, p) => s + (p.scoreCulture || 0), 0) / totalGames).toFixed(1) : 0;
@@ -257,7 +267,11 @@ export default function ProfilePage() {
                         <MoonStar className="w-3.5 h-3.5 text-blue-900" />
                       }
                     </div>
-                    <span className="text-slate-500">{BOARD_LABELS[topScoreEntry.player.wonderBoard as keyof typeof BOARD_LABELS] || topScoreEntry.player.wonderBoard}</span>
+                    <span className="text-slate-500">
+                      {topScoreEntry.player.wonderBoard && topScoreEntry.player.wonderBoard !== "unassigned"
+                        ? (BOARD_LABELS[topScoreEntry.player.wonderBoard.toLowerCase() as keyof typeof BOARD_LABELS] || topScoreEntry.player.wonderBoard)
+                        : "—"}
+                    </span>
                     <span className="text-slate-500">{new Date(topScoreEntry.game.playedAt).toLocaleDateString()}</span>
                   </div>
                 )}
@@ -270,7 +284,7 @@ export default function ProfilePage() {
           <Card className="border-amber-100 shadow-sm h-full flex flex-col">
             <CardContent className="p-3 flex-1 flex flex-col justify-between">
               <div className="text-xl font-bold text-slate-800 truncate leading-none mb-1">
-                {BOARD_LABELS[favoriteBoard as keyof typeof BOARD_LABELS] || favoriteBoard}
+                {favoriteBoard === "None" ? "None" : (BOARD_LABELS[favoriteBoard as keyof typeof BOARD_LABELS] || favoriteBoard)}
               </div>
               <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-auto">Favorite Board</div>
             </CardContent>
@@ -285,7 +299,11 @@ export default function ProfilePage() {
                 <div className="text-3xl font-bold text-slate-800 leading-none mb-1">{avgScore}</div>
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Average</div>
               </div>
-              <div className="grid grid-cols-4 gap-1.5 flex-1 max-w-md">
+              <div className="grid grid-cols-5 gap-1.5 flex-1 max-w-lg">
+                <div className="text-center bg-amber-200 p-2 rounded border border-amber-300/50">
+                  <div className="text-[8px] text-black font-black uppercase tracking-tighter">Wonder</div>
+                  <div className="text-xs font-black text-black">{avgWonder}</div>
+                </div>
                 <div className="text-center bg-slate-300 p-2 rounded border border-slate-400/30">
                   <div className="text-[8px] text-black font-black uppercase tracking-tighter">Wealth</div>
                   <div className="text-xs font-black text-black">{avgWealth}</div>
@@ -333,13 +351,15 @@ export default function ProfilePage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            {player.wonderBoard && (
+                            {player.wonderBoard && player.wonderBoard !== "unassigned" && (
                               player.wonderSide === 'day'
                                 ? <Sun className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                                 : <MoonStar className="w-3.5 h-3.5 text-blue-900 shrink-0" />
                             )}
                             <span className="font-bold text-slate-900">
-                              {BOARD_LABELS[player.wonderBoard as keyof typeof BOARD_LABELS] || player.wonderBoard || "—"}
+                              {player.wonderBoard && player.wonderBoard !== "unassigned"
+                                ? (BOARD_LABELS[player.wonderBoard.toLowerCase() as keyof typeof BOARD_LABELS] || player.wonderBoard)
+                                : "—"}
                             </span>
                           </div>
                           <div className="text-xs text-slate-400">{date}</div>

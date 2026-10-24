@@ -2,7 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { getGuestUserId } from "@/lib/guest";
+import { getGuestUserId, ensureGuestUser, buildGuestCookie } from "@/lib/guest";
+
+function sanitizeScore(value: unknown): number {
+  if (value === null || value === undefined || value === "") return 0;
+  const num = Number(value);
+  if (Number.isNaN(num) || !Number.isFinite(num)) return 0;
+  return Math.trunc(num);
+}
 
 // GET /api/games — list games for current user
 export async function GET(req: NextRequest) {
@@ -37,10 +44,17 @@ export async function GET(req: NextRequest) {
             wonderSide: true,
             isWinner: true,
             totalScore: true,
+            scoreWonder: true,
             scoreWealth: true,
             scoreMilitary: true,
             scoreCulture: true,
+            scoreCommerce: true,
             scoreScience: true,
+            scoreGuilds: true,
+            scoreProjects: true,
+            scoreDebt: true,
+            scoreCity: true,
+            scoreLeaders: true,
           },
         },
       },
@@ -65,11 +79,16 @@ export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     let userId: string | null = null;
+    let newGuestToken: string | null = null;
 
     if (session?.user?.id) {
       userId = session.user.id;
     } else {
-      userId = await getGuestUserId();
+      const guest = await ensureGuestUser();
+      userId = guest.userId;
+      if (guest.isNewCookie) {
+        newGuestToken = guest.token;
+      }
     }
 
     if (!userId) {
@@ -78,60 +97,64 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
     const { gameType, players } = body as {
-      gameType: string;
-      players: Array<{
-        playerName: string;
-        wonderBoard: string;
-        wonderSide: string;
-        isWinner: boolean;
-        totalScore: number;
-        scores: {
-          wonder: number;
-          wealth: number;
-          military: number;
-          culture: number;
-          commerce: number;
-          science: number;
-          guilds: number;
-          projects: number;
-          debt: number;
-          city: number;
-          leaders?: number;
-        };
-      }>;
+      gameType?: string;
+      players?: Array<any>;
     };
+
+    if (!Array.isArray(players) || players.length === 0) {
+      return NextResponse.json({ error: "At least one player is required" }, { status: 400 });
+    }
+
+    const safeGameType = typeof gameType === "string" && gameType.trim() ? gameType.trim().toLowerCase() : "freeplay";
 
     const game = await prisma.game.create({
       data: {
         userId,
-        gameType,
+        gameType: safeGameType,
         players: {
-          create: players.map((p) => ({
-            playerName: p.playerName || "Unknown",
-            wonderBoard: p.wonderBoard,
-            wonderSide: p.wonderSide,
-            isWinner: p.isWinner,
-            totalScore: p.totalScore,
-            scoreWonder: p.scores.wonder,
-            scoreWealth: p.scores.wealth,
-            scoreMilitary: p.scores.military,
-            scoreCulture: p.scores.culture,
-            scoreCommerce: p.scores.commerce,
-            scoreScience: p.scores.science,
-            scoreGuilds: p.scores.guilds,
-            scoreProjects: p.scores.projects,
-            scoreDebt: p.scores.debt,
-            scoreCity: p.scores.city,
-            scoreLeaders: p.scores.leaders || 0,
-          })),
+          create: players.map((p, idx) => {
+            const scores = p?.scores || {};
+            return {
+              playerName: typeof p?.playerName === "string" && p.playerName.trim() ? p.playerName.trim().slice(0, 50) : `Player ${idx + 1}`,
+              wonderBoard: typeof p?.wonderBoard === "string" ? p.wonderBoard.trim().toLowerCase() : "",
+              wonderSide: p?.wonderSide === "night" ? "night" : "day",
+              isWinner: Boolean(p?.isWinner),
+              totalScore: sanitizeScore(p?.totalScore),
+              scoreWonder: sanitizeScore(scores.wonder),
+              scoreWealth: sanitizeScore(scores.wealth),
+              scoreMilitary: sanitizeScore(scores.military),
+              scoreCulture: sanitizeScore(scores.culture),
+              scoreCommerce: sanitizeScore(scores.commerce),
+              scoreScience: sanitizeScore(scores.science),
+              scoreGuilds: sanitizeScore(scores.guilds),
+              scoreProjects: sanitizeScore(scores.projects),
+              scoreDebt: sanitizeScore(scores.debt),
+              scoreCity: sanitizeScore(scores.city),
+              scoreLeaders: sanitizeScore(scores.leaders),
+            };
+          }),
         },
       },
       include: { players: true },
     });
 
-    return NextResponse.json({ game }, { status: 201 });
+    const response = NextResponse.json({ game }, { status: 201 });
+    if (newGuestToken) {
+      const cookieDef = buildGuestCookie(newGuestToken);
+      response.cookies.set(cookieDef.name, cookieDef.value, {
+        httpOnly: cookieDef.httpOnly,
+        secure: cookieDef.secure,
+        sameSite: cookieDef.sameSite,
+        maxAge: cookieDef.maxAge,
+        path: cookieDef.path,
+      });
+    }
+    return response;
   } catch (error) {
     console.error("POST game error:", error);
-    return NextResponse.json({ error: "Failed to save game" }, { status: 500 });
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to save game" },
+      { status: 500 }
+    );
   }
 }
