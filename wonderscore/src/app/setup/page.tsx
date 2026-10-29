@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { 
   Users, 
   Coins, 
@@ -13,82 +13,165 @@ import {
 import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+
+interface SetupState {
+  playerCount: number;
+  mode: "single" | "team";
+  cities: boolean;
+  leaders: boolean;
+  edifices: boolean;
+  withDiplomacy: boolean;
+  withExperts: boolean;
+  excludeOptionalCards: boolean;
+  fiveCardLeaderDraft: boolean;
+  edificesMode: "hard" | "easy";
+  completedSteps: Record<string, boolean>;
+}
+
+const DEFAULT_SETUP_STATE: SetupState = {
+  playerCount: 3,
+  mode: "single",
+  cities: true,
+  leaders: false,
+  edifices: false,
+  withDiplomacy: true,
+  withExperts: true,
+  excludeOptionalCards: false,
+  fiveCardLeaderDraft: false,
+  edificesMode: "easy",
+  completedSteps: {},
+};
 
 export default function SetupPage() {
-  // Configuration State
-  const [playerCount, setPlayerCount] = useState<number>(3);
-  const [mode, setMode] = useState<"single" | "team">("single");
-  
-  // Expansions
-  const [cities, setCities] = useState<boolean>(true);
-  const [leaders, setLeaders] = useState<boolean>(false);
-  const [edifices, setEdifices] = useState<boolean>(false);
-  
-  // Sub-options
-  const [withDiplomacy, setWithDiplomacy] = useState<boolean>(true);
-  const [withExperts, setWithExperts] = useState<boolean>(true);
-  
-  // House Rules
-  const [excludeOptionalCards, setExcludeOptionalCards] = useState<boolean>(false);
-  const [fiveCardLeaderDraft, setFiveCardLeaderDraft] = useState<boolean>(false);
-  const [edificesMode, setEdificesMode] = useState<"hard" | "easy">("easy");
+  const [mounted, setMounted] = useState(false);
+  const [setupState, setSetupState] = useLocalStorage<SetupState>(
+    "7w-setup-config",
+    DEFAULT_SETUP_STATE
+  );
 
-  // Interactive Checklist
-  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const {
+    playerCount = 3,
+    mode = "single",
+    cities = true,
+    leaders = false,
+    edifices = false,
+    withDiplomacy = true,
+    withExperts = true,
+    excludeOptionalCards = false,
+    fiveCardLeaderDraft = false,
+    edificesMode = "easy",
+    completedSteps = {},
+  } = setupState || DEFAULT_SETUP_STATE;
 
   const toggleStep = (stepId: string) => {
-    setCompletedSteps((prev) => ({
+    setSetupState((prev) => ({
       ...prev,
-      [stepId]: !prev[stepId],
+      completedSteps: {
+        ...(prev.completedSteps || {}),
+        [stepId]: !prev.completedSteps?.[stepId],
+      },
     }));
   };
 
   const resetAllSteps = () => {
-    setCompletedSteps({});
+    setSetupState((prev) => ({
+      ...prev,
+      completedSteps: {},
+    }));
   };
 
   const handlePlayerCountChange = (count: number) => {
-    setPlayerCount(count);
-    if (count === 8) {
-      setCities(true);
-    }
-    if (mode === "team" && count % 2 !== 0) {
-      setMode("single");
-    }
+    setSetupState((prev) => {
+      let newCities = prev.cities;
+      let newMode = prev.mode;
+      if (count === 8) {
+        newCities = true;
+      }
+      if (prev.mode === "team" && count % 2 !== 0) {
+        newMode = "single";
+      }
+      return {
+        ...prev,
+        playerCount: count,
+        cities: newCities,
+        mode: newMode,
+      };
+    });
   };
 
   const handleModeChange = (newMode: "single" | "team") => {
-    setMode(newMode);
-    if (newMode === "team") {
-      setCities(true);
-      if (playerCount % 2 !== 0) {
-        setPlayerCount(4);
+    setSetupState((prev) => {
+      let newCount = prev.playerCount;
+      let newCities = prev.cities;
+      if (newMode === "team") {
+        newCities = true;
+        if (prev.playerCount % 2 !== 0) {
+          newCount = 4;
+        }
       }
-    }
+      return {
+        ...prev,
+        mode: newMode,
+        cities: newCities,
+        playerCount: newCount,
+      };
+    });
   };
 
   const handleCitiesChange = (checked: boolean) => {
-    if (!checked && playerCount === 8) {
-      setPlayerCount(7);
-    }
-    if (!checked && mode === "team") {
-      setMode("single");
-    }
-    setCities(checked);
+    setSetupState((prev) => {
+      let newCount = prev.playerCount;
+      let newMode = prev.mode;
+      if (!checked && prev.playerCount === 8) {
+        newCount = 7;
+      }
+      if (!checked && prev.mode === "team") {
+        newMode = "single";
+      }
+      return {
+        ...prev,
+        cities: checked,
+        playerCount: newCount,
+        mode: newMode,
+      };
+    });
+  };
+
+  const setLeaders = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, leaders: val }));
+  };
+
+  const setEdifices = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, edifices: val }));
+  };
+
+  const setWithDiplomacy = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, withDiplomacy: val }));
+  };
+
+  const setWithExperts = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, withExperts: val }));
+  };
+
+  const setEdificesMode = (val: "hard" | "easy") => {
+    setSetupState((prev) => ({ ...prev, edificesMode: val }));
+  };
+
+  const setExcludeOptionalCards = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, excludeOptionalCards: val }));
+  };
+
+  const setFiveCardLeaderDraft = (val: boolean) => {
+    setSetupState((prev) => ({ ...prev, fiveCardLeaderDraft: val }));
   };
 
   const resetDefaults = () => {
-    setPlayerCount(3);
-    setMode("single");
-    setCities(true);
-    setLeaders(false);
-    setEdifices(false);
-    setWithDiplomacy(true);
-    setWithExperts(true);
-    setExcludeOptionalCards(false);
-    setFiveCardLeaderDraft(false);
-    setEdificesMode("easy");
-    setCompletedSteps({});
+    setSetupState(DEFAULT_SETUP_STATE);
   };
 
   // Setup Calculations
@@ -188,12 +271,12 @@ export default function SetupPage() {
     if (cities) {
       activeBoards.push("Petra");
       if (withDiplomacy) {
-        activeBoards.push("Byzantium", "Great Wall");
+        activeBoards.push("Byzantium", "Great Wall (萬里長城)");
       } else {
-        removedBoards.push("Byzantium", "Great Wall");
+        removedBoards.push("Byzantium", "Great Wall (萬里長城)");
       }
     } else {
-      removedBoards.push("Petra", "Byzantium", "Great Wall");
+      removedBoards.push("Petra", "Byzantium", "Great Wall (萬里長城)");
     }
 
     // Leaders boards: Roma, Abu Simbel (also removed if playing without experts)
@@ -250,6 +333,14 @@ export default function SetupPage() {
   ]);
 
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0] text-stone-800 pb-12">
+        <Header />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FDF5F0] via-[#F8E8E0] to-[#FDF5F0] text-stone-800 pb-12">

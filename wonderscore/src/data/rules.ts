@@ -61,7 +61,7 @@ export const rulesData = [
           "1. **Choose a Card**: Examine your hand secretly, select 1 card, and place it face down in front of you. Set your remaining cards aside.",
           "2. **Play the Card**: Once all players have chosen, reveal cards simultaneously and resolve **one** of three actions:",
           "• **A. Construct the Building**: Pay the card's cost (if any) and place it face up in your City. Stack cards of the same color with names and effects clearly visible.",
-          "• **B. Construct a Wonder Stage**: Pay the cost shown on the next available Wonder stage (from left to right, with the exception of the **Great Wall**, which may be constructed in any order). Slide the chosen card face down beneath that stage so it is partially covered. The card's printed identity, cost, and effects are ignored.",
+          "• **B. Construct a Wonder Stage**: Pay the cost shown on the next available Wonder stage (from left to right, with the exception of the **Great Wall** (萬里長城), which may be constructed in any order). Slide the chosen card face down beneath that stage so it is partially covered. The card's printed identity, cost, and effects are ignored.",
           "• **C. Discard for 3 Coins**: Discard the card face down into the central discard pile and take **3 Coins** from the reserve.",
           "3. **Pass Remaining Cards**: Pass your remaining hand to your adjacent neighbor:",
           "• **Age I & Age III**: Pass to the **left** (clockwise).",
@@ -69,7 +69,7 @@ export const rulesData = [
           "Last Turn: On Turn 6, you receive 2 cards from your neighbor. Choose 1 to play normally, then discard the unchosen 7th card face down to the discard pile without taking coins. Then proceed to Military Conflicts.",
           "Important: You can **never** construct two identical buildings—no two cards in your City may share the same name.",
           "Clarification: When retrieving and constructing a card from the discard pile (e.g., via Halicarnassus or Manneken Pis), the duplicate building rule still strictly applies—you cannot construct a card that shares a name with one already in your City.",
-          "Reminder: Wonder stages must be constructed strictly from left to right (Stage 1, then Stage 2, etc.), with the exception of the **Great Wall** Wonder board, whose stages may be constructed in any order. Building Wonder stages is optional and can be completed during any Age."
+          "Reminder: Wonder stages must be constructed strictly from left to right (Stage 1, then Stage 2, etc.), with the exception of the **Great Wall** (萬里長城) Wonder board, whose stages may be constructed in any order. Building Wonder stages is optional and can be completed during any Age."
         ]
       },
       {
@@ -267,8 +267,8 @@ export const rulesData = [
         "title": "Gameplay Adjustments",
         "content": [
           "Follow standard rules with three team-specific adjustments:",
-          "• **Coin Sharing**: Teammates may transfer coins between their treasuries freely, but **only before cards are chosen** at the start of a turn. Mid-turn coin transfers to pay for neighbor trade or Wonder stages are strictly prohibited.",
-          "• **Commerce Between Teammates**: You may buy resources from your teammate following normal trade rules (2 Coins per resource, unless discounted). Both teammates must have adequate funds in their own treasuries at the start of the turn to cover all planned purchases.",
+          "• **Coin Sharing**: Teammates may transfer coins between their treasuries freely, from the **start of a turn** (once all costs, effects, and debt of the previous turn have been fully resolved) **up until the moment right before cards are revealed**. Each player must be able to fully afford their played card from their own treasury at the moment it is played. No transfers are allowed once cards are revealed. The same timing applies during the Leaders **Recruitment Phase**: transfers are allowed up until the moment right before Leader cards are revealed.",
+          "• **Commerce Between Teammates**: You may buy resources from your teammate following normal trade rules (2 Coins per resource, unless discounted). Both teammates must have adequate funds in their own treasuries at the moment cards are played to cover all planned purchases.",
           "• **Forced Coin Losses**: When a card effect forces coin loss on other players (e.g., Black cards), your teammate is also affected and must resolve the loss independently."
         ]
       },
@@ -395,7 +395,7 @@ export const rulesData = [
           "- **Residence**",
           "- **Consulate**",
           "- **Embassy**",
-          "- **Great Wall**",
+          "- **Great Wall** (萬里長城)",
           "- **Byzantium**"
         ]
       }

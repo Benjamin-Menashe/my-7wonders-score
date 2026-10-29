@@ -154,7 +154,7 @@ const WonderBoard: React.FC<WonderBoardProps> = ({
                 </SelectTrigger>
                 <SelectContent>
                   {ALL_BOARDS.map((b) => (
-                    <SelectItem key={b} value={b}>{BOARD_LABELS[b]}</SelectItem>
+                    <SelectItem key={b} value={b}>{BOARD_LABELS[b]}{b === "greatwall" && " 萬里長城"}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

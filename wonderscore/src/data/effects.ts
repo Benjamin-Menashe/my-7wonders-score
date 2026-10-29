@@ -381,7 +381,7 @@ export const effectsData: EffectData[] = [
     ]
   },
   {
-    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.",
+    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall (萬里長城), 5. Manneken Pis, 6. Forging Agency.",
     "images": [
       "/effects-help-images/60.jpeg"
     ],
@@ -719,7 +719,7 @@ export const leaderCardsEffects: EffectData[] = [
     ]
   },
   {
-    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.",
+    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall (萬里長城), 5. Manneken Pis, 6. Forging Agency.",
     "images": [
       "/leaders-effects-images/60.jpeg"
     ],
@@ -898,7 +898,7 @@ export const wonderStagesEffects: EffectData[] = [
     ]
   },
   {
-    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall, 5. Manneken Pis, 6. Forging Agency.",
+    "description": "At the end of the turn during which this symbol enters play, take all of the Age cards in the discard. Choose one and construct it for free. Clarification: If several of these effects trigger in the same turn, resolve them in this order: 1. Solomon, 2. Halicarnassus, 3. Carthage, 4. The Great Wall (萬里長城), 5. Manneken Pis, 6. Forging Agency.",
     "images": [
       "/wonders-effects-images/60.jpeg"
     ],
