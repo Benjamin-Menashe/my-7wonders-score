@@ -870,9 +870,9 @@ export default function SetupPage() {
                     • Place Debt tokens{withDiplomacy ? " and Diplomacy tokens" : ""} in the reserve.
                   </p>
                 )}
-                {edifices && (
+                {!cities && edifices && (
                   <p>
-                    • Place Edifice debt tokens in the reserve.
+                    • Place Debt tokens in the reserve.
                   </p>
                 )}
               </div>

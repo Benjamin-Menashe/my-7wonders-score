@@ -198,7 +198,6 @@ export const rulesData = [
           "• **Wonder Boards**: **Ur** (interacts directly with Edifices) and **Carthage** (modular stage construction; compatible with any set).",
           "• **Edifice Cards**: 3 communal project cards (1 per Age) with a **Project side** (cost and failure penalty) and a **Constructed side** (completion reward).",
           "• **Participation Pawns**: Track player contributions toward the active Edifice across Ages I, II, and III.",
-          "• **Debt Tokens**: Age-specific penalty tokens (**-2 VP** for Age I, **-3 VP** for Age II, **-5 VP** for Age III) assigned to non-participants if an Edifice fails.",
           "• **Reserves**: Additional coins and military conflict tokens to support expanded components."
         ]
       },
@@ -208,13 +207,13 @@ export const rulesData = [
         "content": [
           "Follow standard setup with these additions:",
           "1. **Prepare Edifice Cards**: Separate Edifice cards by Age. Draw **1 random Edifice card per Age** and place all 3 in the center of the table, **Project side up**. Return remaining cards to the box.",
-          "2. **Stock Participation Pawns**: Place pawns equal to **Player Count - 1** on each corresponding Edifice card:",
-          "- **3 players**: 2 pawns",
-          "- **4 players**: 3 pawns",
-          "- **5 players**: 4 pawns",
-          "- **6 players**: 5 pawns",
-          "- **7 players**: 6 pawns",
-          "3. **Token Reserve**: Place Edifice Debt tokens in the central supply.",
+          "2. **Stock Participation Tokens**: Place participation tokens on each corresponding Edifice card according to player count:",
+          "- **3 players**: 2 tokens",
+          "- **4 players**: 3 tokens",
+          "- **5 players**: 3 tokens",
+          "- **6 players**: 4 tokens",
+          "- **7 players**: 5 tokens",
+          "- **8 players**: 5 tokens",
           "Easy Mode: Each player begins the game with +1 extra Coin (**4 Coins** instead of 3; or **7 Coins** if playing with Leaders) to afford participating in early Edifice construction projects."
         ]
       },
@@ -242,8 +241,7 @@ export const rulesData = [
           "- At the end of the Age (before Military Conflicts), if any pawns remain on the Edifice card, construction fails and rewards are voided.",
           "- **Non-Participants (0 pawns)**: Must suffer the printed **Penalty** on the Project card (e.g., losing coins, discarding military victories, or trashing cards).",
           "- **Participants (≥1 pawn)**: Protected from all penalties.",
-          "Clarification: For non-coin penalties (e.g., discarding military victory tokens, shields, or cards), players discard whatever they can. If you possess none of the required items, you suffer no alternative penalty (Debt tokens are strictly taken only for unpaid coins).",
-          "Important: If an Edifice penalty requires paying coins that you cannot fully afford, take a single **Debt token for the current Age** (**-2 VP** in Age I, **-3 VP** in Age II, or **-5 VP** in Age III), regardless of the number of unpaid coins."
+          "Clarification: If you cannot pay a coin penalty incurred by an edifice, take debt (as usual). Otherwise nothing happens."
         ]
       }
     ]

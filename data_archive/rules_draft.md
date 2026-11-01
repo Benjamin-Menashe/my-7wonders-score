@@ -192,22 +192,20 @@ This expansion to 7 Wonders lets you participate in building communal edifices t
 
 **Participation Pawns**: These pawns represent your participation in constructing Edifices. There are 3 types of pawns, each corresponding to a different Age (Age I, Age II, Age III).
 
-**Debt Tokens**: These tokens represent victory points that you might lose if an Edifice fails to be constructed. They have a negative value (**-2**, **-3**, and **-5**), each corresponding to a different Age.
-
 **Military Conflict Tokens and Coins**: Additional Military Conflict tokens and Coins are added to the reserves.
 
 ## Edifice Setup
 Setup follows the normal 7 Wonders rules with the exception of the following adjustments:
-• Place the Debt tokens in the middle of the table.
 • **Prepare the Edifice cards**:
   1. Separate the Edifice cards into three decks (Age I, Age II, and Age III), then shuffle each deck separately.
   2. Take **1 random Edifice card per Age** and place these 3 cards in the middle of the table, Project side up. The remaining cards are put back in the box.
-• **Place Participation pawns**: Consult the player count table and take for each Age the corresponding number of Participation pawns, placing them directly on the Edifice card of the matching Age:
-  - **3 players**: 2 Participation pawns
-  - **4 players**: 3 Participation pawns
-  - **5 players**: 4 Participation pawns
-  - **6 players**: 5 Participation pawns
-  - **7 players**: 6 Participation pawns
+• **Place Participation pawns**: Consult the player count table and take for each Age the corresponding number of Participation tokens (pawns), placing them directly on the Edifice card of the matching Age:
+  - **3 players**: 2 tokens
+  - **4 players**: 3 tokens
+  - **5 players**: 3 tokens
+  - **6 players**: 4 tokens
+  - **7 players**: 5 tokens
+  - **8 players**: 5 tokens
 The remaining Participation pawns are put back in the box.
 
 Beginner varient: Each player starts with 4 Coins. 
@@ -238,7 +236,7 @@ There are two possibilities for how an Edifice construction project ends:
   - If you **do not** have any Participation pawns for this Age, you **must suffer the Penalty** shown on the Project card (such as losing Coins, discarding military victory tokens, or discarding cards from your City).
   - If you have at least 1 Participation pawn, you **do not** suffer any Penalty.
 
-Important: For coin penalties, if you cannot pay the full Penalty, you do not have to take the entire penalty in debt. Instead, take a **Debt token for the current Age** (-2 for Age I, -3 for Age II, or -5 for Age III).
+Clarification: If you cannot pay a coin penalty incurred by an edifice, take debt (as usual). Otherwise nothing happens.
 
 
 # Team Play Variant

@@ -129,10 +129,14 @@ export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
     }
 
     const sanitized = rawValue.replace(/[^0-9]/g, "");
-    current[stageIndex] = {
-      completed: true,
-      value: sanitized,
-    };
+    if (sanitized === "") {
+      for (let i = stageIndex; i < current.length; i++) current[i] = false;
+    } else {
+      current[stageIndex] = {
+        completed: true,
+        value: sanitized,
+      };
+    }
 
     onBoardStagesChange(current);
     calculateScore(current, wonderBoard, wonderSide);
@@ -169,44 +173,38 @@ export const WonderBoardDetails: React.FC<WonderBoardDetailsProps> = ({
               return (
                 <div
                   key={index}
-                  className={`min-w-[80px] p-1.5 rounded-lg border-2 flex flex-col items-center justify-between transition-all ${
+                  onClick={(e) => {
+                    const input = e.currentTarget.querySelector("input");
+                    input?.focus();
+                  }}
+                  className={`w-12 h-12 rounded-md border-2 flex flex-col items-center justify-center text-xs font-bold transition-all ${
                     isCompleted
-                      ? "bg-yellow-50 border-yellow-400 shadow-sm"
-                      : "bg-gray-50 border-gray-300 opacity-80"
-                  }`}
+                      ? "bg-yellow-100 border-yellow-300 hover:bg-yellow-200 shadow-sm"
+                      : "bg-gray-100 border-gray-300 text-gray-600 hover:bg-gray-200"
+                  } ${!canComplete && !isCompleted ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                 >
                   <div className="flex flex-col gap-0.5 items-center mb-1">{lines}</div>
-                  <div className="flex items-center justify-center gap-1 w-full my-0.5">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      disabled={!canComplete && !isCompleted}
-                      placeholder="VP"
-                      value={customVal}
-                      onClick={(e) => e.stopPropagation()}
-                      onChange={(e) => handleCustomValueChange(index, e.target.value)}
-                      className={`w-11 h-6 text-center font-bold text-xs rounded border transition-all ${
-                        isCompleted
-                          ? "bg-white border-yellow-400 text-stone-900 focus:outline-none focus:ring-1 focus:ring-yellow-500"
-                          : "bg-gray-100 border-gray-300 text-gray-400"
-                      }`}
-                    />
-                    <span className="text-[10px] font-bold text-stone-500">VP</span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     disabled={!canComplete && !isCompleted}
-                    onClick={() => toggle(index)}
-                    className={`h-5 px-2 mt-1 text-[10px] font-bold rounded ${
+                    placeholder="VP"
+                    value={customVal}
+                    onFocus={(e) => {
+                      e.target.placeholder = "";
+                    }}
+                    onBlur={(e) => {
+                      e.target.placeholder = "VP";
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                    onChange={(e) => handleCustomValueChange(index, e.target.value)}
+                    className={`w-9 h-5 p-0 text-center font-bold text-[10px] rounded border transition-all placeholder:text-stone-400 focus:placeholder-transparent ${
                       isCompleted
-                        ? "bg-yellow-100 text-yellow-900 hover:bg-yellow-200 border border-yellow-300"
-                        : "bg-gray-200 text-gray-700 hover:bg-gray-300 border border-gray-300"
+                        ? "bg-white border-yellow-400 text-stone-900 focus:outline-none focus:ring-1 focus:ring-yellow-500"
+                        : "bg-white/80 border-gray-300 text-gray-700 focus:outline-none focus:ring-1 focus:ring-yellow-400"
                     }`}
-                  >
-                    {isCompleted ? "Built ✓" : "Build"}
-                  </Button>
+                  />
                 </div>
               );
             }
