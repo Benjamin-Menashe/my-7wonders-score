@@ -216,12 +216,53 @@ export const EXPANSION_GUILD_ALIASES: Record<string, { primary: string; aliases:
   },
 };
 
+type EffectCardColor =
+  | "brown"
+  | "gray"
+  | "blue"
+  | "yellow"
+  | "green"
+  | "red"
+  | "purple"
+  | "black"
+  | "leader";
+
+const EFFECT_CARD_COLORS: {
+  id: EffectCardColor;
+  label: string;
+  swatchClass: string;
+  activeRingClass: string;
+  checkClass: string;
+}[] = [
+  { id: "brown", label: "Brown", swatchClass: "bg-[#8D5B34] border-[#6E4423]", activeRingClass: "ring-[#5D4037]", checkClass: "text-white" },
+  { id: "gray", label: "Gray", swatchClass: "bg-gray-400 border-gray-500", activeRingClass: "ring-gray-700", checkClass: "text-white" },
+  { id: "blue", label: "Blue", swatchClass: "bg-blue-500 border-blue-600", activeRingClass: "ring-blue-700", checkClass: "text-white" },
+  { id: "yellow", label: "Yellow", swatchClass: "bg-yellow-400 border-yellow-500", activeRingClass: "ring-yellow-600", checkClass: "text-stone-900" },
+  { id: "green", label: "Green", swatchClass: "bg-green-500 border-green-600", activeRingClass: "ring-green-700", checkClass: "text-white" },
+  { id: "red", label: "Red", swatchClass: "bg-red-500 border-red-600", activeRingClass: "ring-red-700", checkClass: "text-white" },
+  { id: "purple", label: "Purple", swatchClass: "bg-purple-600 border-purple-700", activeRingClass: "ring-purple-800", checkClass: "text-white" },
+  { id: "black", label: "Black", swatchClass: "bg-slate-900 border-slate-700", activeRingClass: "ring-slate-900", checkClass: "text-white" },
+  { id: "leader", label: "White (Leaders)", swatchClass: "bg-[#FAF8F2] border-stone-400", activeRingClass: "ring-stone-700", checkClass: "text-stone-800" },
+];
+
+const CARD_NAME_TO_COLOR: Record<string, string> = (() => {
+  const map: Record<string, string> = {
+    Bazaar: "yellow",
+    "Trading Post": "yellow",
+  };
+  for (const card of [...baseCards, ...guildCards, ...cityCards]) {
+    map[card.name] = card.type;
+  }
+  return map;
+})();
+
 export default function HelpPage() {
   const [activeTab, setActiveTab] = useState("effects");
   const [playerCount, setPlayerCount] = useState(3);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [effectsSearchQuery, setEffectsSearchQuery] = useState("");
+  const [selectedEffectColor, setSelectedEffectColor] = useState<EffectCardColor | null>(null);
   const [cardsSearchQuery, setCardsSearchQuery] = useState("");
   const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -391,10 +432,15 @@ export default function HelpPage() {
   }, [searchQuery, allRuleSections]);
 
   const filteredAgeCards = useMemo(() => {
+    if (selectedEffectColor === "leader") return [];
+    let list = ageCardsEffects;
+    if (selectedEffectColor) {
+      list = list.filter(e => e.sources?.some(s => CARD_NAME_TO_COLOR[s] === selectedEffectColor));
+    }
     const q = effectsSearchQuery.trim().toLowerCase();
-    if (!q) return ageCardsEffects;
+    if (!q) return list;
     const qNorm = normalizeGreek(q);
-    return ageCardsEffects.filter(e => e.sources?.some(s => {
+    return list.filter(e => e.sources?.some(s => {
       const sLower = s.toLowerCase();
       const sNorm = normalizeGreek(s);
       if (sLower.includes(q) || q.includes(sLower) || sNorm.includes(qNorm) || qNorm.includes(sNorm)) return true;
@@ -411,25 +457,28 @@ export default function HelpPage() {
       }
       return false;
     }));
-  }, [effectsSearchQuery]);
+  }, [effectsSearchQuery, selectedEffectColor]);
 
   const filteredLeaderCards = useMemo(() => {
+    if (selectedEffectColor && selectedEffectColor !== "leader") return [];
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return leaderCardsEffects;
     return leaderCardsEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
-  }, [effectsSearchQuery]);
+  }, [effectsSearchQuery, selectedEffectColor]);
 
   const filteredWonderStages = useMemo(() => {
+    if (selectedEffectColor) return [];
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return wonderStagesEffects;
     return wonderStagesEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)));
-  }, [effectsSearchQuery]);
+  }, [effectsSearchQuery, selectedEffectColor]);
 
   const filteredEdifices = useMemo(() => {
+    if (selectedEffectColor) return [];
     const q = effectsSearchQuery.trim().toLowerCase();
     if (!q) return edificesEffects;
     return edificesEffects.filter(e => e.sources?.some(s => s.toLowerCase().includes(q)) || "edifices".includes(q) || "projects".includes(q));
-  }, [effectsSearchQuery]);
+  }, [effectsSearchQuery, selectedEffectColor]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -505,6 +554,7 @@ export default function HelpPage() {
 
   const handleSelectSuggestion = (item: { name: string; category: string }) => {
     setEffectsSearchQuery(item.name);
+    setSelectedEffectColor(null);
     setIsAutocompleteOpen(false);
     effectsInputRef.current?.blur();
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
@@ -523,6 +573,19 @@ export default function HelpPage() {
         scrollToSection(targetId);
       }, 50);
     }
+  };
+
+  const handleJumpToEffectSection = (sectionId: string) => {
+    const hidesSection =
+      ((sectionId === "board-stages" || sectionId === "projects") && selectedEffectColor !== null) ||
+      (sectionId === "leader-cards" && selectedEffectColor !== null && selectedEffectColor !== "leader") ||
+      (sectionId === "age-cards" && selectedEffectColor === "leader");
+    if (hidesSection) {
+      setSelectedEffectColor(null);
+      setTimeout(() => scrollToSection(sectionId), 50);
+      return;
+    }
+    scrollToSection(sectionId);
   };
 
   if (!mounted) return null;
@@ -1125,7 +1188,7 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("age-cards")}
+                    onClick={() => handleJumpToEffectSection("age-cards")}
                     className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
                     Age cards
@@ -1133,7 +1196,7 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("leader-cards")}
+                    onClick={() => handleJumpToEffectSection("leader-cards")}
                     className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
                     Leaders
@@ -1141,7 +1204,7 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("board-stages")}
+                    onClick={() => handleJumpToEffectSection("board-stages")}
                     className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
                     Board
@@ -1149,25 +1212,89 @@ export default function HelpPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => scrollToSection("projects")}
+                    onClick={() => handleJumpToEffectSection("projects")}
                     className="text-[11px] sm:text-xs h-8 sm:h-9 px-1 sm:px-3 font-semibold text-stone-700 bg-white hover:bg-stone-50 border-stone-200 shadow-sm whitespace-nowrap"
                   >
                     Projects
                   </Button>
                 </div>
               </div>
+
+              {/* Card Color Filter Buttons */}
+              <div className="mt-2 flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-semibold text-stone-500 mr-0.5 select-none">
+                  Color:
+                </span>
+                {EFFECT_CARD_COLORS.map((color) => {
+                  const isSelected = selectedEffectColor === color.id;
+                  return (
+                    <button
+                      key={color.id}
+                      type="button"
+                      title={color.label}
+                      aria-label={`Filter by ${color.label} cards`}
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        const next = isSelected ? null : color.id;
+                        setSelectedEffectColor(next);
+                        if (next) {
+                          setTimeout(() => {
+                            scrollToSection(next === "leader" ? "leader-cards" : "age-cards");
+                          }, 30);
+                        }
+                      }}
+                      className={`w-6 h-7 sm:w-7 sm:h-7 rounded-md border-2 transition-all cursor-pointer flex items-center justify-center shadow-xs ${color.swatchClass} ${
+                        isSelected
+                          ? `ring-2 ring-offset-1 ${color.activeRingClass} scale-110 shadow-md`
+                          : selectedEffectColor
+                          ? "opacity-45 hover:opacity-100 hover:scale-105"
+                          : "hover:scale-105"
+                      }`}
+                    >
+                      {isSelected && (
+                        <span className={`text-[11px] font-black leading-none ${color.checkClass}`}>
+                          ✓
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+                {selectedEffectColor && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEffectColor(null)}
+                    className="ml-1 text-[11px] font-semibold text-stone-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-full px-2 py-0.5 flex items-center gap-1 shadow-xs transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {EFFECT_CARD_COLORS.find((c) => c.id === selectedEffectColor)?.label}
+                    </span>
+                    <span className="text-stone-400">✕</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* No Results Empty State */}
-            {filteredAgeCards.length === 0 && cardListLeaders.length === 0 && filteredWonderStages.length === 0 && filteredEdifices.length === 0 && (
+            {filteredAgeCards.length === 0 && filteredLeaderCards.length === 0 && filteredWonderStages.length === 0 && filteredEdifices.length === 0 && (
               <Card className="border-stone-200 shadow-md bg-white p-8 text-center max-w-md mx-auto my-6">
                 <HelpCircle className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-stone-850 mb-1">No matching effects found</h3>
                 <p className="text-xs text-stone-500 mb-3">
-                  No effects found matching "{effectsSearchQuery}".
+                  {effectsSearchQuery && selectedEffectColor
+                    ? `No ${EFFECT_CARD_COLORS.find((c) => c.id === selectedEffectColor)?.label} card effects found matching "${effectsSearchQuery}".`
+                    : selectedEffectColor
+                    ? `No effects found for ${EFFECT_CARD_COLORS.find((c) => c.id === selectedEffectColor)?.label} cards.`
+                    : `No effects found matching "${effectsSearchQuery}".`}
                 </p>
-                <Button variant="outline" size="sm" onClick={() => setEffectsSearchQuery("")}>
-                  Clear Search
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setEffectsSearchQuery("");
+                    setSelectedEffectColor(null);
+                  }}
+                >
+                  Clear Filters
                 </Button>
               </Card>
             )}
@@ -1541,7 +1668,7 @@ export default function HelpPage() {
                   Guild Cards
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-full">
-                  {playerCount === 8 ? 9 : playerCount + 2}/15 cards
+                  {playerCount === 8 ? 9 : playerCount + 2}/{guildCards.length} cards
                 </span>
               </div>
 

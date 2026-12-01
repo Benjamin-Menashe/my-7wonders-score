@@ -98,7 +98,8 @@ export const guildCards: CardData[] = [
   {"name":"Gamers Guild","age":3,"counts":[1],"type":"purple"},
   {"name":"Mourners Guild","age":3,"counts":[1],"type":"purple"},
   {"name":"Builders Guild","age":3,"counts":[1],"type":"purple"},
-  {"name":"Decorators Guild","age":3,"counts":[1],"type":"purple"}
+  {"name":"Decorators Guild","age":3,"counts":[1],"type":"purple"},
+  {"name":"Diplomats Guild","age":3,"counts":[1],"type":"purple"}
 ];
 
 export const cityCards: CardData[] = [

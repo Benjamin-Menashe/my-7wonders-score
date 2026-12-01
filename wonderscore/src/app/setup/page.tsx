@@ -200,6 +200,15 @@ export default function SetupPage() {
           .map((n) => `${n}+`)
           .join(", ");
 
+    // Removed Guild cards
+    const removedGuildCards: string[] = [];
+    if (mode === "team") {
+      removedGuildCards.push("Gamers Guild (Ἡ τῶν παιζόντων ἑταιρία)");
+    }
+    if (!leaders) {
+      removedGuildCards.push("Diplomats Guild");
+    }
+
     // Removed Cities cards
     const removedCitiesCards: string[] = [];
     if (cities) {
@@ -313,6 +322,7 @@ export default function SetupPage() {
       blackCardsPerAge,
       leadersDrawn,
       removedBaseCardsDesc,
+      removedGuildCards,
       removedCitiesCards,
       removedLeadersList,
       activeBoards,
@@ -729,9 +739,9 @@ export default function SetupPage() {
                 {/* Purple Guild Cards */}
                 <p>
                   • <strong>Purple Guild cards:</strong>{" "}
-                  {mode === "team" && (
+                  {calc.removedGuildCards.length > 0 && (
                     <>
-                      First remove <span className="text-red-700 font-medium">Gamers Guild (Ἡ τῶν παιζόντων ἑταιρία)</span>.{" "}
+                      First remove <span className="text-red-700 font-medium">{calc.removedGuildCards.join(", ")}</span>.{" "}
                     </>
                   )}
                   Randomly draw <strong>{calc.guildsDrawn} purple Guild cards</strong> and add to Age III deck. Return remaining cards into the box.

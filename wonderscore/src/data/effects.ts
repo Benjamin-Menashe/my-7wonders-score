@@ -355,7 +355,8 @@ export const effectsData: EffectData[] = [
       "Philosophers Guild",
       "Workers Guild",
       "Craftsmens Guild",
-      "Shadow Guild"
+      "Shadow Guild",
+      "Diplomats Guild"
     ]
   },
   {

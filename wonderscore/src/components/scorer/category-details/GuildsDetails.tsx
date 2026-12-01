@@ -26,6 +26,7 @@ const guildsCardsList: GuildCardTemplate[] = [
   { name: "Builders Guild", description: "1 point for each stage you and your neighbors constructed", step: 1, isVariable: true },
   { name: "Craftsmens Guild", description: "2 points for each gray card your neighbors own", step: 2, isVariable: true },
   { name: "Decorators Guild", description: "7 points if you constructed all your stages", step: 7, maxScore: 7, isVariable: true },
+  { name: "Diplomats Guild", description: "1 point for every face-up leader your neighbors own", step: 1, isVariable: true },
   { name: "Forgers Guild", points: 5, isVariable: false },
   { name: "Gamers Guild", description: "1 point for every 3 coins your neighbors own (max 10)", step: 1, maxScore: 10, isVariable: true },
   { name: "Magistrates Guild", description: "1 point for each blue card your neighbors own", step: 1, isVariable: true },
