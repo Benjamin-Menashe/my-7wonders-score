@@ -205,6 +205,12 @@ export default function SetupPage() {
     if (mode === "team") {
       removedGuildCards.push("Gamers Guild (Ἡ τῶν παιζόντων ἑταιρία)");
     }
+    if (!cities) {
+      removedGuildCards.push(
+        "Shadow Guild (Societas Umbrarum)",
+        "Forgers Guild (Societas Adulteratarum Monetae)"
+      );
+    }
     if (!leaders) {
       removedGuildCards.push("Diplomats Guild");
     }
